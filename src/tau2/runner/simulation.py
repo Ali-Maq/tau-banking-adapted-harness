@@ -2,9 +2,10 @@
 Layer 1: Simulation execution.
 
 Runs a pre-built orchestrator and evaluates the result.
-No registry dependency, no config parsing, no side effects.
+The caller owns configuration and can attach a live state recorder.
 """
 
+from hashlib import sha256
 from typing import Optional, Union
 
 from loguru import logger
@@ -113,6 +114,18 @@ def run_simulation(
         customer_language = context.provider_language
     communicate_scoring = communicate_scoring or CommunicateScoring()
 
+    if orchestrator.state_trace is not None:
+        replay_kwargs = env_kwargs or {}
+        orchestrator.record_state(
+            "run_bound",
+            policy_sha256=sha256(
+                orchestrator.environment.get_policy().encode()
+            ).hexdigest(),
+            retrieval_variant=replay_kwargs.get("retrieval_variant"),
+            evaluator_task_id=getattr(replay_kwargs.get("task"), "id", None),
+            required_read_count=len(replay_kwargs.get("read_log_allowlist") or ()),
+        )
+
     # Run the orchestrator
     simulation = orchestrator.run()
     if call_context is not None:
@@ -139,18 +152,33 @@ def run_simulation(
     solo_mode = getattr(orchestrator, "solo_mode", False)
 
     # Evaluate
-    reward_info = evaluate_simulation(
-        simulation=simulation,
-        task=task,
-        evaluation_type=evaluation_type,
-        solo_mode=solo_mode,
-        domain=domain,
-        mode=mode,
-        env_kwargs=env_kwargs,
-        communicate_scoring=communicate_scoring,
-        customer_language=customer_language,
-    )
+    orchestrator.record_state("grading_started", evaluation_type=evaluation_type)
+    try:
+        reward_info = evaluate_simulation(
+            simulation=simulation,
+            task=task,
+            evaluation_type=evaluation_type,
+            solo_mode=solo_mode,
+            domain=domain,
+            mode=mode,
+            env_kwargs=env_kwargs,
+            communicate_scoring=communicate_scoring,
+            customer_language=customer_language,
+        )
+    except Exception as exc:
+        orchestrator.record_state("grading_failed", error_type=type(exc).__name__)
+        raise
     simulation.reward_info = reward_info
+    if orchestrator.state_trace is not None:
+        checks = reward_info.action_checks or ()
+        orchestrator.record_state(
+            "graded",
+            reward=reward_info.reward,
+            reward_basis=reward_info.reward_basis,
+            db_match=reward_info.db_check.db_match if reward_info.db_check else None,
+            action_checks_matched=sum(check.action_match for check in checks),
+            action_checks_total=len(checks),
+        )
 
     logger.info(
         f"Simulation complete: domain={domain}, task={task.id}, "

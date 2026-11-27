@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>τ-Banking knowledge graph</title>
+  <style>
+    :root {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #102137;
+      background: #f2f5f9;
+      font-synthesis: none;
+      --muted: #53657a;
+      --line: #dbe3ed;
+      --surface: #ffffff;
+      --accent: #14645f;
+      --accent-light: #e1f4ef;
+      --returned: #55d4cd;
+      --operand: #ffd484;
+      --content-evidence: #d8b8ff;
+      --unused: #687d95;
+    }
+    * { box-sizing: border-box; }
+    body { min-width: 280px; margin: 0; }
+    button, select, input { font: inherit; }
+    button, select { cursor: pointer; }
+    a { color: var(--accent); }
+    :focus-visible { outline: 3px solid #169e95; outline-offset: 3px; }
+    .skip {
+      position: absolute;
+      top: -80px;
+      left: 1rem;
+      z-index: 10;
+      padding: .55rem .8rem;
+      background: white;
+    }
+    .skip:focus { top: .5rem; }
+    .frame { max-width: 1440px; margin: 0 auto; padding: 36px 34px 40px; }
+    .header, .section-header, .control-row, .tab-row, .record-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .header { justify-content: space-between; align-items: end; gap: 20px; }
+    h1 { margin: 0; font-size: clamp(1.7rem, 3.6vw, 2.8rem); letter-spacing: -.048em; line-height: 1.08; }
+    h2 { margin: 0; font-size: 1.1rem; letter-spacing: -.02em; }
+    p { margin: 0; }
+    .subtitle { margin-top: 8px; color: var(--muted); line-height: 1.45; }
+    .controls { justify-content: end; }
+    .control-row label { font-weight: 650; font-size: .8rem; }
+    .button, .control-row select {
+      min-height: 39px;
+      padding: 8px 11px;
+      border: 1px solid #bdcddc;
+      border-radius: 8px;
+      background: var(--surface);
+      color: #173050;
+      font-size: .83rem;
+      font-weight: 660;
+      text-decoration: none;
+    }
+    .button:hover, .control-row select:hover { border-color: var(--accent); background: #f4fbfa; }
+    .button.primary { background: #155e5a; border-color: #155e5a; color: white; }
+    .button.primary:hover { background: #0c4844; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      margin: 23px 0 16px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--line);
+    }
+    .stats > div { min-width: 0; padding: 13px 16px; background: var(--surface); }
+    .stats strong { display: block; font-size: 1.4rem; font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+    .stats span { color: var(--muted); font-size: .78rem; }
+    .run-note { margin: -4px 1px 14px; color: var(--muted); font-size: .77rem; overflow-wrap: anywhere; }
+    .workspace { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(325px, 1fr); gap: 16px; align-items: start; }
+    .panel { min-width: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 13px; }
+    .section-header { min-height: 57px; padding: 12px 16px; justify-content: space-between; }
+    .graph-area {
+      position: relative;
+      height: clamp(445px, 62vh, 625px);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 48% 44%, #1c3850 0%, #12283c 53%, #0d2034 100%);
+      isolation: isolate;
+    }
+    .graph-area::before {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(#9eb9cc 1px, transparent 1px);
+      background-size: 17px 17px;
+      opacity: .14;
+      content: "";
+    }
+    #graph-canvas, .nodes { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #graph-canvas { pointer-events: none; }
+    .graph-node {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      color: #f3f9ff;
+      transition: background .15s ease, border-color .15s ease, box-shadow .15s ease;
+    }
+    .skill-node {
+      display: grid;
+      place-content: center;
+      gap: 4px;
+      min-height: 59px;
+      padding: 7px 8px;
+      border: 1px solid #62829c;
+      border-radius: 10px;
+      background: #172f45;
+      text-align: center;
+    }
+    .skill-node.active { border-color: #61a9ac; background: #1b414f; }
+    .skill-node:hover, .skill-node:focus-visible { border-color: var(--returned); background: #245866; }
+    .skill-node.center { z-index: 2; cursor: default; }
+    .skill-node.center:hover { background: #1b414f; }
+    .skill-name { font-size: .81rem; font-weight: 730; line-height: 1.19; overflow-wrap: anywhere; }
+    .skill-count { font-size: .67rem; color: #b6d5e2; white-space: nowrap; }
+    .document-node {
+      display: grid;
+      place-content: center;
+      width: 29px;
+      height: 29px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+    }
+    .document-node::before {
+      width: var(--dot-size, 9px);
+      height: var(--dot-size, 9px);
+      border-radius: 50%;
+      background: var(--dot-color, var(--unused));
+      box-shadow: 0 0 0 1px #e4faff33;
+      content: "";
+    }
+    .document-node:hover, .document-node[aria-pressed="true"] {
+      z-index: 3;
+      background: #eaf9ff27;
+      box-shadow: 0 0 0 1px #c1e9ed;
+    }
+    .document-node[aria-pressed="true"]::before { box-shadow: 0 0 0 2px white; }
+    .graph-foot { display: grid; gap: 7px; padding: 12px 15px; }
+    .graph-foot p, .subtle, .record-meta, .inspector-summary { font-size: .77rem; color: var(--muted); line-height: 1.45; }
+    .legend { display: flex; flex-wrap: wrap; gap: 10px 15px; color: #37516a; font-size: .75rem; }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+    .dot.operand { background: #bd8015; }
+    .dot.returned { background: #169d99; }
+    .dot.content { background: #8355b4; }
+    .dot.multiple { background: linear-gradient(90deg, #bd8015 33%, #169d99 33% 66%, #8355b4 66%); }
+    .dot.unused { background: var(--unused); }
+    .inspector-header { border-bottom: 1px solid var(--line); }
+    .inspector-body { padding: 13px 14px 15px; }
+    .scope { min-height: 24px; margin-bottom: 12px; }
+    .scope strong { display: block; margin-bottom: 4px; font-size: .92rem; overflow-wrap: anywhere; }
+    .scope code { display: block; margin: 4px 0 6px; overflow-wrap: anywhere; color: #274761; font-size: .79rem; }
+    .tab-row { gap: 4px; padding: 4px; background: #edf2f7; border-radius: 8px; }
+    .tab-row button {
+      flex: 1 1 0;
+      min-width: 0;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 7px 6px;
+      background: transparent;
+      color: #3f566e;
+      font-size: .81rem;
+      font-weight: 680;
+    }
+    .tab-row button[aria-selected="true"] {
+      border-color: #dae4ee;
+      background: white;
+      color: #183653;
+      box-shadow: 0 1px 2px #16395415;
+    }
+    .filter {
+      width: 100%;
+      min-height: 40px;
+      margin: 11px 0 7px;
+      padding: 8px 10px;
+      color: #16314a;
+      border: 1px solid #bdcddc;
+      border-radius: 7px;
+      background: #fbfcfe;
+    }
+    .inspector-summary { min-height: 25px; }
+    .records { max-height: 488px; overflow: auto; display: grid; gap: 6px; overscroll-behavior: contain; padding: 2px 4px 4px 2px; }
+    .record {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 9px;
+      background: #fcfdff;
+      color: #142c43;
+      overflow: hidden;
+    }
+    .doc-entry {
+      display: grid;
+      width: 100%;
+      gap: 5px;
+      padding: 9px 10px;
+      text-align: left;
+    }
+    .record:hover { border-color: #97b8c2; }
+    .record-title { overflow-wrap: anywhere; font-size: .83rem; font-weight: 680; }
+    .record-meta { gap: 4px 8px; overflow-wrap: anywhere; }
+    .tag { padding: 2px 6px; border-radius: 4px; background: #edf2f7; color: #394e65; font-size: .68rem; font-weight: 650; }
+    .tag.operand { background: #fff2d7; color: #6e4d0d; }
+    .tag.returned { background: var(--accent-light); color: #195a55; }
+    .tag.content { background: #f1e6ff; color: #623687; }
+    details summary { cursor: pointer; }
+    details summary > span { font-size: .8rem; font-weight: 650; }
+    details .record-meta { margin: 6px 0; }
+    .command-preview {
+      display: block;
+      padding: 4px 0 0 14px;
+      color: #3d556e;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: .73rem;
+    }
+    details[open] .command-preview { display: none; }
+    pre {
+      margin: 8px 0;
+      padding: 9px;
+      border-radius: 6px;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+      background: #102940;
+      color: #eef8ff;
+      font: .77rem/1.48 ui-monospace, Menlo, Consolas, monospace;
+    }
+    .linked-docs { display: grid; gap: 5px; }
+    .linked-doc {
+      display: flex;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 6px;
+      border-radius: 5px;
+      border: 1px solid var(--line);
+      background: white;
+      color: #244059;
+      text-align: left;
+    }
+    .linked-doc code { overflow-wrap: anywhere; font-size: .73rem; }
+    .empty { padding: 10px 6px; color: var(--muted); font-size: .84rem; }
+    [hidden] { display: none !important; }
+    @media (max-width: 880px) {
+      .frame { padding: 24px 17px; }
+      .workspace { grid-template-columns: 1fr; }
+      .controls { justify-content: start; }
+      .graph-area { height: 470px; }
+    }
+    @media (max-width: 500px) {
+      .frame { padding: 19px 11px; }
+      .control-row { gap: 7px; }
+      .control-row select { max-width: 100%; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 16px; }
+      .graph-area { height: 420px; }
+      .skill-name { font-size: .69rem; }
+      .skill-count { font-size: .62rem; }
+      .skill-node { min-height: 52px; padding: 5px; }
+      .records { max-height: 420px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .graph-node { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#inspector" class="skip">Skip to document and command inspector</a>
+  <div class="frame">
+    <header class="header">
+      <div>
+        <h1>τ-Banking knowledge graph</h1>
+        <p class="subtitle">Explore knowledge documents and the shell calls that referenced them.</p>
+      </div>
+      <div class="control-row controls">
+        <label for="run-filter">Run</label>
+        <select id="run-filter"></select>
+        <a class="button primary" href="shell-commands.csv" download>Shell commands CSV</a>
+        <a class="button" href="document-skills.csv" download>Document skills CSV</a>
+        <a id="langfuse-link" class="button" target="_blank" rel="noopener noreferrer" hidden>Langfuse</a>
+      </div>
+    </header>
+    <div class="stats" id="stats" aria-label="Filtered run totals" aria-live="polite"></div>
+    <p id="run-note" class="run-note" hidden></p>
+    <main class="workspace">
+      <section class="panel" aria-labelledby="graph-heading">
+        <div class="section-header">
+          <h2 id="graph-heading">Skills</h2>
+          <div class="control-row">
+            <label for="evidence-filter">Link evidence</label>
+            <select id="evidence-filter">
+              <option value="all">All evidence</option>
+              <option value="operand">Command operands</option>
+              <option value="returned">Returned filenames</option>
+              <option value="content">Verified excerpts</option>
+            </select>
+            <button class="button" id="back-to-skills" type="button" hidden>All skills</button>
+          </div>
+        </div>
+        <div class="graph-area" id="graph-area">
+          <canvas id="graph-canvas" aria-hidden="true"></canvas>
+          <div class="nodes" id="graph-nodes"></div>
+        </div>
+        <div class="graph-foot">
+          <p id="graph-note"></p>
+          <div class="legend" aria-label="Document link types">
+            <span><i class="dot operand"></i>Command operand</span>
+            <span><i class="dot returned"></i>Returned filename</span>
+            <span><i class="dot content"></i>Verified excerpt</span>
+            <span><i class="dot multiple"></i>Multiple types</span>
+            <span><i class="dot unused"></i>Unlinked in view</span>
+          </div>
+        </div>
+      </section>
+      <aside class="panel" id="inspector" aria-labelledby="inspector-heading">
+        <div class="section-header inspector-header">
+          <h2 id="inspector-heading">Inspector</h2>
+          <button class="button" id="clear-document" type="button" hidden>Clear document</button>
+        </div>
+        <div class="inspector-body">
+          <div id="scope" class="scope"></div>
+          <div class="tab-row" role="tablist" aria-label="Inspector view">
+            <button id="documents-tab" type="button" role="tab" aria-selected="true" aria-controls="records">Documents</button>
+            <button id="commands-tab" type="button" role="tab" aria-selected="false" aria-controls="records" tabindex="-1">Commands</button>
+          </div>
+          <input class="filter" id="search" type="search" autocomplete="off" aria-label="Search documents">
+          <p id="inspector-summary" class="inspector-summary" aria-live="polite"></p>
+          <div class="records" id="records" role="tabpanel" aria-labelledby="documents-tab"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+  <noscript>This viewer requires JavaScript to display the embedded graph.</noscript>
+  <!-- GRAPH_DATA -->
+  <script>
+    "use strict";
+
+    const DEFAULT_RUN = "sdk-sonnet55-state-test-20261127";
+    const PAGE_SIZE = 40;
+    const EVIDENCE = {
+      operand: { label: "Operand", color: "var(--operand)" },
+      returned: { label: "Returned filename", color: "var(--returned)" },
+      content: { label: "Verified excerpt", color: "var(--content-evidence)" },
+    };
+    const byId = (id) => document.getElementById(id);
+    const create = (tag, text, className) => {
+      const node = document.createElement(tag);
+      if (text !== undefined) node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    };
+    const format = new Intl.NumberFormat();
+    const number = (value) => format.format(value);
+
+    function readData() {
+      const source = byId("graph-data");
+      if (source) {
+        try {
+          return JSON.parse(source.textContent);
+        } catch (error) {
+          console.error("The knowledge graph payload is invalid.", error);
+        }
+      }
+      return { runs: [], skills: [], documents: [], calls: [] };
+    }
+
+    const data = readData();
+    const runsById = new Map(data.runs.map((run) => [run.id, run]));
+    const skillsById = new Map(data.skills.map((skill) => [skill.id, skill]));
+    const documentsById = new Map(data.documents.map((doc) => [doc.id, doc]));
+    const documentsBySkill = new Map(data.skills.map((skill) => [skill.id, []]));
+    for (const doc of data.documents) documentsBySkill.get(doc.skill)?.push(doc);
+    const select = byId("run-filter");
+    const evidenceSelect = byId("evidence-filter");
+    for (const run of data.runs) select.append(new Option(run.label + (run.partial ? " (partial)" : ""), run.id));
+    select.append(new Option("All runs", "all"));
+    const permalink = new URLSearchParams(window.location.search);
+    const preferredRun = permalink.get("run");
+    const defaultRun = runsById.has(DEFAULT_RUN) ? DEFAULT_RUN : data.runs[0]?.id || "all";
+    select.value = runsById.has(preferredRun) || preferredRun === "all" ? preferredRun : defaultRun;
+    select.disabled = !data.runs.length;
+
+    const initialQuery = permalink.get("q") || "";
+    const state = {
+      skill: null,
+      document: null,
+      tab: initialQuery.trim() ? "commands" : "documents",
+      query: initialQuery.trim().toLowerCase(),
+      limit: PAGE_SIZE,
+    };
+    byId("search").value = initialQuery;
+    let filtered;
+
+    function langfuseProjectUrl() {
+      if (!data.langfuse?.baseUrl || !data.langfuse?.project) return null;
+      try {
+        const url = new URL(data.langfuse.baseUrl);
+        if (!["http:", "https:"].includes(url.protocol) || url.username || url.password) return null;
+        url.pathname = url.pathname.replace(/\/$/, "") + "/project/" + encodeURIComponent(data.langfuse.project);
+        url.search = "";
+        url.hash = "";
+        return url.href;
+      } catch {
+        return null;
+      }
+    }
+    const projectUrl = langfuseProjectUrl();
+
+    function getLinks(call, evidence) {
+      const links = new Map();
+      for (const [id, kind] of call.links || []) {
+        if (!documentsById.has(id) || !Object.hasOwn(EVIDENCE, kind)) continue;
+        if (evidence !== "all" && kind !== evidence) continue;
+        if (!links.has(id)) links.set(id, new Set());
+        links.get(id).add(kind);
+      }
+      return links;
+    }
+
+    function indexRun() {
+      const calls = select.value === "all" ? data.calls : data.calls.filter((call) => call.run === select.value);
+      const visibleCalls = [];
+      const docUses = new Map();
+      const skillCalls = new Map();
+      const trialSkills = new Map();
+      const trialIds = new Set();
+      for (const call of calls) {
+        const trial = JSON.stringify([call.run, call.task, call.trace]);
+        trialIds.add(trial);
+        if (!trialSkills.has(trial)) trialSkills.set(trial, new Set());
+        const usedSkills = new Set();
+        const links = getLinks(call, evidenceSelect.value);
+        if (evidenceSelect.value === "all" || links.size) visibleCalls.push(call);
+        for (const [id, kinds] of links) {
+          if (!docUses.has(id)) docUses.set(id, emptyUse());
+          const use = docUses.get(id);
+          use.calls.push({ call, kinds });
+          for (const kind of kinds) use.counts[kind] += 1;
+          const skill = documentsById.get(id).skill;
+          if (skillsById.has(skill)) usedSkills.add(skill);
+        }
+        for (const skill of usedSkills) {
+          if (!skillCalls.has(skill)) skillCalls.set(skill, []);
+          skillCalls.get(skill).push(call);
+          if (!call.index) trialSkills.get(trial).add(skill);
+        }
+      }
+
+      const edgeCounts = new Map();
+      for (const skillSet of trialSkills.values()) {
+        const ids = [...skillSet].sort();
+        for (let first = 0; first < ids.length; first += 1) {
+          for (let second = first + 1; second < ids.length; second += 1) {
+            const pair = JSON.stringify([ids[first], ids[second]]);
+            edgeCounts.set(pair, (edgeCounts.get(pair) || 0) + 1);
+          }
+        }
+      }
+      filtered = { calls: visibleCalls, docUses, skillCalls, edgeCounts, trialIds };
+      renderStats();
+      render();
+    }
+
+    function renderStats() {
+      const chosenRuns = select.value === "all" ? data.runs : data.runs.filter((run) => run.id === select.value);
+      const simulations = chosenRuns.reduce((count, run) => count + Number(run.simulations || 0), 0);
+      const entries = [
+        [simulations || filtered.trialIds.size, "Simulations"],
+        [filtered.calls.length, evidenceSelect.value === "all" ? "Shell calls" : "Matching calls"],
+        [filtered.docUses.size, "Documents linked"],
+        [filtered.skillCalls.size, "Skills linked"],
+      ];
+      byId("stats").replaceChildren(...entries.map(([count, label]) => {
+        const item = create("div");
+        item.append(create("strong", number(count)), create("span", label));
+        return item;
+      }));
+      const run = runsById.get(select.value);
+      if (projectUrl) {
+        const link = byId("langfuse-link");
+        link.href = run?.session ? projectUrl + "/sessions/" + encodeURIComponent(run.session) : projectUrl;
+        link.textContent = run?.session ? "Langfuse session" : "Langfuse";
+        link.hidden = false;
+      }
+      const messages = [];
+      if (run?.partial) messages.push("Partial run snapshot");
+      if (run?.session) messages.push("Session " + run.session);
+      if (run?.source) messages.push(run.source);
+      const note = byId("run-note");
+      note.textContent = messages.join(" · ");
+      note.hidden = !messages.length;
+    }
+
+    function emptyUse() {
+      return { calls: [], counts: { operand: 0, returned: 0, content: 0 } };
+    }
+
+    function docUse(doc) {
+      return filtered.docUses.get(doc.id) || emptyUse();
+    }
+
+    function evidenceCounts(use) {
+      return Object.entries(EVIDENCE).map(([kind, info]) => {
+        return number(use.counts[kind]) + " " + info.label.toLowerCase();
+      }).join(" · ");
+    }
+
+    function evidenceColor(use) {
+      const colors = Object.entries(EVIDENCE).filter(([kind]) => use.counts[kind]).map(([, info]) => info.color);
+      if (colors.length < 2) return colors[0] || "var(--unused)";
+      const stops = colors.map((color, index) => color + " " + (index / colors.length * 100) + "% " + ((index + 1) / colors.length * 100) + "%");
+      return "linear-gradient(90deg, " + stops.join(", ") + ")";
+    }
+
+    function sortDocuments(documents) {
+      return [...documents].sort((a, b) => docUse(b).calls.length - docUse(a).calls.length || a.title.localeCompare(b.title));
+    }
+
+    function changeScope(skill, doc = null) {
+      state.skill = skill;
+      state.document = doc;
+      setTab(doc ? "commands" : "documents");
+    }
+
+    function setTab(tab, focus = false) {
+      state.tab = tab;
+      state.limit = PAGE_SIZE;
+      state.query = "";
+      byId("search").value = "";
+      render();
+      if (focus) byId(tab + "-tab").focus();
+    }
+
+    function render() {
+      renderGraph();
+      renderInspector();
+    }
+
+    function graphButton(x, y, className) {
+      const button = create("button", undefined, "graph-node " + className);
+      button.type = "button";
+      button.style.left = x + "px";
+      button.style.top = y + "px";
+      return button;
+    }
+
+    function fillSkillButton(button, skill, width) {
+      const count = (documentsBySkill.get(skill.id) || []).filter((doc) => filtered.docUses.has(doc.id)).length;
+      button.style.width = width + "px";
+      button.append(create("span", skill.label, "skill-name"), create("span", number(count) + " linked", "skill-count"));
+      button.title = skill.description || skill.label;
+      if (count) button.classList.add("active");
+    }
+
+    function renderGraph() {
+      const area = byId("graph-area");
+      const canvas = byId("graph-canvas");
+      const nodes = byId("graph-nodes");
+      const width = area.clientWidth;
+      const height = area.clientHeight;
+      const scale = window.devicePixelRatio || 1;
+      canvas.width = width * scale;
+      canvas.height = height * scale;
+      const context = canvas.getContext("2d");
+      if (context) context.scale(scale, scale);
+      nodes.replaceChildren();
+      const skill = skillsById.get(state.skill);
+      byId("back-to-skills").hidden = !skill;
+      byId("graph-heading").textContent = skill ? skill.label : "Skills";
+      if (skill) {
+        renderCluster(context, nodes, skill, width, height);
+      } else {
+        renderOverview(context, nodes, width, height);
+      }
+    }
+
+    function renderOverview(context, nodes, width, height) {
+      if (!data.skills.length) {
+        byId("graph-note").textContent = "No graph data is embedded in this file.";
+        return;
+      }
+      const columns = Math.min(data.skills.length, width > 760 ? 4 : width > 520 ? 3 : 2);
+      const rows = Math.ceil(data.skills.length / columns);
+      const cellWidth = width / columns;
+      const positions = new Map();
+      for (const [index, skill] of data.skills.entries()) {
+        const x = (index % columns + .5) * cellWidth;
+        const y = (Math.floor(index / columns) + .5) * height / rows;
+        const button = graphButton(x, y, "skill-node");
+        fillSkillButton(button, skill, Math.min(144, cellWidth - 14));
+        button.addEventListener("click", () => {
+          changeScope(skill.id);
+          byId("back-to-skills").focus({ preventScroll: true });
+        });
+        nodes.append(button);
+        positions.set(skill.id, { x, y });
+      }
+
+      if (context) {
+        const max = Math.max(1, ...filtered.edgeCounts.values());
+        for (const [pair, count] of filtered.edgeCounts) {
+          const [a, b] = JSON.parse(pair);
+          const from = positions.get(a);
+          const to = positions.get(b);
+          if (!from || !to) continue;
+          const weight = count / max;
+          context.strokeStyle = "rgba(106, 209, 209, " + (.12 + weight * .65) + ")";
+          context.lineWidth = 1 + weight * 3;
+          context.beginPath();
+          context.moveTo(from.x, from.y);
+          context.quadraticCurveTo((from.x + to.x) / 2 + 20, (from.y + to.y) / 2 - 23, to.x, to.y);
+          context.stroke();
+        }
+      }
+      byId("graph-note").textContent = "Edges connect skills linked in the same trial, excluding index listings. Select a skill to see its documents.";
+    }
+
+    function renderCluster(context, nodes, skill, width, height) {
+      const docs = sortDocuments(documentsBySkill.get(skill.id) || []);
+      const cx = width / 2;
+      const cy = height / 2;
+      const margin = Math.min(width, height) < 390 ? 14 : 20;
+      const outer = Math.min(cx, cy) - margin;
+      const ringCount = Math.max(0, Math.floor((outer - 42) / 32));
+      let start = 0;
+      for (let ring = 0; ring <= ringCount && start < docs.length; ring += 1) {
+        const radius = Math.min(outer, 62 + ring * 32);
+        const rx = radius * (cx - margin) / Math.max(1, outer);
+        const ry = radius * (cy - margin) / Math.max(1, outer);
+        const capacity = Math.max(1, Math.floor(2 * Math.PI * Math.min(rx, ry) / 30));
+        const count = Math.min(docs.length - start, capacity);
+        for (let index = 0; index < count; index += 1) {
+          const doc = docs[start + index];
+          const angle = (index / count) * 2 * Math.PI - Math.PI / 2 + ring * .31;
+          const x = cx + rx * Math.cos(angle);
+          const y = cy + ry * Math.sin(angle);
+          const use = docUse(doc);
+          const button = graphButton(x, y, "document-node");
+          button.style.setProperty("--dot-color", evidenceColor(use));
+          button.style.setProperty("--dot-size", (8 + Math.min(11, Math.sqrt(use.calls.length) * 3)) + "px");
+          button.title = doc.title + " · " + number(use.calls.length) + " calls";
+          button.setAttribute("aria-label", button.title);
+          button.setAttribute("aria-pressed", String(state.document === doc.id));
+          button.addEventListener("click", () => {
+            changeScope(skill.id, doc.id);
+            byId("commands-tab").focus({ preventScroll: true });
+          });
+          nodes.append(button);
+
+          if (context) {
+            context.strokeStyle = use.calls.length ? "rgba(133, 219, 216, .35)" : "rgba(167, 196, 220, .14)";
+            context.lineWidth = 1;
+            context.beginPath();
+            context.moveTo(cx, cy);
+            context.lineTo(x, y);
+            context.stroke();
+          }
+        }
+        start += count;
+      }
+      const center = graphButton(cx, cy, "skill-node center active");
+      center.disabled = true;
+      fillSkillButton(center, skill, Math.min(132, width * .34));
+      nodes.append(center);
+      const visible = start < docs.length ? " · Showing " + number(start) + " highest-access documents on the graph" : "";
+      byId("graph-note").textContent = number(docs.length) + " documents in this skill" + visible + ". All are available in the Documents tab.";
+    }
+
+    function renderInspector() {
+      const doc = documentsById.get(state.document);
+      const skill = skillsById.get(state.skill);
+      const scope = byId("scope");
+      scope.replaceChildren();
+      byId("clear-document").hidden = !doc;
+      const docsTab = state.tab === "documents";
+      for (const tab of ["documents", "commands"]) {
+        const button = byId(tab + "-tab");
+        button.setAttribute("aria-selected", String(tab === state.tab));
+        button.tabIndex = tab === state.tab ? 0 : -1;
+      }
+      byId("records").setAttribute("aria-labelledby", state.tab + "-tab");
+      const searchLabel = docsTab ? "Search titles, files or families" : "Search commands, tasks or traces";
+      const search = byId("search");
+      search.placeholder = searchLabel;
+      search.setAttribute("aria-label", searchLabel);
+
+      if (doc) {
+        const use = docUse(doc);
+        scope.append(
+          create("strong", doc.title),
+          create("code", doc.source || doc.file),
+          create("p", doc.family + " · " + evidenceCounts(use), "subtle"),
+        );
+      } else if (skill) {
+        scope.append(create("strong", skill.label), create("p", skill.description || "", "subtle"));
+      } else {
+        scope.append(create("p", "Select a skill, or search the corpus and recorded commands.", "subtle"));
+      }
+      renderRecords();
+    }
+
+    function renderRecords(keepScroll = false) {
+      const records = byId("records");
+      const previousScroll = keepScroll ? records.scrollTop : 0;
+      const entries = state.tab === "documents" ? matchingDocuments() : matchingCommands();
+      const term = state.tab === "documents" ? "document" : "command";
+      byId("inspector-summary").textContent = number(entries.length) + " " + term + (entries.length === 1 ? "" : "s");
+      records.replaceChildren();
+      for (const entry of entries.slice(0, state.limit)) {
+        if (state.tab === "documents") {
+          records.append(documentCard(entry));
+        } else {
+          const card = commandCard(entry);
+          if (entries.length === 1 && state.query) card.open = true;
+          records.append(card);
+        }
+      }
+      if (!entries.length) {
+        records.append(create("p", "No " + term + "s match this view.", "empty"));
+      } else if (entries.length > state.limit) {
+        const more = create("button", "Show more", "button");
+        more.type = "button";
+        more.addEventListener("click", () => {
+          state.limit += PAGE_SIZE;
+          renderRecords(true);
+        });
+        records.append(more);
+      }
+      records.scrollTop = previousScroll;
+    }
+
+    function matchingDocuments() {
+      const docs = state.skill ? documentsBySkill.get(state.skill) || [] : data.documents;
+      return sortDocuments(docs.filter((doc) => [doc.title, doc.file, doc.family].join(" ").toLowerCase().includes(state.query)));
+    }
+
+    function matchingCommands() {
+      const doc = documentsById.get(state.document);
+      const calls = doc
+        ? docUse(doc).calls
+        : (state.skill ? filtered.skillCalls.get(state.skill) || [] : filtered.calls).map((call) => ({ call, kinds: null }));
+      const turn = /(?:^|\s)turn\s+(\d+)(?:\s|$)/.exec(state.query);
+      const query = turn ? state.query.replace(turn[0], " ").trim() : state.query;
+      return calls.filter(({ call }) => {
+        if (turn && String(call.turn) !== turn[1]) return false;
+        return [call.command, call.task, call.trace, call.commandStatus, call.source, call.requestor]
+          .join(" ").toLowerCase().includes(query);
+      });
+    }
+
+    function documentCard(doc) {
+      const use = docUse(doc);
+      const button = create("button", undefined, "record doc-entry");
+      button.type = "button";
+      button.append(
+        create("span", doc.title, "record-title"),
+        create("code", doc.file, "record-meta"),
+        create("span", number(use.calls.length) + " calls · " + evidenceCounts(use), "record-meta"),
+      );
+      button.addEventListener("click", () => {
+        changeScope(doc.skill, doc.id);
+        byId("commands-tab").focus({ preventScroll: true });
+      });
+      return button;
+    }
+
+    function commandCard({ call, kinds }) {
+      const item = create("details", undefined, "record");
+      const summary = create("summary");
+      summary.append(
+        create("span", [call.task, "Turn " + call.turn].filter(Boolean).join(" · ")),
+        create("code", call.command, "command-preview"),
+      );
+      item.append(summary);
+      const meta = create("div", undefined, "record-meta");
+      if (select.value === "all") meta.append(create("span", runsById.get(call.run)?.label || call.run));
+      if (call.trace) meta.append(create("span", "Trace " + call.trace));
+      if (call.requestor) meta.append(create("span", call.requestor, "tag"));
+      if (call.commandStatus !== undefined && call.commandStatus !== null) meta.append(create("span", String(call.commandStatus), "tag"));
+      if (call.index) meta.append(create("span", "Index listing", "tag"));
+      if (projectUrl && call.langfuseTrace) {
+        const link = create("a", "Open trace in Langfuse");
+        link.href = projectUrl + "/traces/" + encodeURIComponent(call.langfuseTrace);
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        meta.append(link);
+      }
+      if (kinds) addLinkTags(meta, kinds);
+      item.append(meta, create("pre", call.command));
+      if (call.source) item.append(create("code", call.source, "record-meta"));
+
+      const linked = getLinks(call, evidenceSelect.value);
+      if (linked.size) {
+        const files = create("div", undefined, "linked-docs");
+        for (const [id, kinds] of linked) {
+          const doc = documentsById.get(id);
+          const button = create("button", undefined, "linked-doc");
+          button.type = "button";
+          button.append(create("code", doc.file));
+          addLinkTags(button, kinds);
+          button.addEventListener("click", () => {
+            changeScope(doc.skill, doc.id);
+            byId("commands-tab").focus({ preventScroll: true });
+          });
+          files.append(button);
+        }
+        item.append(files);
+      }
+      return item;
+    }
+
+    function addLinkTags(parent, kinds) {
+      for (const kind of kinds) parent.append(create("span", EVIDENCE[kind].label, "tag " + kind));
+    }
+
+    function changeFilter() {
+      state.limit = PAGE_SIZE;
+      indexRun();
+    }
+    select.addEventListener("change", changeFilter);
+    evidenceSelect.addEventListener("change", changeFilter);
+    byId("back-to-skills").addEventListener("click", () => {
+      changeScope(null);
+      byId("graph-nodes").querySelector("button")?.focus({ preventScroll: true });
+    });
+    byId("clear-document").addEventListener("click", () => {
+      changeScope(state.skill);
+      byId("documents-tab").focus({ preventScroll: true });
+    });
+    for (const tab of ["documents", "commands"]) {
+      const button = byId(tab + "-tab");
+      button.addEventListener("click", () => setTab(tab));
+      button.addEventListener("keydown", (event) => {
+        if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) {
+          event.preventDefault();
+          const target = event.key === "Home" ? "documents" : event.key === "End" ? "commands"
+            : tab === "documents" ? "commands" : "documents";
+          setTab(target, true);
+        }
+      });
+    }
+    byId("search").addEventListener("input", (event) => {
+      state.query = event.target.value.trim().toLowerCase();
+      state.limit = PAGE_SIZE;
+      renderRecords();
+    });
+
+    indexRun();
+    new ResizeObserver(renderGraph).observe(byId("graph-area"));
+  </script>
+</body>
+</html>

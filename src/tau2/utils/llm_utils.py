@@ -672,20 +672,33 @@ def _generate_once(
     }
     request_timestamp = datetime.now().isoformat()
 
+    sdk_python = os.environ.get("TAU2_OPENAI_AGENTS_PYTHON")
+    sdk_active = (
+        sdk_python
+        and model.removeprefix("anthropic/") == "claude-sonnet-5-5"
+        and call_name in {"agent_response", "user_simulator_response"}
+    )
     start_time = time.perf_counter()
     try:
-        response = completion(
+        completion_args = dict(
             model=api_model,
             messages=litellm_messages,
             tools=tools_schema,
             tool_choice=tool_choice,
             **kwargs,
         )
+        if sdk_active:
+            from tau2.utils.openai_agents_bridge import complete_with_openai_agents
+
+            response = complete_with_openai_agents(sdk_python, **completion_args)
+        else:
+            response = completion(**completion_args)
     except Exception as e:
         logger.error(e)
         raise e
     generation_time_seconds = time.perf_counter() - start_time
-    cost = get_response_cost(response)
+    sdk_cost = response._hidden_params.get("response_cost") if sdk_active else None
+    cost = sdk_cost if sdk_cost is not None else get_response_cost(response)
     usage = get_response_usage(response)
 
     response_choice = response.choices[0]
@@ -711,13 +724,16 @@ def _generate_once(
     ]
     tool_calls = tool_calls or None
 
+    raw_data = response.to_dict()
+    if sdk_active:
+        raw_data["tau2_model_backend"] = "openai-agents-sdk/0.26.0"
     message = AssistantMessage(
         role="assistant",
         content=content,
         tool_calls=tool_calls,
         cost=cost,
         usage=usage,
-        raw_data=response.to_dict(),
+        raw_data=raw_data,
         generation_time_seconds=generation_time_seconds,
     )
 

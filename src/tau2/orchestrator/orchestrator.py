@@ -29,6 +29,7 @@ from tau2.data_model.simulation import SimulationRun, TerminationReason
 from tau2.data_model.tasks import EnvFunctionCall, InitializationData, Task
 from tau2.environment.environment import Environment, EnvironmentInfo
 from tau2.orchestrator.modes import CommunicationMode
+from tau2.orchestrator.state_trace import BankingStateTrace
 from tau2.user.user_simulator import DummyUser, UserSimulator, UserState
 from tau2.user.user_simulator_base import (
     HalfDuplexUser,
@@ -48,6 +49,45 @@ class Role(str, Enum):
 DEFAULT_FIRST_AGENT_MESSAGE = AssistantMessage(
     role="assistant", content="Hi! How can I help you today?", cost=0.0
 )
+
+
+class ToolCallHooks:
+    """Observe tool calls at the live execution boundary.
+
+    Hooks receive copies of the call and result. Hook failures are logged
+    separately from tool failures.
+    """
+
+    def before(self, simulation_id: str, call: ToolCall) -> None:
+        """Observe a call immediately before it reaches the environment."""
+        logger.debug(
+            "Tool call started: simulation={} call={} role={} tool={}",
+            simulation_id,
+            call.id,
+            call.requestor,
+            call.name,
+        )
+
+    def after(
+        self,
+        simulation_id: str,
+        call: ToolCall,
+        result: Optional[ToolMessage],
+        elapsed_seconds: float,
+    ) -> None:
+        """Observe the result, or None if dispatch raised, before routing it."""
+        logger.debug(
+            "Tool call finished: simulation={} call={} role={} tool={} "
+            "status={} tool_error={} elapsed_ms={:.2f}",
+            simulation_id,
+            call.id,
+            call.requestor,
+            call.name,
+            result.execution_status if result is not None else "raised",
+            result.error if result is not None else True,
+            elapsed_seconds * 1000,
+        )
+
 
 # Type variables for generic orchestrators
 # Base types for BaseOrchestrator - unbound to allow both half-duplex and full-duplex
@@ -101,6 +141,8 @@ class BaseOrchestrator(ABC, Generic[BaseAgentT, BaseUserT, TrajectoryItemT]):
         simulation_id: Optional[str] = None,
         timeout: Optional[float] = None,
         call_context: Optional[CallContext] = None,
+        tool_call_hooks: Optional[ToolCallHooks] = None,
+        state_trace: Optional[BankingStateTrace] = None,
     ):
         """
         Initialize the base orchestrator.
@@ -118,6 +160,7 @@ class BaseOrchestrator(ABC, Generic[BaseAgentT, BaseUserT, TrajectoryItemT]):
             timeout: Maximum wallclock time in seconds. None means no timeout.
             call_context: Resolved language, persona and scoring context of a
                 runner-built call; None for hand-built orchestrators.
+            tool_call_hooks: Optional observers around live environment dispatch.
         """
         self.call_context = call_context
         self.domain = domain
@@ -127,6 +170,8 @@ class BaseOrchestrator(ABC, Generic[BaseAgentT, BaseUserT, TrajectoryItemT]):
         self.task = task
         self.seed = seed
         self.simulation_id = simulation_id or str(uuid.uuid4())
+        self.tool_call_hooks = tool_call_hooks
+        self.state_trace = state_trace
 
         # State tracking
         self.agent_state: Optional[Any] = None
@@ -271,6 +316,11 @@ class BaseOrchestrator(ABC, Generic[BaseAgentT, BaseUserT, TrajectoryItemT]):
         except Exception as e:
             logger.warning(f"Error during user cleanup: {e}")
 
+    def record_state(self, phase: str, **details) -> None:
+        """Record a live snapshot when a banking state trace is configured."""
+        if self.state_trace is not None:
+            self.state_trace.record(self, phase, **details)
+
     def run(self) -> SimulationRun:
         """
         Run the simulation.
@@ -286,14 +336,19 @@ class BaseOrchestrator(ABC, Generic[BaseAgentT, BaseUserT, TrajectoryItemT]):
         """
         self._run_start_time = get_now()
         self._run_start_perf = time.perf_counter()
+        self.record_state("initializing")
         self.initialize()
+        self.record_state("initialized")
 
         finalized = False
         try:
             while not self.done:
+                self.record_state("step_started")
                 self.step()
                 self._check_termination()
+                self.record_state("step_finished")
             result = self._finalize()
+            self.record_state("finalized")
             finalized = True
             return result
         finally:
@@ -336,11 +391,56 @@ class BaseOrchestrator(ABC, Generic[BaseAgentT, BaseUserT, TrajectoryItemT]):
         """
         tool_results = []
         for tool_call in tool_calls:
-            tool_result = self.environment.get_response(tool_call)
+            tool_result = self._execute_tool_call(tool_call)
             if tool_result.error:
                 self.num_errors += 1
             tool_results.append(tool_result)
         return tool_results
+
+    def _execute_tool_call(self, call: ToolCall) -> ToolMessage:
+        hooks = self.tool_call_hooks
+        if hooks is None and self.state_trace is None:
+            return self.environment.get_response(call)
+
+        if hooks is not None:
+            try:
+                hooks.before(self.simulation_id, call.model_copy(deep=True))
+            except Exception:
+                logger.warning("Pre-tool hook failed for call {}", call.id)
+
+        tool_details = {"call_id": call.id, "caller": call.requestor, "tool": call.name}
+        self.record_state("tool_started", **tool_details)
+        start = time.perf_counter()
+        result = None
+        try:
+            result = self.environment.get_response(call)
+            return result
+        finally:
+            elapsed = time.perf_counter() - start
+            self.record_state(
+                "tool_finished",
+                **tool_details,
+                elapsed_ms=round(elapsed * 1000, 3),
+                execution_status=result.execution_status
+                if result is not None
+                else "raised",
+                tool_error=result.error if result is not None else True,
+                returned_error_text=(
+                    result is not None
+                    and isinstance(result.content, str)
+                    and result.content.startswith("Error:")
+                ),
+            )
+            if hooks is not None:
+                try:
+                    hooks.after(
+                        self.simulation_id,
+                        call.model_copy(deep=True),
+                        result.model_copy(deep=True) if result is not None else None,
+                        elapsed,
+                    )
+                except Exception:
+                    logger.warning("Post-tool hook failed for call {}", call.id)
 
     def _wrap_tool_results(self, tool_results: list[ToolMessage]) -> Message:
         """
@@ -420,6 +520,8 @@ class Orchestrator(BaseOrchestrator[AgentT, UserT, Message]):
         validate_communication: bool = False,
         timeout: Optional[float] = None,
         call_context: Optional[CallContext] = None,
+        tool_call_hooks: Optional[ToolCallHooks] = None,
+        state_trace: Optional[BankingStateTrace] = None,
     ):
         """
         Initialize the Orchestrator for managing simulation between Agent, User, and Environment.
@@ -444,6 +546,7 @@ class Orchestrator(BaseOrchestrator[AgentT, UserT, Message]):
                                    messages with both text and tool calls). Defaults to False.
             timeout: Maximum wallclock time in seconds. None means no timeout.
             call_context: Resolved language, persona and scoring context.
+            tool_call_hooks: Optional observers around live environment dispatch.
         """
         # Initialize base class
         super().__init__(
@@ -458,6 +561,8 @@ class Orchestrator(BaseOrchestrator[AgentT, UserT, Message]):
             simulation_id=simulation_id,
             timeout=timeout,
             call_context=call_context,
+            tool_call_hooks=tool_call_hooks,
+            state_trace=state_trace,
         )
 
         # Half-duplex specific attributes

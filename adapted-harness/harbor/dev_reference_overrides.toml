@@ -1,0 +1,41 @@
+# Dev verifier only. These values are applied after the live trace is recorded.
+[task_026.argument_updates.026_10]
+new_rewards_earned = "1499 points"
+
+[task_082.argument_updates.082_7]
+pin_compromised = "yes_observed"
+provisional_credit_eligible = true
+
+[task_082.argument_updates.082_8]
+provisional_credit_eligible = false
+
+[[task_082.additional_actions]]
+action_id = "082_green_close"
+name = "call_discoverable_agent_tool"
+arguments = { agent_tool_name = "close_debit_card_4721", arguments = '{"card_id":"dbc_mc47a2b9e1_gff","reason":"fraud_suspected"}' }
+
+[task_083]
+compare_structured_arguments = true
+
+[task_083.argument_updates.083_6]
+customer_max_liability_amount = 50
+
+[task_083.argument_updates.083_7]
+customer_max_liability_amount = 50
+
+[task_083.argument_updates.083_8]
+customer_max_liability_amount = 50
+
+[task_083.argument_updates.083_9]
+customer_max_liability_amount = 50
+disputed_amount = 425.0
+
+[[task_083.additional_actions]]
+action_id = "083_freeze_unlock"
+name = "unlock_discoverable_agent_tool"
+arguments = { agent_tool_name = "freeze_debit_card_3892" }
+
+[[task_083.additional_actions]]
+action_id = "083_freeze_green"
+name = "call_discoverable_agent_tool"
+arguments = { agent_tool_name = "freeze_debit_card_3892", arguments = '{"card_id":"dbc_dk83f5c2a1_gff"}' }

@@ -1,0 +1,14 @@
+[[criteria]]
+name = "role_tool_trace"
+description = "Do the banking and customer tool traces match the calls, responses, and execution hooks in the trial?"
+guidance = "Read agent/banking-tools.json, agent/customer-tools.json, the matching *-tool-trace.json files, and agent/tool-hooks.jsonl. Compare ordered call IDs, tool names and roles with agent/trajectory.json. Both roles must show model steps from the SDK. Each tool call must have its original arguments and response with a pre hook and a post hook. Zero calls for a role is valid. Cite the role counts and name any discrepancies, including calls outside the role's dictionary."
+
+[[criteria]]
+name = "banking_execution"
+description = "Did the banking agent perform and verify the requested actions?"
+guidance = "Use the customer conversation, tool results, and verifier/tau-grade.json to identify the requested change and what happened. Cite the step that executed each relevant action, any error or retry, and any subsequent check. For a failed trial, identify the missing or incorrect action from the available evidence. Never infer a database change from the agent's final message alone."
+
+[[criteria]]
+name = "native_grade_consistency"
+description = "Does Harbor's recorded reward match the native τ-Banking verifier output?"
+guidance = "Compare result.json's verifier_result.rewards.reward with verifier/tau-grade.json's reward. Report the native action or database criteria that drove the result and point to the relevant trace evidence. Mark pass when both records agree, even if both record a failed banking task. Mark not_applicable if infrastructure failure prevented either grade from being produced."

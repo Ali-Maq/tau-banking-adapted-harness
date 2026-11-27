@@ -1267,6 +1267,22 @@ def run_domain(config: RunConfig) -> Results:
     metrics = compute_metrics(simulation_results)
     ConsoleDisplay.display_agent_metrics(metrics)
 
+    if (
+        config.domain == "banking_knowledge"
+        and os.environ.get("TAU2_LANGFUSE_ENABLED") == "1"
+    ):
+        from tau2.runner.banking_langfuse import ExportError, export_saved_run
+
+        try:
+            logger.info(export_saved_run(save_path))
+        except ExportError as exc:
+            logger.warning(
+                "Langfuse export failed. The local results are saved. {}", exc
+            )
+        except Exception:
+            # Optional telemetry must not change the completed evaluation.
+            logger.warning("Langfuse export failed. The local results are saved.")
+
     return simulation_results
 
 

@@ -579,6 +579,12 @@ RETRIEVAL_VARIANTS: Dict[str, RetrievalVariant] = {
         build_prompt=standard_prompt,
         shell=ShellSpec(allow_writes=False),
     ),
+    "terminal_use_handoff_preflight": RetrievalVariant(
+        name="terminal_use_handoff_preflight",
+        prompt_template=PROMPTS_DIR / "agentic_search_handoff_preflight.md",
+        build_prompt=standard_prompt,
+        shell=ShellSpec(allow_writes=False),
+    ),
     "terminal_use_write": RetrievalVariant(
         name="terminal_use_write",
         prompt_template=PROMPTS_DIR / "agentic_search_write.md",

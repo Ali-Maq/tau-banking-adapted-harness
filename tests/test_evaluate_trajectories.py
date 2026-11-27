@@ -312,6 +312,50 @@ class TestRegradingOptions:
         captured = self._capture_eval_kwargs(monkeypatch, results)
         assert captured[0]["env_kwargs"] is None
 
+    def test_fresh_banking_tasks_use_recorded_retrieval_config(self, monkeypatch):
+        from tau2.data_model.tasks import Action
+        from tau2.registry import registry
+
+        saved_task = _make_task("t0")
+        current_task = saved_task.model_copy(deep=True)
+        current_task.required_documents = ["current banking procedure"]
+        current_task.evaluation_criteria = EvaluationCriteria(
+            actions=[
+                Action(
+                    action_id="t0_0",
+                    name="call_discoverable_agent_tool",
+                    arguments={
+                        "agent_tool_name": "get_bank_account_transactions_9173",
+                        "arguments": "{}",
+                    },
+                )
+            ]
+        )
+        monkeypatch.setattr(
+            registry, "get_tasks_loader", lambda domain: lambda split: [current_task]
+        )
+        info = _make_info()
+        info.environment_info = EnvironmentInfo(
+            domain_name="banking_knowledge", policy="recorded policy"
+        )
+        info.retrieval_config = "grep_only"
+        info.retrieval_config_kwargs = {"grep_top_k": 7}
+        results = Results(
+            info=info,
+            tasks=[saved_task],
+            simulations=[_make_half_duplex_sim(saved_task.id)],
+        )
+
+        captured = self._capture_eval_kwargs(monkeypatch, results, fresh_tasks=True)[0]
+
+        assert captured["task"] == current_task
+        assert captured["env_kwargs"] == {
+            "retrieval_variant": "grep_only",
+            "retrieval_kwargs": {"grep_top_k": 7},
+            "task": current_task,
+            "read_log_allowlist": {"get_bank_account_transactions_9173"},
+        }
+
     def test_fresh_tasks_reloads_task_definitions(self, monkeypatch):
         """--fresh-tasks must grade against the current data-dir task
         definitions, not the ones embedded in the results file."""

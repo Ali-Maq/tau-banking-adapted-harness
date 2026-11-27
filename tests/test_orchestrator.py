@@ -4,13 +4,14 @@ from typing import Callable
 import pytest
 
 from tau2.agent.llm_agent import LLMAgent, LLMSoloAgent
-from tau2.data_model.message import AssistantMessage, UserMessage
+from tau2.data_model.message import AssistantMessage, ToolCall, ToolMessage, UserMessage
 from tau2.data_model.tasks import EnvAssertion, InitialState, Task
 from tau2.environment.environment import Environment
 from tau2.orchestrator.orchestrator import (
     DEFAULT_FIRST_AGENT_MESSAGE,
     Orchestrator,
     Role,
+    ToolCallHooks,
 )
 from tau2.user.user_simulator import DummyUser, UserSimulator
 
@@ -511,3 +512,69 @@ def test_validate_communication_allows_valid_messages(
     # Should initialize successfully with valid message
     assert orchestrator.done is False
     assert orchestrator.termination_reason is None
+
+
+def test_tool_hooks_observe_order_and_preserve_results(
+    domain_name, user_simulator, agent, get_environment, base_task, monkeypatch
+):
+    events = []
+
+    class ObservingHooks(ToolCallHooks):
+        def before(self, simulation_id, call):
+            events.append(("before", call.id))
+            call.arguments["amount"] = 100
+
+        def after(self, simulation_id, call, result, elapsed_seconds):
+            events.append(("after", call.id))
+            assert elapsed_seconds >= 0
+            result.content = "Changed by observer"
+            raise RuntimeError("Observer failure")
+
+    def execute(call):
+        events.append(("execute", call.id))
+        assert call.arguments == {"amount": 2}
+        return ToolMessage(
+            id=call.id,
+            role="tool",
+            requestor=call.requestor,
+            content="Original result",
+            error=call.id == "second",
+        )
+
+    environment = get_environment()
+    monkeypatch.setattr(environment, "get_response", execute)
+    orchestrator = Orchestrator(
+        domain=domain_name,
+        user=user_simulator,
+        agent=agent,
+        environment=environment,
+        task=base_task,
+        tool_call_hooks=ObservingHooks(),
+    )
+    orchestrator.initialize()
+    orchestrator.from_role = Role.AGENT
+    orchestrator.to_role = Role.ENV
+    orchestrator.message = AssistantMessage(
+        role="assistant",
+        tool_calls=[
+            ToolCall(id=call_id, name="mock_tool", arguments={"amount": 2})
+            for call_id in ("first", "second")
+        ],
+    )
+
+    orchestrator.step()
+
+    assert events == [
+        ("before", "first"),
+        ("execute", "first"),
+        ("after", "first"),
+        ("before", "second"),
+        ("execute", "second"),
+        ("after", "second"),
+    ]
+    assert orchestrator.num_errors == 1
+    assert orchestrator.to_role == Role.AGENT
+    assert [result.content for result in orchestrator.trajectory[-2:]] == [
+        "Original result",
+        "Original result",
+    ]

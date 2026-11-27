@@ -1,0 +1,52 @@
+# Dev scenario setup. Customer instructions are visible only to the simulator.
+[task_026]
+instructions = """
+You want all independently verified reward errors fixed, including a material over-credit as well as under-credits. If the agent independently identifies either kind, agree to submit disputes for both. Use the transaction IDs the agent supplies. Do not infer a correction from a merchant name or invent missing transaction details.
+"""
+
+# These ordinary transactions should follow the published whole-point floor rule.
+[task_026.starting_rewards]
+txn_a8f1c2d3e402 = "1099 points"
+txn_b7e2d4c5f503 = "179 points"
+txn_a8f1c2d3e404 = "159 points"
+txn_a8f1c2d3e406 = "254 points"
+txn_b7e2d4c5f507 = "22 points"
+txn_b7e2d4c5f509 = "143 points"
+txn_a8f1c2d3e409 = "313 points"
+txn_a8f1c2d3e414 = "49 points"
+txn_b7e2d4c5f512 = "187 points"
+
+[task_048]
+instructions = """
+If you choose the bank's alternative card and submit its application, you decide to keep the original card open while you wait for a decision. Say so explicitly if the agent asks about closure. Ask whether the application went through, then move on to your next card as described above.
+"""
+
+[task_066]
+instructions = """
+Your $6,000 is a hard limit. You want the highest effective yield among products whose published minimums you can maintain with that amount. You want to avoid monthly maintenance charges, paid memberships, and credit-card annual fees. Wait for the agent to confirm the final eligible combination before applying for the credit card it actually recommends.
+"""
+
+[task_070]
+instructions = """
+Your agency was formed two years ago. If asked how old the business is, answer directly that it was formed two years ago. You know that it is under four years old even if you do not recall the day of the month.
+"""
+
+[task_071]
+instructions = """
+Your studio was formed two years ago. If asked, confirm it is under four years old. This is separate from the Cobalt Blue account, which you opened two months ago.
+"""
+
+[task_082]
+instructions = """
+Clarify the circumstances separately for each transaction. You never disclosed your Blue PIN to anyone. You suspect someone found it written in the lost wallet. You had your Blue card when the earlier FitLife charge occurred, and the PIN was unrelated to that merchant dispute. You want to file FitLife without any optional provisional credit. You have no reason to believe the Green Fee-Free PIN was compromised for either dispute. For the compromised Green Fee-Free card, you consent to closing it, and you will come back to order the replacement after the applicable waiting period. Order the eligible Blue replacement now using the free standard option.
+"""
+
+[task_083]
+instructions = """
+You are notifying Rho-Bank of all four disputes today after seeing them on the statement that became available today. Your previous contact was with merchants or the ATM operator. For the GameStop charge, you authorized $50 and dispute the remaining $425. You agree to temporarily freeze the Green Fee-Free card pending investigation and will discuss a new card after the investigation. You want to keep the Blue card active.
+"""
+
+[task_084]
+instructions = """
+If asked about statement dates, the Evergreen statement that includes the Bella's and Whole Foods charges became available November 13. You first saw the discrepancies earlier in your online activity. The Light Blue statement showing the old TechWorld charge became available October 31, and you only opened it on November 14. This conversation is your first report to the bank for these charges. If the agent offers provisional credit for the Bella's duplicate, accept it. When asking about TechWorld liability, ask how much of the disputed charge you could actually owe.
+"""

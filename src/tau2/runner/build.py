@@ -7,6 +7,7 @@ this layer and construct instances directly.
 """
 
 import hashlib
+import os
 import uuid
 from copy import deepcopy
 from pathlib import Path
@@ -37,7 +38,8 @@ from tau2.environment.environment import Environment
 from tau2.environment.tool import Tool
 from tau2.multilingual.agent_guidance import localized_transfer_policy
 from tau2.orchestrator.full_duplex_orchestrator import FullDuplexOrchestrator
-from tau2.orchestrator.orchestrator import Orchestrator
+from tau2.orchestrator.orchestrator import Orchestrator, ToolCallHooks
+from tau2.orchestrator.state_trace import BankingStateTrace
 from tau2.registry import registry
 from tau2.runner.elicitation import sample_run_complication, user_prompt_task
 from tau2.user.user_simulator import DummyUser, UserSimulator
@@ -638,6 +640,12 @@ def build_text_orchestrator(
         solo_mode=solo_mode,
     )
 
+    state_trace_directory = os.environ.get("TAU2_BANKING_STATE_TRACE_DIR")
+    state_trace = (
+        BankingStateTrace(Path(state_trace_directory), simulation_id)
+        if domain == "banking_knowledge" and state_trace_directory
+        else None
+    )
     orchestrator = Orchestrator(
         domain=domain,
         agent=agent,
@@ -652,6 +660,8 @@ def build_text_orchestrator(
         validate_communication=config.enforce_communication_protocol,
         timeout=config.timeout,
         call_context=context,
+        tool_call_hooks=ToolCallHooks() if domain == "banking_knowledge" else None,
+        state_trace=state_trace,
     )
 
     logger.debug(

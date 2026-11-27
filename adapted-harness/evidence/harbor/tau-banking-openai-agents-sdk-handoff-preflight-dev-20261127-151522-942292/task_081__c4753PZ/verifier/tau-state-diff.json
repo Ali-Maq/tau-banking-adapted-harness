@@ -1,0 +1,178 @@
+{
+  "reward_basis": [
+    "DB"
+  ],
+  "banking_db_match": false,
+  "customer_db_match": false,
+  "difference_count": 15,
+  "differences": [
+    {
+      "change": "dictionary_item_removed",
+      "path": [
+        "agent_discoverable_tools",
+        "data",
+        "63560e8d09d99795"
+      ],
+      "expected": {
+        "status": "CALLED",
+        "tool_name": "close_debit_card_4721"
+      }
+    },
+    {
+      "change": "dictionary_item_removed",
+      "path": [
+        "agent_discoverable_tools",
+        "data",
+        "dd16126aba16cc39"
+      ],
+      "expected": {
+        "status": "CALLED",
+        "tool_name": "order_debit_card_5739"
+      }
+    },
+    {
+      "change": "dictionary_item_removed",
+      "path": [
+        "bank_account_transaction_history",
+        "data",
+        "btxn_dcfee_c094d08f"
+      ],
+      "expected": {
+        "status": "posted",
+        "transaction_id": "btxn_dcfee_c094d08f"
+      }
+    },
+    {
+      "change": "dictionary_item_removed",
+      "path": [
+        "debit_card_orders",
+        "data",
+        "dcord_c24ac094d08f"
+      ],
+      "expected": {
+        "card_design": "CLASSIC",
+        "delivery_fee": 15.0,
+        "delivery_option": "EXPEDITED",
+        "status": "PENDING"
+      }
+    },
+    {
+      "change": "dictionary_item_removed",
+      "path": [
+        "debit_cards",
+        "data",
+        "dbc_afdc39c0e904"
+      ],
+      "expected": {
+        "card_design": "CLASSIC",
+        "issue_reason": "stolen",
+        "status": "PENDING"
+      }
+    },
+    {
+      "change": "dictionary_item_removed",
+      "path": [
+        "debit_cards",
+        "data",
+        "dbc_tm92c4d7e8_blue",
+        "closed_date"
+      ],
+      "expected": "[value omitted]"
+    },
+    {
+      "change": "dictionary_item_removed",
+      "path": [
+        "debit_cards",
+        "data",
+        "dbc_tm92c4d7e8_blue",
+        "closure_reason"
+      ],
+      "expected": "stolen"
+    },
+    {
+      "change": "dictionary_item_removed",
+      "path": [
+        "debit_cards",
+        "data",
+        "dbc_tm92c4d7e8_blue",
+        "unfrozen_date"
+      ],
+      "expected": "[value omitted]"
+    },
+    {
+      "change": "dictionary_item_removed",
+      "path": [
+        "debit_cards",
+        "data",
+        "dbc_tm92c4d7e8_gff",
+        "closed_date"
+      ],
+      "expected": "[value omitted]"
+    },
+    {
+      "change": "dictionary_item_removed",
+      "path": [
+        "debit_cards",
+        "data",
+        "dbc_tm92c4d7e8_gff",
+        "closure_reason"
+      ],
+      "expected": "stolen"
+    },
+    {
+      "change": "dictionary_item_removed",
+      "path": [
+        "debit_cards",
+        "data",
+        "dbc_tm92c4d7e8_gff",
+        "unfrozen_date"
+      ],
+      "expected": "[value omitted]"
+    },
+    {
+      "change": "dictionary_item_removed",
+      "path": [
+        "human_transfer_requests",
+        "data",
+        "transfer_request_4"
+      ],
+      "expected": {
+        "request_number": 4,
+        "status": "PENDING"
+      }
+    },
+    {
+      "change": "values_changed",
+      "path": [
+        "accounts",
+        "data",
+        "chk_tm92c4d7e8_blue",
+        "current_holdings"
+      ],
+      "expected": "[value omitted]",
+      "actual": "[value omitted]"
+    },
+    {
+      "change": "values_changed",
+      "path": [
+        "debit_cards",
+        "data",
+        "dbc_tm92c4d7e8_blue",
+        "status"
+      ],
+      "expected": "CLOSED",
+      "actual": "FROZEN"
+    },
+    {
+      "change": "values_changed",
+      "path": [
+        "debit_cards",
+        "data",
+        "dbc_tm92c4d7e8_gff",
+        "status"
+      ],
+      "expected": "CLOSED",
+      "actual": "FROZEN"
+    }
+  ]
+}

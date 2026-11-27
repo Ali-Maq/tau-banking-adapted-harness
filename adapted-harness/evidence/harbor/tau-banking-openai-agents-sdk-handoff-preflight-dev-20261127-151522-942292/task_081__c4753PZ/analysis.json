@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_081__c4753PZ",
+  "summary": "Customer Taylor Morrison reported a stolen wallet (3 debit cards, 2 credit cards) and asked to freeze everything and speak to a human. The agent verified the customer (step 14), froze all three debit cards (step 25), unfroze the Green card after the customer found it (step 29), ordered expedited stolen-card replacements for both credit cards (step 37), and filed three fraud disputes (step 47). When the customer asked to cancel and replace the Blue and Green Fee-Free debit cards (step 31), the agent said its system could not close frozen cards and left them frozen (step 34), then transferred to a human at the end (step 53). The agent never unlocked or tried close_debit_card or order_debit_card, and no tool result showed the claimed limitation. The native verifier gave reward 0.0 because the DB did not match: the Blue and GFF cards stayed FROZEN rather than CLOSED, and the expedited debit replacement order, its fee transaction and new PENDING card were missing.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "Trajectory has 45 tool calls: 42 banking-role (assistant) and 3 customer-role (request_human_agent_transfer at steps 2, 8, 51). banking-tool-trace.json has 42 calls and customer-tool-trace.json has 3, with IDs and names matching the trajectory. Both traces report openai-agents-sdk/0.26.0 backends and model_step_ids. tool-hooks.jsonl has 42 assistant and 3 user pre/post pairs; the ordered pre-hook call IDs and tools equal the trajectory order, and every post has status executed with no error. Every call is in its own role's dictionary, and no discrepancies were found.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "Executed and graded correct: log_verification (step 14), debit freezes of blue, gff and green (step 25), unfreeze of green (step 29), both credit card replacements (step 37, expedited, stolen), the dispute-history lookup (step 43) and the three disputes (step 47). The user then wanted the Blue and Green Fee-Free debit cards cancelled and replaced (step 31). At step 34 the agent asserted that the system cannot close a frozen card and left them frozen. It never unlocked close_debit_card_4721 or order_debit_card_5739 and never tried unfreeze plus close, even though unfreeze_debit_card_3893 had worked at step 29. The agent's reply is not evidence of a system limit. The missing actions were: unfreeze blue and gff, close both as stolen, and order an expedited CLASSIC replacement for Blue. Some debit-card details were left unresolved by the customer (step 35 deferred them), so the exact reference expectation for the debit replacement is partly uncertain.",
+      "outcome": "fail"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 0.0 and verifier/tau-grade.json reward is 0.0 (reward_basis DB, db_match false), so the two records agree. tau-state-diff.json shows 15 differences: blue and gff status CLOSED expected but FROZEN actual, missing closed_date and closure_reason, missing close_debit_card and order_debit_card discoverable-tool CALLED records, missing debit_card_orders dcord_c24ac094d08f, missing pending card dbc_afdc39c0e904, and missing fee transaction btxn_dcfee_c094d08f. The failed action checks 081_11b, 081_11c, 081_12-081_16 line up with the missing unfreeze, close and order steps. banking-live-config.json shows no simulator adjustment or revised reference profile (customer_scenario_adjusted false). The customer requested human transfers three times, while the reference expected a fourth (transfer_request_4 in the diff), but this does not change the cause of the grade.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.1668081
+}

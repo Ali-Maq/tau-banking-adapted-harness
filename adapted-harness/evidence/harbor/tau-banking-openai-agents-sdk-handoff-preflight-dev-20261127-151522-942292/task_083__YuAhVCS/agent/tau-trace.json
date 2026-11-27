@@ -1,0 +1,1221 @@
+{
+  "language_context": {
+    "language": "en",
+    "mode": "text",
+    "cross_lingual": false,
+    "pack_revision": "voice-v2-entity-order-v5-schema3-textneutral-voiceclauses",
+    "pack_sha256": "6453ef2c2f06ca34fb0a4f90841780913a2f7af28b680a08be402190876e6435",
+    "domain_revision": "registry-v1",
+    "tasks_sha256": "de4e59f43c14774c1f8abfc02ab8c72d1ce5bc6d7f3ce8fbd1db13f650ac9a4c",
+    "metadata_sha256": "ac339cd3fdf93280c5a6cceacef29f6024cadbb5c45bca9e0cda792bf8d1ba56",
+    "scenario_mode": "pack",
+    "scenario_sha256": null,
+    "localization_map_sha256": null,
+    "localization_revision": null,
+    "runtime_rules_version": null,
+    "runtime_rules_sha256": null,
+    "task_selection": {
+      "task_set_name": null,
+      "task_split_name": "base",
+      "task_kwargs": {}
+    },
+    "task_sha256": "2b215c5c79376a84f4f4003238d23534951f5cc897b78b51f41ed18d6ac9f6fb",
+    "canonical_task_id": "task_083",
+    "agent_greeting": "Hi! How can I help you today?",
+    "agent_language_clause": "Respond in English using Latin script; keep all tool calls, arguments, and structured outputs in English exactly as specified.",
+    "speech_insert_events_per_minute": null,
+    "backchannel_level": null,
+    "backchannel_prompt_version": null,
+    "caller_gender": null,
+    "persona": {
+      "verbosity": "standard",
+      "interrupt_tendency": null,
+      "persona_id": "priya_patil",
+      "mode": "text",
+      "gender": "female",
+      "locale": "Maharashtra, India",
+      "variety": "English",
+      "language": "en",
+      "display_language": "English",
+      "gender_guidance": "You are a female customer (she/her).",
+      "pragmatics_clauses": [
+        "Short punchy sentences are natural to this variety. You often repeat what you already said to make sure it lands — 'Like I said, the order's been wrong twice now'.",
+        "When you open and get right to it, natural forms are 'Yeah, hi, so here's the problem', 'Okay, I've been waiting forever, I need this fixed today'. In this register you can skip small talk and state the issue immediately.",
+        "When you're not getting somewhere fast, asking for a supervisor or a timeline early is characteristic.",
+        "When you decline or push back, natural realizations are direct — 'No, that doesn't work for me', 'Nope, not doing that', 'That's not what I asked'. In this style the refusal is not softened.",
+        "When frustration builds, you become more insistent — 'Okay, like I literally just told you'. Then a direct ask — 'Can I just talk to someone who can actually fix this'. Even when annoyed your language stays coherent."
+      ],
+      "user_guidelines": "",
+      "mode_guidelines": "",
+      "agent_background_clause": "",
+      "language_directive": null,
+      "spellout_section": "",
+      "voice": null
+    },
+    "spelling_normalization_version": null,
+    "prompt_version": "language-runtime-v8",
+    "guideline_template_version": "language-guidelines-v4",
+    "assignment_version": "canonical-id-sha256-v1"
+  },
+  "agent_voice": null,
+  "agent_voice_gender": null,
+  "agent_voice_catalog": null,
+  "id": "4db89deb-86d4-4a3d-a4a8-dc45074084ca",
+  "complication": null,
+  "task_id": "task_083",
+  "timestamp": "2026-11-27T15:21:15.987425",
+  "start_time": "2026-11-27T15:19:49.654791",
+  "end_time": "2026-11-27T15:21:15.987297",
+  "duration": 86.32720991698443,
+  "termination_reason": "user_stop",
+  "agent_cost": null,
+  "user_cost": 0.086722,
+  "agent_usage": null,
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 0,
+      "timestamp": "2026-11-27T15:19:49.661838",
+      "cost": null,
+      "usage": null,
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Yeah, hi, so here's the problem. I need help with some disputed transactions. I found four charges across two of my debit cards. They're all different situations. One's an ATM that shorted me cash. One's something I ordered but never received. One's a duplicate charge. And one is... well, a family situation where someone I trusted took more than I authorized.",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 1,
+      "timestamp": "2026-11-27T15:19:53.383637",
+      "cost": 0.010162,
+      "usage": {
+        "completion_tokens": 110,
+        "prompt_tokens": 4531
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": "I'm sorry about those charges. I can help you with them. First, I need to verify your identity. Please provide any two of the following:\n\n- Date of birth\n- Email address on file\n- Phone number on file\n- Home address on file\n\nPlease also give me your full name or user ID so I can find your account.",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 2,
+      "timestamp": "2026-11-27T15:19:54.884164",
+      "cost": 0.019658000000000002,
+      "usage": {
+        "completion_tokens": 133,
+        "prompt_tokens": 9164
+      },
+      "generation_time_seconds": 1.4986126250005327,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Sure. I'm Diana Kowalski. Phone is 512-555-0734. Email is [email].",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 3,
+      "timestamp": "2026-11-27T15:19:55.593794",
+      "cost": 0.009942,
+      "usage": {
+        "completion_tokens": 48,
+        "prompt_tokens": 4731
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_01ANeq7Fjzm9KE8CLmK7cyAf",
+          "name": "get_user_information_by_name",
+          "arguments": {
+            "customer_name": "Diana Kowalski"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "toolu_01HpoKTgv25ygXTXhSa4yddV",
+          "name": "shell",
+          "arguments": {
+            "command": "ls; cat INDEX.md | head -100"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 4,
+      "timestamp": "2026-11-27T15:19:56.744033",
+      "cost": 0.019804,
+      "usage": {
+        "completion_tokens": 120,
+        "prompt_tokens": 9302
+      },
+      "generation_time_seconds": 1.1484953749750275,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "toolu_01ANeq7Fjzm9KE8CLmK7cyAf",
+      "role": "tool",
+      "content": "Found 1 record(s) in 'users':\n\n1. Record ID: dk83f5c2a1\n   name: Diana Kowalski\n   user_id: dk83f5c2a1\n   Address: [redacted]\n   email: [email]\n   phone_number: [phone]\n   date_of_birth: [date of birth]\n",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 5,
+      "timestamp": "2026-11-27T15:19:56.744690"
+    },
+    {
+      "id": "toolu_01HpoKTgv25ygXTXhSa4yddV",
+      "role": "tool",
+      "content": "INDEX.md\ndoc_bank_accounts_bank_accounts__general__001.md\ndoc_bank_accounts_bank_accounts__general__002.md\ndoc_bank_accounts_bank_accounts__general__003.md\ndoc_bank_accounts_bank_accounts__general__004.md\ndoc_bank_accounts_bank_accounts__general__005.md\ndoc_bank_accounts_bank_accounts__general__006.md\ndoc_bank_accounts_bank_accounts__general__007.md\ndoc_bank_accounts_bank_accounts__general__008.md\ndoc_bank_accounts_bank_accounts__general__009.md\ndoc_bank_accounts_bank_accounts__general__010.md\ndoc_bank_accounts_bank_accounts__general__011.md\ndoc_bank_accounts_bank_accounts__general__012.md\ndoc_bank_accounts_bank_accounts__general__013.md\ndoc_bank_accounts_bank_accounts__general__014.md\ndoc_bank_accounts_bank_accounts__general__015.md\ndoc_bank_accounts_bank_accounts__general__016.md\ndoc_bank_accounts_bank_accounts__general__017.md\ndoc_bank_accounts_bank_accounts__general__018.md\ndoc_bank_accounts_bank_accounts__general__019.md\ndoc_bank_accounts_bank_accounts__general__020.md\ndoc_bank_accounts_bank_accounts__general__021.md\ndoc_bank_accounts_bank_accounts__general__022.md\ndoc_bank_accounts_bank_accounts__general__023.md\ndoc_bank_accounts_bank_accounts__general__024.md\ndoc_bank_accounts_bank_accounts__general__025.md\ndoc_bank_accounts_bank_accounts__general__026.md\ndoc_bank_accounts_bank_accounts__general__027.md\ndoc_bank_accounts_bank_accounts__general__028.md\ndoc_bank_accounts_bank_accounts__general__029.md\ndoc_bank_accounts_bank_accounts__general__030.md\ndoc_bank_accounts_bank_accounts__general__031.md\ndoc_bank_accounts_bank_accounts__general__032.md\ndoc_bank_accounts_bank_accounts__general__033.md\ndoc_bank_accounts_bank_accounts__general__034.md\ndoc_bank_accounts_bank_accounts__general__035.md\ndoc_bank_accounts_bank_accounts__general__036.md\ndoc_bank_accounts_bank_accounts__general__037.md\ndoc_bank_accounts_bank_accounts__general__039.md\ndoc_bank_accounts_bank_accounts__general__040.md\ndoc_bank_accounts_bank_accounts__general__041.md\ndoc_bank_accounts_bank_accounts__general__042.md\ndoc_bank_accounts_bank_accounts__general__043.md\ndoc_bank_accounts_bank_accounts__general__044.md\ndoc_bank_accounts_bank_accounts__general__045.md\ndoc_bank_accounts_bank_accounts__general__046.md\ndoc_bank_accounts_bank_accounts__general__047.md\ndoc_bank_accounts_bank_accounts__general__048.md\ndoc_business_checking_accounts_beige_001.md\ndoc_business_checking_accounts_beige_002.md\ndoc_business_checking_accounts_beige_003.md\ndoc_business_checking_accounts_beige_004.md\ndoc_business_checking_accounts_beige_005.md\ndoc_business_checking_accounts_beige_006.md\ndoc_business_checking_accounts_beige_007.md\ndoc_business_checking_accounts_beige_008.md\ndoc_business_checking_accounts_beige_009.md\ndoc_business_checking_accounts_beige_010.md\ndoc_business_checking_accounts_beige_011.md\ndoc_business_checking_accounts_beige_012.md\ndoc_business_checking_accounts_cobalt_blue_001.md\ndoc_business_checking_accounts_cobalt_blue_002.md\ndoc_business_checking_accounts_cobalt_blue_003.md\ndoc_business_checking_accounts_cobalt_blue_004.md\ndoc_business_checking_accounts_cobalt_blue_005.md\ndoc_business_checking_accounts_cobalt_blue_006.md\ndoc_business_checking_accounts_cobalt_blue_007.md\ndoc_business_checking_accounts_cobalt_blue_008.md\ndoc_business_checking_accounts_cobalt_blue_009.md\ndoc_business_checking_accounts_cobalt_blue_010.md\ndoc_business_checking_accounts_hunter_green_001.md\ndoc_business_checking_accounts_hunter_green_002.md\ndoc_business_checking_accounts_hunter_green_003.md\ndoc_business_checking_accounts_hunter_green_004.md\ndoc_business_checking_accounts_hunter_green_005.md\ndoc_business_checking_accounts_hunter_green_006.md\ndoc_business_checking_accounts_hunter_green_007.md\ndoc_business_checking_accounts_hunter_green_008.md\ndoc_business_checking_accounts_hunter_green_009.md\ndoc_business_checking_accounts_hunter_green_010.md\ndoc_business_checking_accounts_lime_green_001.md\ndoc_business_checking_accounts_lime_green_002.md\ndoc_business_checking_accounts_lime_green_003.md\ndoc_business_checking_accounts_lime_green_004.md\ndoc_business_checking_accounts_lime_green_005.md\ndoc_business_checking_accounts_lime_green_006.md\ndoc_business_checking_accounts_lime_green_007.md\ndoc_business_checking_accounts_lime_green_008.md\ndoc_business_checking_accounts_navy_blue_001.md\ndoc_business_checking_accounts_navy_blue_002.md\ndoc_business_checking_accounts_navy_blue_003.md\ndoc_business_checking_accounts_navy_blue_004.md\ndoc_business_checking_accounts_navy_blue_005.md\ndoc_business_checking_accounts_navy_blue_006.md\ndoc_business_checking_accounts_navy_blue_007.md\ndoc_business_checking_accounts_navy_blue_008.md\ndoc_business_checking_accounts_navy_blue_009.md\ndoc_business_checking_accounts_sky_blue_001.md\ndoc_business_checking_accounts_sky_blue_002.md\ndoc_business_checking_accounts_sky_blue_003.md\ndoc_business_checking_accounts_sky_blue_004.md\ndoc_business_checking_accounts_sky_blue_005.md\ndoc_business_checking_accounts_sky_blue_006.md\ndoc_business_checking_accounts_sky_blue_007.md\ndoc_business_checking_accounts_sky_blue_008.md\ndoc_business_checking_accounts_sky_blue_009.md\ndoc_business_checking_accounts_sky_blue_010.md\ndoc_business_checking_accounts_true_blue_001.md\ndoc_business_checking_accounts_true_blue_002.md\ndoc_business_checking_accounts_true_blue_003.md\ndoc_business_checking_accounts_true_blue_004.md\ndoc_business_checking_accounts_true_blue_005.md\ndoc_business_checking_accounts_true_blue_006.md\ndoc_business_checking_accounts_true_blue_007.md\ndoc_business_checking_accounts_true_blue_008.md\ndoc_business_checking_accounts_true_blue_009.md\ndoc_business_checking_accounts_true_blue_010.md\ndoc_business_checking_accounts_true_blue_011.md\ndoc_business_checking_accounts_world_blue_001.md\ndoc_business_checking_accounts_world_blue_002.md\ndoc_business_checking_accounts_world_blue_003.md\ndoc_business_checking_accounts_world_blue_004.md\ndoc_business_checking_accounts_world_blue_005.md\ndoc_business_checking_accounts_world_blue_006.md\ndoc_business_checking_accounts_world_blue_007.md\ndoc_business_checking_accounts_world_blue_008.md\ndoc_business_checking_accounts_world_blue_009.md\ndoc_business_credit_cards_business_bronze_rewards_card_001.md\ndoc_business_credit_cards_business_bronze_rewards_card_002.md\ndoc_business_credit_cards_business_bronze_rewards_card_003.md\ndoc_business_credit_cards_business_bronze_rewards_card_004.md\ndoc_business_credit_cards_business_bronze_rewards_card_005.md\ndoc_business_credit_cards_business_bronze_rewards_card_006.md\ndoc_business_credit_cards_business_bronze_rewards_card_007.md\ndoc_business_credit_cards_business_bronze_rewards_card_008.md\ndoc_business_credit_cards_business_bronze_rewards_card_009.md\ndoc_business_credit_cards_business_bronze_rewards_card_010.md\ndoc_business_credit_cards_business_bronze_rewards_card_011.md\ndoc_business_credit_cards_business_gold_rewards_card_001.md\ndoc_business_credit_cards_business_gold_rewards_card_002.md\ndoc_business_credit_cards_business_gold_rewards_card_003.md\ndoc_business_credit_cards_business_gold_rewards_card_004.md\ndoc_business_credit_cards_business_gold_rewards_card_005.md\ndoc_business_credit_cards_business_gold_rewards_card_006.md\ndoc_business_credit_cards_business_gold_rewards_card_007.md\ndoc_business_credit_cards_business_gold_rewards_card_008.md\ndoc_business_credit_cards_business_gold_rewards_card_009.md\ndoc_business_credit_cards_business_gold_rewards_card_010.md\ndoc_business_credit_cards_business_platinum_rewards_card_001.md\ndoc_business_credit_cards_business_platinum_rewards_card_002.md\ndoc_business_credit_cards_business_platinum_rewards_card_003.md\ndoc_business_credit_cards_business_platinum_rewards_card_004.md\ndoc_business_credit_cards_business_platinum_rewards_card_005.md\ndoc_business_credit_cards_business_platinum_rewards_card_006.md\ndoc_business_credit_cards_business_platinum_rewards_card_007.md\ndoc_business_credit_cards_business_platinum_rewards_card_008.md\ndoc_business_credit_cards_business_platinum_rewards_card_009.md\ndoc_business_credit_cards_business_platinum_rewards_card_010.md\ndoc_business_credit_cards_business_platinum_rewards_card_011.md\ndoc_business_credit_cards_business_platinum_rewards_card_012.md\ndoc_business_credit_cards_business_silver_rewards_card_001.md\ndoc_business_credit_cards_business_silver_rewards_card_002.md\ndoc_business_credit_cards_business_silver_rewards_card_003.md\ndoc_business_credit_cards_business_silver_rewards_card_004.md\ndoc_business_credit_cards_business_silver_rewards_card_005.md\ndoc_business_credit_cards_business_silver_rewards_card_006.md\ndoc_business_credit_cards_business_silver_rewards_card_007.md\ndoc_business_credit_cards_business_silver_rewards_card_008.md\ndoc_business_credit_cards_business_silver_rewards_card_009.md\ndoc_business_credit_cards_business_silver_rewards_card_010.md\ndoc_business_credit_cards_business_silver_rewards_card_011.md\ndoc_business_credit_cards_business_silver_rewards_card_012.md\ndoc_business_credit_cards_business_silver_rewards_card_013.md\ndoc_business_credit_cards_green_rewards_card_001.md\ndoc_business_credit_cards_green_rewards_card_002.md\ndoc_business_credit_cards_green_rewards_card_003.md\ndoc_business_credit_cards_green_rewards_card_004.md\ndoc_business_credit_cards_green_rewards_card_005.md\ndoc_business_credit_cards_green_rewards_card_006.md\ndoc_business_credit_cards_green_rewards_card_007.md\ndoc_business_credit_cards_green_rewards_card_008.md\ndoc_business_credit_cards_green_rewards_card_009.md\ndoc_business_credit_cards_green_rewards_card_010.md\ndoc_business_credit_cards_silver_zoom_card_001.md\ndoc_business_credit_cards_silver_zoom_card_002.md\ndoc_business_credit_cards_silver_zoom_card_003.md\ndoc_business_credit_cards_silver_zoom_card_004.md\ndoc_business_credit_cards_silver_zoom_card_005.md\ndoc_business_credit_cards_silver_zoom_card_006.md\ndoc_business_credit_cards_silver_zoom_card_007.md\ndoc_business_credit_cards_silver_zoom_card_008.md\ndoc_business_credit_cards_silver_zoom_card_009.md\ndoc_business_credit_cards_silver_zoom_card_010.md\ndoc_business_credit_cards_silver_zoom_card_011.md\ndoc_business_credit_cards_silver_zoom_card_012.md\ndoc_business_credit_cards_silver_zoom_card_013.md\ndoc_business_credit_cards_virtual_card_management_001.md\ndoc_business_credit_cards_virtual_card_management_002.md\ndoc_business_credit_cards_virtual_card_management_003.md\ndoc_business_credit_cards_virtual_card_management_004.md\ndoc_business_credit_cards_virtual_card_management_005.md\ndoc_business_credit_cards_virtual_card_management_006.md\ndoc_business_credit_cards_virtual_card_management_007.md\ndoc_business_credit_cards_virtual_card_management_008.md\ndoc_business_credit_cards_virtual_card_management_009.md\ndoc_business_credit_cards_virtual_card_management_010.md\ndoc_business_savings_accounts_automatic_sweep_program_001.md\ndoc_business_savings_accounts_automatic_sweep_program_002.md\ndoc_business_savings_accounts_automatic_sweep_program_003.md\ndoc_business_savings_accounts_automatic_sweep_program_004.md\ndoc_business_savings_accounts_automatic_sweep_program_005.md\ndoc_business_savings_accounts_automatic_sweep_program_006.md\ndoc_business_savings_accounts_automatic_sweep_program_007.md\ndoc_business_savings_accounts_automatic_sweep_program_008.md\ndoc_business_savings_accounts_bronze_saver_account_001.md\ndoc_business_savings_accounts_bronze_saver_account_002.md\ndoc_business_savings_accounts_bronze_saver_account_003.md\ndoc_business_savings_accounts_bronze_saver_account_004.md\ndoc_business_savings_accounts_bronze_saver_account_005.md\ndoc_business_savings_accounts_bronze_saver_account_006.md\ndoc_business_savings_accounts_bronze_saver_account_007.md\ndoc_business_savings_accounts_bronze_saver_account_008.md\ndoc_business_savings_accounts_diamond_vault_001.md\ndoc_business_savings_accounts_diamond_vault_002.md\ndoc_business_savings_accounts_diamond_vault_003.md\ndoc_business_savings_accounts_diamond_vault_004.md\ndoc_business_savings_accounts_diamond_vault_005.md\ndoc_business_savings_accounts_diamond_vault_006.md\ndoc_business_savings_accounts_diamond_vault_007.md\ndoc_business_savings_accounts_diamond_vault_008.md\ndoc_business_savings_accounts_emerald_saver_001.md\ndoc_business_savings_accounts_emerald_saver_002.md\ndoc_business_savings_accounts_emerald_saver_003.md\ndoc_business_savings_accounts_emerald_saver_004.md\ndoc_business_savings_accounts_emerald_saver_005.md\ndoc_business_savings_accounts_emerald_saver_006.md\ndoc_business_savings_accounts_emerald_saver_007.md\ndoc_business_savings_accounts_emerald_saver_008.md\ndoc_business_savings_accounts_gold_plus_saver_001.md\ndoc_business_savings_accounts_gold_plus_saver_002.md\ndoc_business_savings_accounts_gold_plus_saver_003.md\ndoc_business_savings_accounts_gold_plus_saver_004.md\ndoc_business_savings_accounts_gold_plus_saver_005.md\ndoc_business_savings_accounts_gold_plus_saver_006.md\ndoc_business_savings_accounts_gold_plus_saver_007.md\ndoc_business_savings_accounts_gold_saver_account_001.md\ndoc_business_savings_accounts_gold_saver_account_002.md\ndoc_business_savings_accounts_gold_saver_account_003.md\ndoc_business_savings_accounts_gold_saver_account_004.md\ndoc_business_savings_accounts_gold_saver_account_005.md\ndoc_business_savings_accounts_gold_saver_account_006.md\ndoc_business_savings_accounts_gold_saver_account_007.md\ndoc_business_savings_accounts_gold_saver_account_008.md\ndoc_business_savings_accounts_gold_saver_account_009.md\ndoc_business_savings_accounts_joint_business_holders___user_roles_001.md\ndoc_business_savings_accounts_joint_business_holders___user_roles_002.md\ndoc_business_savings_accounts_joint_business_holders___user_roles_003.md\ndoc_business_savings_accounts_joint_business_holders___user_roles_004.md\ndoc_business_savings_accounts_joint_business_holders___user_roles_005.md\ndoc_business_savings_accounts_joint_business_holders___user_roles_006.md\ndoc_business_savings_accounts_joint_business_holders___user_roles_007.md\ndoc_business_savings_accounts_joint_business_holders___user_roles_008.md\ndoc_business_savings_accounts_joint_business_holders___user_roles_009.md\ndoc_business_savings_accounts_platinum_reserve_account_001.md\ndoc_business_savings_accounts_platinum_reserve_account_002.md\ndoc_business_savings_accounts_platinum_reserve_account_003.md\ndoc_business_savings_accounts_platinum_reserve_account_004.md\ndoc_business_savings_accounts_platinum_reserve_account_005.md\ndoc_business_savings_accounts_platinum_reserve_account_006.md\ndoc_business_savings_accounts_platinum_reserve_account_007.md\ndoc_business_savings_accounts_platinum_reserve_account_008.md\ndoc_business_savings_accounts_platinum_reserve_account_009.md\ndoc_business_savings_accounts_platinum_reserve_account_010.md\ndoc_business_savings_accounts_silver_plus_saver_001.md\ndoc_business_savings_accounts_silver_plus_saver_002.md\ndoc_business_savings_accounts_silver_plus_saver_003.md\ndoc_business_savings_accounts_silver_plus_saver_004.md\ndoc_business_savings_accounts_silver_plus_saver_005.md\ndoc_business_savings_accounts_silver_plus_saver_006.md\ndoc_business_savings_accounts_silver_plus_saver_007.md\ndoc_business_savings_accounts_silver_saver_account_001.md\ndoc_business_savings_accounts_silver_saver_account_002.md\ndoc_business_savings_accounts_silver_saver_account_003.md\ndoc_business_savings_accounts_silver_saver_account_004.md\ndoc_business_savings_accounts_silver_saver_account_005.md\ndoc_business_savings_accounts_silver_saver_account_006.md\ndoc_business_savings_accounts_silver_saver_account_007.md\ndoc_business_savings_accounts_silver_saver_account_008.md\ndoc_buy_now_pay_later_bnpl_bronze_001.md\ndoc_buy_now_pay_later_bnpl_bronze_002.md\ndoc_buy_now_pay_later_bnpl_bronze_003.md\ndoc_buy_now_pay_later_bnpl_bronze_004.md\ndoc_buy_now_pay_later_bnpl_bronze_005.md\ndoc_buy_now_pay_later_bnpl_bronze_006.md\ndoc_buy_now_pay_later_bnpl_bronze_007.md\ndoc_buy_now_pay_later_bnpl_bronze_008.md\ndoc_buy_now_pay_later_bnpl_diamond_001.md\ndoc_buy_now_pay_later_bnpl_diamond_002.md\ndoc_buy_now_pay_later_bnpl_diamond_003.md\ndoc_buy_now_pay_later_bnpl_diamond_004.md\ndoc_buy_now_pay_later_bnpl_diamond_005.md\ndoc_buy_now_pay_later_bnpl_diamond_006.md\ndoc_buy_now_pay_later_bnpl_diamond_007.md\ndoc_buy_now_pay_later_bnpl_diamond_008.md\ndoc_buy_now_pay_later_bnpl_gold_001.md\ndoc_buy_now_pay_later_bnpl_gold_002.md\ndoc_buy_now_pay_later_bnpl_gold_003.md\ndoc_buy_now_pay_later_bnpl_gold_004.md\ndoc_buy_now_pay_later_bnpl_gold_005.md\ndoc_buy_now_pay_later_bnpl_gold_006.md\ndoc_buy_now_pay_later_bnpl_gold_007.md\ndoc_buy_now_pay_later_bnpl_gold_008.md\ndoc_buy_now_pay_later_bnpl_management_dashboard_001.md\ndoc_buy_now_pay_later_bnpl_management_dashboard_002.md\ndoc_buy_now_pay_later_bnpl_management_dashboard_003.md\ndoc_buy_now_pay_later_bnpl_management_dashboard_004.md\ndoc_buy_now_pay_later_bnpl_management_dashboard_005.md\ndoc_buy_now_pay_later_bnpl_management_dashboard_006.md\ndoc_buy_now_pay_later_bnpl_management_dashboard_007.md\ndoc_buy_now_pay_later_bnpl_management_dashboard_008.md\ndoc_buy_now_pay_later_bnpl_platinum_001.md\ndoc_buy_now_pay_later_bnpl_platinum_002.md\ndoc_buy_now_pay_later_bnpl_platinum_003.md\ndoc_buy_now_pay_later_bnpl_platinum_004.md\ndoc_buy_now_pay_later_bnpl_platinum_005.md\ndoc_buy_now_pay_later_bnpl_platinum_006.md\ndoc_buy_now_pay_later_bnpl_platinum_007.md\ndoc_buy_now_pay_later_bnpl_platinum_008.md\ndoc_buy_now_pay_later_bnpl_silver_001.md\ndoc_buy_now_pay_later_bnpl_silver_002.md\ndoc_buy_now_pay_later_bnpl_silver_003.md\ndoc_buy_now_pay_later_bnpl_silver_004.md\ndoc_buy_now_pay_later_bnpl_silver_005.md\ndoc_buy_now_pay_later_bnpl_silver_006.md\ndoc_buy_now_pay_later_bnpl_silver_007.md\ndoc_buy_now_pay_later_bnpl_silver_008.md\ndoc_checking_accounts_blue_account_001.md\ndoc_checking_accounts_blue_account_002.md\ndoc_checking_accounts_blue_account_003.md\ndoc_checking_accounts_blue_account_004.md\ndoc_checking_accounts_blue_account_005.md\ndoc_checking_accounts_blue_account_006.md\ndoc_checking_accounts_blue_account_007.md\ndoc_checking_accounts_blue_account_008.md\ndoc_checking_accounts_blue_account_009.md\ndoc_checking_accounts_blue_account_010.md\ndoc_checking_accounts_blue_account_011.md\ndoc_checking_accounts_blue_account_012.md\ndoc_checking_accounts_bluest_account_001.md\ndoc_checking_accounts_bluest_account_002.md\ndoc_checking_accounts_bluest_account_003.md\ndoc_checking_accounts_bluest_account_004.md\ndoc_checking_accounts_bluest_account_005.md\ndoc_checking_accounts_bluest_account_006.md\ndoc_checking_accounts_bluest_account_007.md\ndoc_checking_accounts_bluest_account_008.md\ndoc_checking_accounts_bluest_account_009.md\ndoc_checking_accounts_bluest_account_010.md\ndoc_checking_accounts_checking_accounts__general__001.md\ndoc_checking_accounts_checking_accounts__general__002.md\ndoc_checking_accounts_checking_accounts__general__003.md\ndoc_checking_accounts_checking_accounts__general__004.md\ndoc_checking_accounts_checking_accounts__general__005.md\ndoc_checking_accounts_checking_accounts__general__006.md\ndoc_checking_accounts_checking_accounts__general__007.md\ndoc_checking_accounts_checking_accounts__general__008.md\ndoc_checking_accounts_checking_accounts__general__009.md\ndoc_checking_accounts_dark_green_account_001.md\ndoc_checking_accounts_dark_green_account_002.md\ndoc_checking_accounts_dark_green_account_003.md\ndoc_checking_accounts_dark_green_account_004.md\ndoc_checking_accounts_dark_green_account_005.md\ndoc_checking_accounts_dark_green_account_006.md\ndoc_checking_accounts_dark_green_account_007.md\ndoc_checking_accounts_dark_green_account_008.md\ndoc_checking_accounts_dark_green_account_009.md\ndoc_checking_accounts_dark_green_account_010.md\ndoc_checking_accounts_evergreen_account_001.md\ndoc_checking_accounts_evergreen_account_002.md\ndoc_checking_accounts_evergreen_account_003.md\ndoc_checking_accounts_evergreen_account_004.md\ndoc_checking_accounts_evergreen_account_005.md\ndoc_checking_accounts_evergreen_account_006.md\ndoc_checking_accounts_evergreen_account_007.md\ndoc_checking_accounts_evergreen_account_008.md\ndoc_checking_accounts_gold_years_account_001.md\ndoc_checking_accounts_gold_years_account_002.md\ndoc_checking_accounts_gold_years_account_003.md\ndoc_checking_accounts_gold_years_account_004.md\ndoc_checking_accounts_gold_years_account_005.md\ndoc_checking_accounts_gold_years_account_006.md\ndoc_checking_accounts_gold_years_account_007.md\ndoc_checking_accounts_gold_years_account_008.md\ndoc_checking_accounts_gold_years_account_009.md\ndoc_checking_accounts_gold_years_account_010.md\ndoc_checking_accounts_green_account__checking__001.md\ndoc_checking_accounts_green_account__checking__002.md\ndoc_checking_accounts_green_account__checking__003.md\ndoc_checking_accounts_green_account__checking__004.md\ndoc_checking_accounts_green_account__checking__005.md\ndoc_checking_accounts_green_account__checking__006.md\ndoc_checking_accounts_green_account__checking__007.md\ndoc_checking_accounts_green_account__checking__008.md\ndoc_checking_accounts_green_account__checking__009.md\ndoc_checking_accounts_green_account__checking__010.md\ndoc_checking_accounts_green_account__checking__011.md\ndoc_checking_accounts_green_account__checking__012.md\ndoc_checking_accounts_green_fee-free_account_001.md\ndoc_checking_accounts_green_fee-free_account_002.md\ndoc_checking_accounts_green_fee-free_account_003.md\ndoc_checking_accounts_green_fee-free_account_004.md\ndoc_checking_accounts_green_fee-free_account_005.md\ndoc_checking_accounts_green_fee-free_account_006.md\ndoc_checking_accounts_green_fee-free_account_007.md\ndoc_checking_accounts_light_blue_account_001.md\ndoc_checking_accounts_light_blue_account_002.md\ndoc_checking_accounts_light_blue_account_003.md\ndoc_checking_accounts_light_blue_account_004.md\ndoc_checking_accounts_light_blue_account_005.md\ndoc_checking_accounts_light_blue_account_006.md\ndoc_checking_accounts_light_blue_account_007.md\ndoc_checking_accounts_light_green_account_001.md\ndoc_checking_accounts_light_green_account_002.md\ndoc_checking_accounts_light_green_account_003.md\ndoc_checking_accounts_light_green_account_004.md\ndoc_checking_accounts_light_green_account_005.md\ndoc_checking_accounts_light_green_account_006.md\ndoc_checking_accounts_light_green_account_007.md\ndoc_checking_accounts_light_green_account_008.md\ndoc_checking_accounts_light_green_account_009.md\ndoc_checking_accounts_light_green_account_010.md\ndoc_checking_accounts_light_green_account_011.md\ndoc_checking_accounts_light_green_account_012.md\ndoc_checking_accounts_light_green_account_013.md\ndoc_checking_accounts_purple_account_001.md\ndoc_checking_accounts_purple_account_002.md\ndoc_checking_accounts_purple_account_003.md\ndoc_checking_accounts_purple_account_004.md\ndoc_checking_accounts_purple_account_005.md\ndoc_checking_accounts_purple_account_006.md\ndoc_checking_accounts_purple_account_007.md\ndoc_checking_accounts_purple_account_008.md\ndoc_checking_accounts_purple_account_009.md\ndoc_checking_accounts_purple_account_010.md\ndoc_checking_accounts_purple_account_011.md\ndoc_checking_accounts_purple_account_012.md\ndoc_credit_cards_bronze_rewards_card_001.md\ndoc_credit_cards_bronze_rewards_card_002.md\ndoc_credit_cards_bronze_rewards_card_003.md\ndoc_credit_cards_bronze_rewards_card_004.md\ndoc_credit_cards_bronze_rewards_card_005.md\ndoc_credit_cards_bronze_rewards_card_006.md\ndoc_credit_cards_bronze_rewards_card_007.md\ndoc_credit_cards_bronze_rewards_card_008.md\ndoc_credit_cards_credit_card_account_logistics_001.md\ndoc_credit_cards_credit_card_account_logistics_002.md\ndoc_credit_cards_credit_card_account_logistics_003.md\ndoc_credit_cards_credit_card_account_logistics_004.md\ndoc_credit_cards_credit_card_account_logistics_005.md\ndoc_credit_cards_credit_card_account_logistics_006.md\ndoc_credit_cards_credit_card_account_logistics_007.md\ndoc_credit_cards_credit_card_account_logistics_008.md\ndoc_credit_cards_credit_card_account_logistics_009.md\ndoc_credit_cards_credit_card_replacements_001.md\ndoc_credit_cards_credit_card_replacements_002.md\ndoc_credit_cards_credit_card_replacements_003.md\ndoc_credit_cards_credit_card_replacements_004.md\ndoc_credit_cards_credit_card_replacements_005.md\ndoc_credit_cards_credit_cards__general__001.md\ndoc_credit_cards_credit_cards__general__002.md\ndoc_credit_cards_credit_cards__general__003.md\ndoc_credit_cards_credit_cards__general__004.md\ndoc_credit_cards_credit_cards__general__005.md\ndoc_credit_cards_credit_cards__general__006.md\ndoc_credit_cards_credit_cards__general__007.md\ndoc_credit_cards_credit_cards__general__008.md\ndoc_credit_cards_credit_cards__general__009.md\ndoc_credit_cards_credit_cards__general__010.md\ndoc_credit_cards_credit_cards__general__011.md\ndoc_credit_cards_credit_cards__general__012.md\ndoc_credit_cards_credit_cards__general__013.md\ndoc_credit_cards_credit_cards__general__014.md\ndoc_credit_cards_credit_cards__general__015.md\ndoc_credit_cards_credit_cards__general__016.md\ndoc_credit_cards_credit_cards__general__017.md\ndoc_credit_cards_credit_cards__general__018.md\ndoc_credit_cards_credit_cards__general__019.md\ndoc_credit_cards_credit_cards__general__020.md\ndoc_credit_cards_credit_cards__general__021.md\ndoc_credit_cards_credit_cards__general__022.md\ndoc_credit_cards_credit_cards__general__023.md\ndoc_credit_cards_credit_cards__general__024.md\ndoc_credit_cards_credit_cards__general__025.md\ndoc_credit_cards_crypto-cash_back_001.md\ndoc_credit_cards_crypto-cash_back_002.md\ndoc_credit_cards_crypto-cash_back_003.md\ndoc_credit_cards_crypto-cash_back_004.md\ndoc_credit_cards_crypto-cash_back_005.md\ndoc_credit_cards_crypto-cash_back_006.md\ndoc_credit_cards_crypto-cash_back_007.md\ndoc_credit_cards_crypto-cash_back_008.md\ndoc_credit_cards_crypto-cash_back_009.md\ndoc_credit_cards_diamond_elite_card_001.md\ndoc_credit_cards_diamond_elite_card_002.md\ndoc_credit_cards_diamond_elite_card_003.md\ndoc_credit_cards_diamond_elite_card_004.md\ndoc_credit_cards_diamond_elite_card_005.md\ndoc_credit_cards_diamond_elite_card_006.md\ndoc_credit_cards_diamond_elite_card_007.md\ndoc_credit_cards_diamond_elite_card_008.md\ndoc_credit_cards_diamond_elite_card_009.md\ndoc_credit_cards_ecocard_001.md\ndoc_credit_cards_ecocard_002.md\ndoc_credit_cards_ecocard_003.md\ndoc_credit_cards_ecocard_004.md\ndoc_credit_cards_ecocard_005.md\ndoc_credit_cards_ecocard_006.md\ndoc_credit_cards_ecocard_007.md\ndoc_credit_cards_ecocard_008.md\ndoc_credit_cards_ecocard_009.md\ndoc_credit_cards_ecocard_010.md\ndoc_credit_cards_ecocard_011.md\ndoc_credit_cards_gold_rewards_card_001.md\ndoc_credit_cards_gold_rewards_card_002.md\ndoc_credit_cards_gold_rewards_card_003.md\ndoc_credit_cards_gold_rewards_card_004.md\ndoc_credit_cards_gold_rewards_card_005.md\ndoc_credit_cards_platinum_rewards_card_001.md\ndoc_credit_cards_platinum_rewards_card_002.md\ndoc_credit_cards_platinum_rewards_card_003.md\ndoc_credit_cards_platinum_rewards_card_004.md\ndoc_credit_cards_platinum_rewards_card_005.md\ndoc_credit_cards_platinum_rewards_card_006.md\ndoc_credit_cards_platinum_rewards_card_007.md\ndoc_credit_cards_platinum_rewards_card_008.md\ndoc_credit_cards_platinum_rewards_card_009.md\ndoc_credit_cards_platinum_rewards_card_010.md\ndoc_credit_cards_silver_rewards_card_001.md\ndoc_credit_cards_silver_rewards_card_002.md\ndoc_credit_cards_silver_rewards_card_003.md\ndoc_credit_cards_silver_rewards_card_004.md\ndoc_credit_cards_silver_rewards_card_005.md\ndoc_credit_cards_silver_rewards_card_006.md\ndoc_credit_cards_silver_rewards_card_007.md\ndoc_credit_cards_silver_rewards_card_008.md\ndoc_credit_cards_silver_rewards_card_009.md\ndoc_credit_cards_silver_rewards_card_010.md\ndoc_credit_cards_silver_rewards_card_011.md\ndoc_credit_cards_virtual_card_management_001.md\ndoc_credit_cards_virtual_card_management_002.md\ndoc_credit_cards_virtual_card_management_003.md\ndoc_credit_cards_virtual_card_management_004.md\ndoc_credit_cards_virtual_card_management_005.md\ndoc_credit_cards_virtual_card_management_006.md\ndoc_credit_cards_virtual_card_management_007.md\ndoc_credit_cards_virtual_card_management_008.md\ndoc_customer_support_special_support_codes_001.md\ndoc_everyone_pay_everyone_pay_001.md\ndoc_everyone_pay_everyone_pay_002.md\ndoc_everyone_pay_everyone_pay_003.md\ndoc_everyone_pay_everyone_pay_004.md\ndoc_everyone_pay_everyone_pay_005.md\ndoc_everyone_pay_everyone_pay_006.md\ndoc_everyone_pay_everyone_pay_007.md\ndoc_everyone_pay_everyone_pay_008.md\ndoc_everyone_pay_everyone_pay_009.md\ndoc_everyone_pay_everyone_pay_010.md\ndoc_everyone_pay_everyone_pay_011.md\ndoc_everyone_pay_everyone_pay_012.md\ndoc_everyone_pay_everyone_pay_013.md\ndoc_everyone_pay_everyone_pay_014.md\ndoc_everyone_pay_everyone_pay_015.md\ndoc_everyone_pay_qr_transfers_001.md\ndoc_everyone_pay_qr_transfers_002.md\ndoc_everyone_pay_qr_transfers_003.md\ndoc_everyone_pay_qr_transfers_004.md\ndoc_everyone_pay_qr_transfers_005.md\ndoc_everyone_pay_qr_transfers_006.md\ndoc_everyone_pay_qr_transfers_007.md\ndoc_everyone_pay_scheduled_payments_001.md\ndoc_everyone_pay_scheduled_payments_002.md\ndoc_everyone_pay_scheduled_payments_003.md\ndoc_everyone_pay_scheduled_payments_004.md\ndoc_everyone_pay_scheduled_payments_005.md\ndoc_everyone_pay_scheduled_payments_006.md\ndoc_everyone_pay_scheduled_payments_007.md\ndoc_everyone_pay_scheduled_payments_008.md\ndoc_everyone_pay_sending_limits_001.md\ndoc_everyone_pay_sending_limits_002.md\ndoc_everyone_pay_sending_limits_003.md\ndoc_everyone_pay_sending_limits_004.md\ndoc_everyone_pay_sending_limits_005.md\ndoc_everyone_pay_sending_limits_006.md\ndoc_everyone_pay_sending_limits_007.md\ndoc_everyone_pay_split-the-bill_001.md\ndoc_everyone_pay_split-the-bill_002.md\ndoc_everyone_pay_split-the-bill_003.md\ndoc_everyone_pay_split-the-bill_004.md\ndoc_everyone_pay_split-the-bill_005.md\ndoc_everyone_pay_split-the-bill_006.md\ndoc_everyone_pay_split-the-bill_007.md\ndoc_everyone_pay_split-the-bill_008.md\ndoc_everyone_pay_user_blocking_001.md\ndoc_everyone_pay_user_blocking_002.md\ndoc_everyone_pay_user_blocking_003.md\ndoc_everyone_pay_user_blocking_004.md\ndoc_everyone_pay_user_blocking_005.md\ndoc_everyone_pay_user_blocking_006.md\ndoc_personal_subscriptions_rho_bank_plus_001.md\ndoc_personal_subscriptions_rho_bank_plus_002.md\ndoc_savings_accounts_bronze_account_001.md\ndoc_savings_accounts_bronze_account_002.md\ndoc_savings_accounts_bronze_account_003.md\ndoc_savings_accounts_bronze_account_004.md\ndoc_savings_accounts_bronze_account_005.md\ndoc_savings_accounts_bronze_account_006.md\ndoc_savings_accounts_bronze_account_007.md\ndoc_savings_accounts_bronze_account_008.md\ndoc_savings_accounts_bronze_account_009.md\ndoc_savings_accounts_diamond_elite_account_001.md\ndoc_savings_accounts_diamond_elite_account_002.md\ndoc_savings_accounts_diamond_elite_account_003.md\ndoc_savings_accounts_diamond_elite_account_004.md\ndoc_savings_accounts_diamond_elite_account_005.md\ndoc_savings_accounts_diamond_elite_account_006.md\ndoc_savings_accounts_diamond_elite_account_007.md\ndoc_savings_accounts_diamond_elite_account_008.md\ndoc_savings_accounts_diamond_elite_account_009.md\ndoc_savings_accounts_diamond_elite_account_010.md\ndoc_savings_accounts_diamond_elite_account_011.md\ndoc_savings_accounts_gold_account_001.md\ndoc_savings_accounts_gold_account_002.md\ndoc_savings_accounts_gold_account_003.md\ndoc_savings_accounts_gold_account_004.md\ndoc_savings_accounts_gold_account_005.md\ndoc_savings_accounts_gold_account_006.md\ndoc_savings_accounts_gold_account_007.md\ndoc_savings_accounts_gold_account_008.md\ndoc_savings_accounts_gold_account_009.md\ndoc_savings_accounts_gold_account_010.md\ndoc_savings_accounts_gold_account_011.md\ndoc_savings_accounts_gold_account_012.md\ndoc_savings_accounts_gold_account_013.md\ndoc_savings_accounts_gold_account_014.md\ndoc_savings_accounts_gold_plus_account_001.md\ndoc_savings_accounts_gold_plus_account_002.md\ndoc_savings_accounts_gold_plus_account_003.md\ndoc_savings_accounts_gold_plus_account_004.md\ndoc_savings_accounts_gold_plus_account_005.md\ndoc_savings_accounts_gold_plus_account_006.md\ndoc_savings_accounts_gold_plus_account_007.md\ndoc_savings_accounts_gold_plus_account_008.md\ndoc_savings_accounts_gold_plus_account_009.md\ndoc_savings_accounts_green_account__savings__001.md\ndoc_savings_accounts_green_account__savings__002.md\ndoc_savings_accounts_green_account__savings__003.md\ndoc_savings_accounts_green_account__savings__004.md\ndoc_savings_accounts_green_account__savings__005.md\ndoc_savings_accounts_green_account__savings__006.md\ndoc_savings_accounts_green_account__savings__007.md\ndoc_savings_accounts_green_account__savings__008.md\ndoc_savings_accounts_green_account__savings__009.md\ndoc_savings_accounts_platinum_account_001.md\ndoc_savings_accounts_platinum_account_002.md\ndoc_savings_accounts_platinum_account_003.md\ndoc_savings_accounts_platinum_account_004.md\ndoc_savings_accounts_platinum_account_005.md\ndoc_savings_accounts_platinum_account_006.md\ndoc_savings_accounts_platinum_account_007.md\ndoc_savings_accounts_platinum_account_008.md\ndoc_savings_accounts_platinum_account_009.md\ndoc_savings_accounts_platinum_account_010.md\ndoc_savings_accounts_platinum_plus_account_001.md\ndoc_savings_accounts_platinum_plus_account_002.md\ndoc_savings_accounts_platinum_plus_account_003.md\ndoc_savings_accounts_platinum_plus_account_004.md\ndoc_savings_accounts_platinum_plus_account_005.md\ndoc_savings_accounts_platinum_plus_account_006.md\ndoc_savings_accounts_platinum_plus_account_007.md\ndoc_savings_accounts_platinum_plus_account_008.md\ndoc_savings_accounts_platinum_plus_account_009.md\ndoc_savings_accounts_silver_account_001.md\ndoc_savings_accounts_silver_account_002.md\ndoc_savings_accounts_silver_account_003.md\ndoc_savings_accounts_silver_account_004.md\ndoc_savings_accounts_silver_account_005.md\ndoc_savings_accounts_silver_account_006.md\ndoc_savings_accounts_silver_account_007.md\ndoc_savings_accounts_silver_account_008.md\ndoc_savings_accounts_silver_account_009.md\ndoc_savings_accounts_silver_plus_account_001.md\ndoc_savings_accounts_silver_plus_account_002.md\ndoc_savings_accounts_silver_plus_account_003.md\ndoc_savings_accounts_silver_plus_account_004.md\ndoc_savings_accounts_silver_plus_account_005.md\ndoc_savings_accounts_silver_plus_account_006.md\ndoc_savings_accounts_silver_plus_account_007.md\ndoc_savings_accounts_silver_plus_account_008.md\ndoc_savings_accounts_silver_plus_account_009.md\n# Knowledge Base Index\n\n**Total documents:** 698\n\n## Documents\n\n- **doc_bank_accounts_bank_accounts__general__001.md** - Internal: Opening Personal Checking Accounts\n- **doc_bank_accounts_bank_accounts__general__002.md** - Internal: Opening Personal Savings Accounts\n- **doc_bank_accounts_bank_accounts__general__003.md** - Internal: Opening Business Checking Accounts\n- **doc_bank_accounts_bank_accounts__general__004.md** - Internal: Opening Business Savings Accounts\n- **doc_bank_accounts_bank_accounts__general__005.md** - Internal: Closing Personal Checking Accounts\n- **doc_bank_accounts_bank_accounts__general__006.md** - Internal: Closing Personal Savings Accounts\n- **doc_bank_accounts_bank_accounts__general__007.md** - Internal: Closing Business Checking Accounts\n- **doc_bank_accounts_bank_accounts__general__008.md** - Internal: Closing Business Savings Accounts\n- **doc_bank_accounts_bank_accounts__general__009.md** - Internal: Retrieving Customer Account Information\n- **doc_bank_accounts_bank_accounts__general__010.md** - Internal: Transferring Funds Between Bank Accounts\n- **doc_bank_accounts_bank_accounts__general__011.md** - Depositing a Check Into Your Account\n- **doc_bank_accounts_bank_accounts__general__012.md** - Linked Checking Account APY Boosts for Savings Accounts\n- **doc_bank_accounts_bank_accounts__general__013.md** - Internal: Business Checking Account Promotion - November 2025\n- **doc_bank_accounts_bank_accounts__general__014.md** - Internal: Business Checking Account Promotion - October 2025\n- **doc_bank_accounts_bank_accounts__general__015.md** - Internal: Business Savings Account Promotion - November 2025\n- **doc_bank_accounts_bank_accounts__general__016.md** - Internal: Business Savings Account Promotion - October 2025\n- **doc_bank_accounts_bank_accounts__general__017.md** - Internal: Applying Credits and Rebates to Checking Accounts\n- **doc_bank_accounts_bank_accounts__general__018.md** - Internal: Retrieving Bank Account Transaction History\n- **doc_bank_accounts_bank_accounts__general__019.md** - Notice Something Wrong on Your Statement? We Can Help\n- **doc_bank_accounts_bank_accounts__general__020.md** - What to Know Before Closing Your Account\n- **doc_bank_accounts_bank_accounts__general__021.md** - Need Your Transaction History? Our Team Can Help\n- **doc_bank_accounts_bank_accounts__general__022.md** - Moving Money Between Your Rho-Bank Accounts\n- **doc_bank_accounts_bank_accounts__general__023.md** - Internal: Ordering a Debit Card for a Bank Account\n- **doc_bank_accounts_bank_accounts__general__024.md** - Internal: Activating a Debit Card\n- **doc_bank_accounts_bank_accounts__general__025.md** - Internal: Closing/Cancelling a Debit Card\n- **doc_bank_accounts_bank_accounts__general__026.md** - Internal: Freezing and Unfreezing a Debit Card\n- **doc_bank_accounts_bank_accounts__general__027.md** - Internal: Resetting or Changing a Debit Card PIN\n- **doc_bank_accounts_bank_accounts__general__028.md** - Internal: Retrieving Debit Card Information\n- **doc_bank_accounts_bank_accounts__general__029.md** - Internal: Debit Card Replacement Options by Account Tier\n- **doc_bank_accounts_bank_accounts__general__030.md** - Internal: Lost/Stolen Card - Cross-Product Security Protocol\n- **doc_bank_accounts_bank_accounts__general__031.md** - Internal: Filing a Debit Card Transaction Dispute\n- **doc_bank_accounts_bank_accounts__general__032.md** - Internal: Debit Card Provisional Credit Guidelines\n- **doc_bank_accounts_bank_accounts__general__033.md** - Internal: ATM Dispute Special Procedures\n- **doc_bank_accounts_bank_accounts__general__034.md** - Internal: Recurring Payment Disputes vs. Stop Future Payments\n- **doc_bank_accounts_bank_accounts__general__035.md** - Internal: Checking Debit Card Dispute Status\n- **doc_bank_accounts_bank_accounts__general__036.md** - What To Do If You Notice an Unauthorized Debit Card Transaction\n- **doc_bank_accounts_bank_accounts__general__037.md** - Understanding Regulation E: Your Debit Card Consumer Protections\n- **doc_bank_accounts_bank_accounts__general__039.md** - Internal: Managing Debit Card Security Alerts and Blocks\n- **doc_bank_accounts_bank_accounts__general__040.md** - Internal: Requesting Temporary Debit Card Limit Increase\n- **doc_bank_accounts_bank_accounts__general__041.md** - Internal: PIN Lock Investigation Protocol - Fraud Risk Scoring\n- **doc_bank_accounts_bank_accounts__general__042.md** - Internal: Human Agent Transfer Reason Codes\n- **doc_bank_accounts_bank_accounts__general__043.md** - Internal: Applying Credits to Savings Accounts\n- **doc_bank_accounts_bank_accounts__general__044.md** - Internal: Submitting Interest Discrepancy Reports\n- **doc_bank_accounts_bank_accounts__general__045.md** - Credit Card APY Bonuses: Stacking Policy\n- **doc_bank_accounts_bank_accounts__general__046.md** - Linked Checking Account APY Boost: Selection Policy\n- **doc_bank_accounts_bank_accounts__general__047.md** - Internal: Checking Account Referral Program Terms and Restrictions\n- **doc_bank_accounts_bank_accounts__general__048.md** - FAQ: Checking Account Referrals\n- **doc_business_checking_accounts_beige_001.md** - Implementing Beige: Enterprise Treasury Onboarding\n- **doc_business_checking_accounts_beige_002.md** - Connecting Your ERP for Beige Account: API Integration Guide\n- **doc_business_checking_accounts_beige_003.md** - Beige: Balance Aggregation and Sub-Account Management\n- **doc_business_checking_accounts_beige_004.md** - Beige: Configuring Auto-Fund Sweeps\n- **doc_business_checking_accounts_beige_005.md** - Security: Dual Authorization and Transaction Controls\n- **doc_business_checking_accounts_beige_006.md** - Beige: Your Dedicated Account Management Team\n- **doc_business_checking_accounts_beige_007.md** - Earning Interest on Enterprise Balances\n- **doc_business_checking_accounts_beige_008.md** - API Rate Limits and Technical Specifications\n- **doc_business_checking_accounts_beige_009.md** - Wire Transfers and Payment Processing on Beige\n- **doc_business_checking_accounts_beige_010.md** - Troubleshooting: Beige Fee and Balance Issues\n- **doc_business_checking_accounts_beige_011.md** - Beige Account: Enterprise ATM Benefits\n- **doc_business_checking_accounts_beige_012.md** - Beige Account Referral Program\n- **doc_business_checking_accounts_cobalt_blue_001.md** - Getting Started with Cobalt Blue Business Checking\n- **doc_business_checking_accounts_cobalt_blue_002.md** - Cobalt Blue: No Overdraft Fees — How It Works\n- **doc_business_checking_accounts_cobalt_blue_003.md** - Managing Transactions and Staying Within Limits\n- **doc_business_checking_accounts_cobalt_blue_004.md** - Earning Rewards with Your Cobalt Blue Debit Card\n- **doc_business_checking_accounts_cobalt_blue_005.md** - Cobalt Blue: Payments and Transfers Explained\n- **doc_business_checking_accounts_cobalt_blue_006.md** - Mobile Deposits and ATM Access on Cobalt Blue\n- **doc_business_checking_accounts_cobalt_blue_007.md** - Using Bill Pay and Invoice Tools\n- **doc_business_checking_accounts_cobalt_blue_008.md** - How Interest Accrues on Your Cobalt Blue Balance\n- **doc_business_checking_accounts_cobalt_blue_009.md** - Troubleshooting: Unexpected Charges on Cobalt Blue\n- **doc_business_checking_accounts_cobalt_blue_010.md** - Cobalt Blue Account: ATM Fees and Out-of-Network Usage\n- **doc_business_checking_accounts_hunter_green_001.md** - Getting Started with Hunter Green Business Checking\n- **doc_business_checking_accounts_hunter_green_002.md** - Hunter Green: Your Carbon Offset Contribution\n- **doc_business_checking_accounts_hunter_green_003.md** - Earning Cashback from Eco-Friendly Vendors\n- **doc_business_checking_accounts_hunter_green_004.md** - Reading Your Sustainability Impact Report\n- **doc_business_checking_accounts_hunter_green_005.md** - Spending Alerts and Budget Controls on Hunter Green\n- **doc_business_checking_accounts_hunter_green_006.md** - Hunter Green: Interest and APY Explained\n- **doc_business_checking_accounts_hunter_green_007.md** - Mobile Deposits and Wire Transfers on Hunter Green\n- **doc_business_checking_accounts_hunter_green_008.md** - Paperless Banking: Why Hunter Green Requires E-Statements\n- **doc_business_checking_accounts_hunter_green_009.md** - Troubleshooting: Hunter Green Fees and Charges\n- **doc_business_checking_accounts_hunter_green_010.md** - Hunter Green Account: ATM Fees and Out-of-Network Usage\n- **doc_business_checking_accounts_lime_green_001.md** - Lime Green Business Checking: Complete Guide\n- **doc_business_checking_accounts_lime_green_002.md** - Lime Green Account: Fee Waivers and Balance Requirements\n- **doc_business_checking_accounts_lime_green_003.md** - Lime Green Account: Your Dedicated Account Manager\n- **doc_business_checking_accounts_lime_green_004.md** - Lime Green Account: Wire Transfer Pricing\n- **doc_business_checking_accounts_lime_green_005.md** - Lime Green Account: Interest and APY Explained\n- **doc_business_checking_accounts_lime_green_006.md** - Lime Green Account: Mobile Deposits and Daily Limits\n- **doc_business_checking_accounts_lime_green_007.md** - Lime Green Account: ATM Access and Fee Rebates\n- **doc_business_checking_accounts_lime_green_008.md** - Why am I being charged a fee on my Lime Green Account?\n- **doc_business_checking_accounts_navy_blue_001.md** - Navy Blue Business Checking: Complete Guide\n- **doc_business_checking_accounts_navy_blue_002.md** - Navy Blue Account: Overdraft Protection and Fees\n- **doc_business_checking_accounts_navy_blue_003.md** - Navy Blue Account: Wire Transfer Pricing\n- **doc_business_checking_accounts_navy_blue_004.md** - Navy Blue Account: Interest Explained\n- **doc_business_checking_accounts_navy_blue_005.md** - Navy Blue Account: Mobile Deposits and Daily Limits\n- **doc_business_checking_accounts_navy_blue_006.md** - Navy Blue Account: ACH Transfers and Processing Times\n- **doc_business_checking_accounts_navy_blue_007.md** - Navy Blue Account: Paper vs E-Statements\n",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 6,
+      "timestamp": "2026-11-27T15:19:57.090992"
+    },
+    {
+      "role": "assistant",
+      "content": "Verified (phone and email match). Log and read dispute docs.",
+      "tool_calls": [
+        {
+          "id": "toolu_01QhxYgXfEdTU8wddSD8XkuM",
+          "name": "get_current_time",
+          "arguments": {},
+          "requestor": "assistant"
+        },
+        {
+          "id": "toolu_01U2tg3xKc1BhXkASqXnNhf1",
+          "name": "shell",
+          "arguments": {
+            "command": "cat doc_bank_accounts_bank_accounts__general__031.md doc_bank_accounts_bank_accounts__general__032.md doc_bank_accounts_bank_accounts__general__033.md doc_bank_accounts_bank_accounts__general__042.md"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 7,
+      "timestamp": "2026-11-27T15:19:58.408856",
+      "cost": 0.061197999999999995,
+      "usage": {
+        "completion_tokens": 181,
+        "prompt_tokens": 29694
+      },
+      "generation_time_seconds": 1.3146505409968086,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "toolu_01QhxYgXfEdTU8wddSD8XkuM",
+      "role": "tool",
+      "content": "The current time is 2025-11-14 03:40:00 EST.",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 8,
+      "timestamp": "2026-11-27T15:19:58.409936"
+    },
+    {
+      "id": "toolu_01U2tg3xKc1BhXkASqXnNhf1",
+      "role": "tool",
+      "content": "# Internal: Filing a Debit Card Transaction Dispute\n\nWhen a customer needs to file a dispute for a debit card transaction (unauthorized charges, ATM errors, merchant issues, or incorrect amounts), the agent must gather comprehensive information and follow Regulation E requirements. Before proceeding, inform the customer of their liability exposure based on when they noticed the unauthorized activity:\n- Reported within 2 business days of statement: Maximum liability $50\n- Reported within 60 days of statement: Maximum liability $500\n- Reported after 60 days: Unlimited liability - customer may not recover funds\n\nDispute the earliest (first) transaction when multiple duplicates exist.\n\n**Pre-Filing Requirements:**\n1. Customer must be verified\n2. Transaction must be at least $1.00\n3. Transaction must be within 60 days old\n4. Customer cannot exceed the maximum open disputes for their checking account tier: Entry Tier max 2, Mid Tier max 3, Premium Tier max 4, Elite Tier max 5. Dispute limits are per account, not per customer.\n5. The debit card must be linked to an OPEN checking account\n6. For ATM disputes, determine if it was a Rho-Bank ATM or third-party ATM (different processes apply)\n\n**Tool: file_debit_card_transaction_dispute_6281**\n\n**Tool Arguments:**\n\n1. **transaction_id** (string) - ID of the transaction being disputed. Use get_bank_account_transactions_9173 to find it.\n\n2. **account_id** (string) - The checking account ID linked to the debit card.\n\n3. **card_id** (string) - The debit card ID. \n\n4. **user_id** (string) - The customer's Rho-Bank user ID.\n\n5. **dispute_category** (string) - Must be exactly one of:\n   - 'unauthorized_transaction': Transaction customer did not make or authorize (use only when fraud is NOT suspected)\n   - 'atm_cash_discrepancy': ATM dispensed wrong amount or no cash\n   - 'atm_deposit_not_credited': ATM deposit not reflected in account\n   - 'duplicate_charge': Same transaction charged multiple times\n   - 'incorrect_amount': Charged different amount than expected\n   - 'goods_services_not_received': Paid but never received item/service\n   - 'recurring_charge_after_cancellation': Subscription cancelled but still charging\n   - 'card_present_fraud': Physical card used fraudulently (not by customer) - USE THIS when fraud suspected and card was physically present\n   - 'card_not_present_fraud': Online/phone transaction customer didn't make - USE THIS when fraud suspected for online/phone transactions\n\n When a transaction is unauthorized, determine if fraud is suspected. If YES, use 'card_present_fraud' (for in-store/physical transactions) or 'card_not_present_fraud' (for online/phone transactions). Only use 'unauthorized_transaction' when fraud is NOT suspected (e.g., family member used card without permission, customer forgot about a transaction, etc.).\n\n6. **transaction_date** (string, MM/DD/YYYY) - Date the disputed transaction occurred.\n\n7. **discovery_date** (string, MM/DD/YYYY) - Date customer first noticed the issue.\n\n8. **disputed_amount** (float) - The dollar amount being disputed.\n\n9. **transaction_type** (string) - Determine from user circumstances. Must be exactly one of:\n   - 'pin_purchase': In-store purchase with PIN\n   - 'signature_purchase': In-store purchase with signature\n   - 'online_purchase': Online or card-not-present transaction\n   - 'atm_withdrawal': ATM cash withdrawal\n   - 'atm_deposit': ATM deposit\n   - 'recurring_payment': Subscription or automatic payment\n   - 'person_to_person': P2P transfer (EveryonePay, etc.)\n\n10. **card_in_possession** (boolean) - Ask: \"Do you still have your physical debit card in your possession?\" This affects fraud classification.\n\n11. **pin_compromised** (string) - Ask: \"Do you believe your PIN may have been compromised?\" Must be exactly one of:\n    - 'yes_shared': Customer shared PIN with someone\n    - 'yes_observed': Customer believes PIN was observed/skimmed\n    - 'no': PIN not compromised\n    - 'unknown': Customer unsure\n\n12. **contacted_merchant** (boolean) - Ask: \"Have you attempted to resolve this directly with the merchant?\" Required for non-fraud disputes.\n\n13. **police_report_filed** (boolean) - For fraud disputes over $500, ask if customer has filed a police report. If not, recommend they do so.\n\n14. **written_statement_provided** (boolean) - Whether the customer has provided a written statement describing what happened. Required for Reg E provisional credit eligibility. Ask the customer: \"Are you willing to provide a written statement describing what happened? We can use this conversation as your written statement if you agree.\" Set to true if the customer agrees.\n\n15. **provisional_credit_eligible** (boolean) - Agent must determine based on Debit Card Provisional Credit Guidelines.\n\n16. **card_action** (string) - Determine based on dispute category using the mapping below. Must be exactly one of:\n    - 'keep_active': Keep card active\n    - 'freeze_pending_investigation': Temporarily freeze card during investigation\n    - 'close_and_reissue': Close card and issue replacement\n\n**Note:** This parameter records metadata only; the agent must separately perform the indicated card action after filing the dispute.\n\n**Card Action Mapping by Dispute Category:**\n- 'card_present_fraud' → 'close_and_reissue'\n- 'card_not_present_fraud' → 'close_and_reissue'\n- 'unauthorized_transaction' → 'freeze_pending_investigation'\n- 'atm_cash_discrepancy' → 'keep_active'\n- 'atm_deposit_not_credited' → 'keep_active'\n- 'duplicate_charge' → 'keep_active'\n- 'incorrect_amount' → 'keep_active'\n- 'goods_services_not_received' → 'keep_active'\n- 'recurring_charge_after_cancellation' → 'keep_active'\n\n**Multiple Disputes on Same Card:** When filing multiple disputes for the same card, record each dispute's card_action based on its own category mapping (do NOT change individual dispute parameters). However, when performing the actual card action after filing all disputes, use the MOST SEVERE action across all disputes. Severity order (highest to lowest): 'close_and_reissue' > 'freeze_pending_investigation' > 'keep_active'. For example, if Dispute A maps to 'keep_active' and Dispute B maps to 'freeze_pending_investigation', record 'keep_active' for Dispute A and 'freeze_pending_investigation' for Dispute B, but then call freeze_debit_card_3892 (the most severe action) once for the card.# Internal: Debit Card Provisional Credit Guidelines\n\nUnder Regulation E, Rho-Bank is REQUIRED to provide provisional credit for debit card disputes under certain conditions. \n\n**Timeline for Provisional Credit:**\n- Standard accounts: Must issue within 10 business days of dispute filing\n- New accounts (open less than 30 days): Must issue within 20 business days\n\n**Provisional Credit is REQUIRED when ALL of these conditions are met:**\n\n1. **Timely Reporting**: Customer reported the unauthorized transaction within 60 days of the statement date showing the transaction\n\n2. **Dispute Category**: The dispute is for one of these categories:\n   - 'unauthorized_transaction'\n   - 'card_present_fraud'\n   - 'card_not_present_fraud'\n   - 'atm_cash_discrepancy'\n   - 'duplicate_charge'\n\n3. **Written Statement**: Customer has provided a written statement describing the unauthorized transaction\n\n4. **Account Standing**: The checking account is in OPEN status with no holds or restrictions\n\n**Provisional Credit is NOT REQUIRED (but may be offered at discretion) when:**\n\n1. The dispute category is:\n   - 'goods_services_not_received'\n   - 'recurring_charge_after_cancellation'\n   - 'atm_deposit_not_credited'\n   - 'incorrect_amount'\n\n2. Customer has not contacted merchant first (for non-fraud disputes)\n\n3. Customer shared their PIN voluntarily (pin_compromised = 'yes_shared')\n\n4. Account is less than 30 days old AND the dispute is for a card-not-present transaction\n\n**Provisional Credit Amounts:**\n\nUnlike credit cards which have tiered maximum amounts, debit card provisional credit is for the FULL disputed amount, subject to:\n- Maximum: The full transaction amount\n- Liability offset: If customer reported late, reduce by their liability amount ($50 or $500)\n\n**Investigation Timeline with Provisional Credit:**\n\nWhen provisional credit is issued, the bank has 45 business days to complete the investigation (extended from 10 days). For international transactions, POS transactions at merchants outside the US, or new accounts, the timeline extends to 90 days.\n\n**If Investigation Finds Against Customer:**\n\nIf the investigation determines the transaction was authorized or the claim is invalid:\n1. Provisional credit will be reversed\n2. Customer will be notified in writing at least 3 business days before reversal\n3. Customer has the right to request documentation supporting the finding# Internal: ATM Dispute Special Procedures\n\nATM-related disputes have unique requirements based on whether the ATM is Rho-Bank owned or a third-party ATM.\n\n**Rho-Bank ATM Disputes:**\n\nFor transactions at Rho-Bank branded ATMs, we have access to internal records and can expedite investigation.\n\n1. **Cash Discrepancy (machine dispensed wrong amount or no cash):**\n   - View recent transactions on the corresponding checking accounts to pull ATM journal records for the transaction\n   - Compare journal record to customer claim\n   - If discrepancy confirmed, provisional credit is issued immediately (no waiting period)\n   - If journal shows correct amount dispensed, inform customer the claim cannot be validated but they may still file a formal dispute\n\n2. **Deposit Not Credited:**\n   - Use get_atm_deposit_images_8473 to retrieve envelope/check images\n   - Compare to expected deposit amount\n   - Deposit disputes may take up to 45 days due to physical verification needs\n\n3. **Card Retained by ATM:**\n   - If Rho-Bank ATM, card can be retrieved from branch within 3 business days\n   - Offer to either retrieve card OR close old card and order replacement\n   - No dispute needed unless there are also unauthorized transactions\n\n**Third-Party ATM Disputes:**\n\nFor transactions at non-Rho-Bank ATMs (Allpoint network, bank partners, or independent ATMs):\n\n1. We must submit a chargeback request to the ATM owner/network\n2. Investigation timeline extends to 90 days\n3. Provisional credit is still required within 10 business days\n4. Customer may be asked to sign an affidavit if disputed amount exceeds $200\n\n**ATM Affidavit Requirement:**\n\nFor ATM cash discrepancy disputes exceeding $200, the customer must sign an Electronic Fund Transfer Error Resolution Affidavit. Inform the customer:\n- An affidavit will be emailed to their registered email address\n- They have 10 business days to sign and return it\n- Failure to return the affidavit may result in denial of the claim\n- Signing a false affidavit is a federal offense# Internal: Human Agent Transfer Reason Codes\n\n## Overview\n\nWhen using the transfer_to_human_agents tool, select the most accurate reason code from the tiered list below. Reasons are organized into 4 priority tiers - always select from the highest tier that applies.\n\n## TIER 1 (HIGHEST PRIORITY) - Specific Functional/Operational Reasons\n\nUse these when a specific operational scenario applies:\n\n| Reason Code | When to Use |\n|-------------|-------------|\n| fraud_or_security_concern | Fraud, identity theft, unauthorized transactions, or security concerns requiring specialist handling |\n| account_closure_request | Customer is explicitly requesting to close their account |\n| deceased_account_holder | Customer needs to report a deceased account holder or handle estate matters |\n| legal_or_regulatory_matter | Subpoena, court order, garnishment, or compliance-related inquiry |\n| account_ownership_dispute | Ownership disputes, joint account issues, or identity verification failures requiring specialist |\n| complex_billing_dispute | Billing disputes requiring specialist review (recurring charges, statement errors, fee reversals) |\n| abusive_customer_behavior | Customer is being abusive, threatening, or using inappropriate language |\n| third_party_inquiry | Attorney, power of attorney, or authorized representative inquiry requiring verification |\n| technical_system_error | System error or outage preventing completion of the customer's request |\n| customer_demands_after_unavailable_offer_refusal | Customer asked about offers/promotions that don't exist in the system, you informed them the offers aren't available, customer persisted multiple times, and now demands human |\n\n## TIER 2 - Knowledge/Capability Gap Reasons\n\nUse when the transfer is due to the agent's inability to find or verify information.\n\n| Reason Code | When to Use |\n|-------------|-------------|\n| unconfirmed_external_communication | Customer claims a specific promotion/program/offer exists (they have a letter, email, or flyer) but you cannot verify or find it in the KB after searching |\n| kb_search_unsuccessful_customer_requests_transfer | Customer asked for information or instructions that you searched for in KB but couldn't find, you informed customer, customer then requests transfer |\n| specialized_department_required | Request requires specialized department (mortgage, investments, business banking) outside your scope of knowledge/tools |\n| accessibility_or_special_needs | Customer needs accessibility accommodations or has special needs requiring human intervention |\n\n## TIER 3 (LOWER PRIORITY) - Customer Disposition Reasons\n\nThese describe customer state rather than specific operational scenarios.\n\n| Reason Code | When to Use |\n|-------------|-------------|\n| customer_frustrated_demands_human | Customer is frustrated and demands human, frustration is general |\n| supervisor_request_service_complaint | Customer wants supervisor due to dissatisfaction with service quality (agent was rude, slow, unhelpful manner) |\n| customer_requests_human_no_specific_reason | Customer requests human without clear reason, customer is not frustrated, just prefers human interaction |\n| request_completed_customer_wants_human_followup | Agent completed the request successfully, but customer wants human for additional questions or confirmation |\n\n## TIER 4 (LOWEST PRIORITY) - Catch-All\n\n| Reason Code | When to Use |\n|-------------|-------------|\n| other | None of the above reasons apply. Provide detailed explanation in the summary field. |\n\n",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 9,
+      "timestamp": "2026-11-27T15:19:58.766411"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_01XtxRcuAFxCrKQu6WEfhfHH",
+          "name": "log_verification",
+          "arguments": {
+            "name": "Diana Kowalski",
+            "user_id": "dk83f5c2a1",
+            "address": "[redacted]",
+            "email": "[redacted]",
+            "phone_number": "[redacted]",
+            "date_of_birth": "[redacted]",
+            "time_verified": "2025-11-14 03:40:00 EST"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "toolu_01MvZTXqGXeHZddfnwDrTtXb",
+          "name": "shell",
+          "arguments": {
+            "command": "cat doc_bank_accounts_bank_accounts__general__009.md doc_bank_accounts_bank_accounts__general__018.md doc_bank_accounts_bank_accounts__general__028.md doc_bank_accounts_bank_accounts__general__026.md; grep -il \"dispute history\\|get_.*dispute\" *.md"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 10,
+      "timestamp": "2026-11-27T15:20:01.062893",
+      "cost": 0.074372,
+      "usage": {
+        "completion_tokens": 415,
+        "prompt_tokens": 35111
+      },
+      "generation_time_seconds": 2.293500250001671,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "toolu_01XtxRcuAFxCrKQu6WEfhfHH",
+      "role": "tool",
+      "content": "Verification logged successfully.\n  - User: Diana Kowalski (ID: dk83f5c2a1)\n  - Verified at: 2025-11-14 03:40:00 EST",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 11,
+      "timestamp": "2026-11-27T15:20:01.063730"
+    },
+    {
+      "id": "toolu_01MvZTXqGXeHZddfnwDrTtXb",
+      "role": "tool",
+      "content": "# Internal: Retrieving Customer Account Information\n\n## Overview\n\nUse get_all_user_accounts_by_user_id_3847 to retrieve the bank accounts (checkings, savings) for a customer.\n\n## When to Use\n\nThis tool is essential for:\n1. Checking eligibility requirements for opening new accounts (existing account status, balances, account tenure, number of accounts)\n2. Verifying pre-closure requirements when closing accounts\n3. Looking up account details for customer service inquiries\n\n## Parameters\n\nThe tool requires the customer's user_id and returns all account information including:\n- account_id\n- account_type\n- account_class\n- status\n- balance\n- date_opened# Internal: Retrieving Bank Account Transaction History\n\n## Overview\n\nAgents can retrieve the transaction history for a customer's bank account (checking or savings) using the get_bank_account_transactions_9173 tool. This is useful when reviewing account activity, verifying fees, checking for applied rebates, or investigating customer inquiries.\n\n## Agent Tool Usage\n\n- Tool: get_bank_account_transactions_9173(account_id)\n  - account_id: The bank account ID to retrieve transactions for\n  - Returns: A list of all transactions for the account. Transactions are returned in reverse chronological order (most recent first).\n\n## Transaction Fields\n\nEach transaction record contains the following fields:\n\n- **transaction_id**: Unique identifier for the transaction\n- **account_id**: The bank account ID this transaction belongs to\n- **date**: Date of the transaction (MM/DD/YYYY format)\n- **description**: Description of the transaction (e.g., 'ATM WITHDRAWAL - CHASE BANK #2847 CHICAGO IL')\n- **amount**: Transaction amount in USD. Positive values are credits (money in), negative values are debits (money out)\n- **type**: Transaction type, one of:\n  - direct_deposit\n  - debit_card_purchase\n  - atm_withdrawal\n  - atm_balance_inquiry\n  - atm_fee\n  - ach_transfer_in\n  - ach_transfer_out\n  - wire_transfer_in\n  - wire_transfer_out\n  - check_deposit\n  - mobile_deposit\n  - bill_pay\n  - everyonepay\n  - monthly_fee\n  - overdraft_fee\n  - fee_rebate\n  - interest_credit\n  - rebate_credit\n  - fee_refund\n- **status**: Transaction status, either 'posted' or 'pending'# Internal: Retrieving Debit Card Information\n\nTool for retrieving debit card information for a customer's checking account. Use get_debit_cards_by_account_id_7823 to look up all debit cards associated with a specific checking account.\n\n## Tool Usage\n\nget_debit_cards_by_account_id_7823(account_id) - account_id is the checking account ID to retrieve debit cards for.\n\n## Debit Card Fields Returned\n\n- card_id: Unique identifier for the debit card\n- account_id: The checking account ID the card is linked to\n- user_id: The user ID of the cardholder\n- card_number_last_4: Last 4 digits of the card number\n- status: Current status of the card (ACTIVE, PENDING, FROZEN, CLOSED)\n- issue_reason: Why the card was issued (new_account, first_card, lost, stolen, fraud, expired, damaged, upgrade, bank_reissue)\n- expiration_date: Card expiration date (MM/YY format)\n- date_issued: Date the card was issued\n- card_design: Design type (CLASSIC, PREMIUM, CUSTOM)\n- daily_purchase_limit: Maximum daily purchase amount\n- daily_atm_limit: Maximum daily ATM withdrawal amount\n\n## Common Use Cases\n\n1. Before ordering a new debit card: Check if customer already has an active or pending card for the account\n2. Before activating a card: Look up the issue_reason to determine which activation tool to use\n3. Before freezing/unfreezing: Verify the card exists and check its current status\n4. Before closing a card: Confirm the card_id and current status\n5. Customer inquiries: Look up card details when customer asks about their debit card\n\n## Important Notes\n\n- This tool only returns debit cards for checking accounts (savings accounts do not have debit cards)\n- Multiple cards may be returned if the account has card history (e.g., old closed cards plus current active card)\n- For privacy, full card numbers are never returned - only the last 4 digits\n- If no cards exist for the account, an empty list is returned# Internal: Freezing and Unfreezing a Debit Card\n\nProcedure for when a customer wants to temporarily freeze or unfreeze their debit card.\n\n## Freezing vs. Closing\n\n- FREEZE: Temporary lock - card can be unfrozen later. Use when customer misplaced the card or wants temporary security.\n- CLOSE: Permanent deactivation - cannot be reversed. Use when card is confirmed lost/stolen or customer wants to cancel.\n\n## Reasons for Freezing\n\n- Customer misplaced the card and is looking for it\n- Traveling and wants extra security\n- Suspicious activity noticed, wants to investigate before closing\n- Temporarily restricting spending (e.g., budgeting purposes)\n- Lending card to family member and wants to control usage\n\n## Freezing Requirements\n\n1. Customer must be verified\n2. Customer must be the owner of the debit card\n3. Card must currently be in ACTIVE status (cannot freeze PENDING, CLOSED, or already FROZEN cards)\n\n## Freezing Steps\n\n1. Verify customer identity\n2. Ask customer why they want to freeze the card\n3. Inform customer of the following:\n   - All new transactions will be declined while frozen\n   - Recurring payments/subscriptions will also be declined\n   - Pending transactions already authorized may still process\n   - They can unfreeze at any time by calling customer service or through the mobile app\n4. Use freeze_debit_card_3892 with the card_id\n5. Confirm the freeze was successful\n\n## Unfreezing Requirements\n\n1. Customer must be verified\n2. Customer must be the owner of the debit card\n3. Card must currently be in FROZEN status\n4. The linked checking account must still be OPEN\n\n## Unfreezing Steps\n\n1. Verify customer identity\n2. Use unfreeze_debit_card_3893 with the card_id\n3. Confirm the card is now active and ready to use immediately\n\n## Important Notes\n\n- Freezing does not affect ATM access if the customer has their PIN\n- For ATM freeze, customer must also enable 'ATM Block' separately through mobile app\n- If a frozen card is not unfrozen within 90 days, the customer will receive a reminder notification\n- If customer confirms the card is lost/stolen, recommend closing instead of freezingINDEX.md\ndoc_bank_accounts_bank_accounts__general__035.md\ndoc_credit_cards_credit_cards__general__016.md\n",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 12,
+      "timestamp": "2026-11-27T15:20:01.525012"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_01NtXJWWsoJ41KHtghyAy6DY",
+          "name": "shell",
+          "arguments": {
+            "command": "cat doc_bank_accounts_bank_accounts__general__035.md doc_bank_accounts_bank_accounts__general__025.md doc_bank_accounts_bank_accounts__general__023.md doc_bank_accounts_bank_accounts__general__029.md doc_bank_accounts_bank_accounts__general__030.md"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 13,
+      "timestamp": "2026-11-27T15:20:02.631836",
+      "cost": 0.077494,
+      "usage": {
+        "completion_tokens": 157,
+        "prompt_tokens": 37962
+      },
+      "generation_time_seconds": 1.1040607909963,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "toolu_01NtXJWWsoJ41KHtghyAy6DY",
+      "role": "tool",
+      "content": "# Internal: Checking Debit Card Dispute Status\n\nTo retrieve a customer's debit card dispute history and check the status of open disputes, use the get_debit_dispute_status_7483 tool.\n\n**Tool: get_debit_dispute_status_7483(user_id: str)**\n\nReturns a list of all debit card disputes filed by the customer, including:\n- dispute_id: Unique identifier for the dispute\n- transaction_id: The disputed transaction\n- account_id: The checking account involved\n- dispute_category: Type of dispute\n- disputed_amount: Amount in dispute\n- filing_date: When the dispute was filed\n- status: Current status (see below)\n- provisional_credit_issued: Boolean\n- provisional_credit_amount: Amount of provisional credit if issued\n- provisional_credit_date: Date provisional credit was applied\n- expected_resolution_date: Estimated completion date\n- resolution: Final outcome (if resolved)\n- resolution_date: Date of resolution (if resolved)\n\n**Dispute Statuses:**\n- OPEN: Dispute filed, investigation in progress\n- PENDING_DOCUMENTATION: Waiting for customer to provide additional documentation (affidavit, police report, etc.)\n- UNDER_REVIEW: Investigation complete, under final review\n- PROVISIONAL_CREDIT_ISSUED: Provisional credit applied, investigation ongoing\n- RESOLVED_CUSTOMER_FAVOR: Dispute resolved in customer's favor, credit is permanent\n- RESOLVED_BANK_FAVOR: Investigation found transaction was valid, no credit issued\n- RESOLVED_PARTIAL: Partial credit issued\n- PROVISIONAL_REVERSED: Provisional credit was reversed after investigation\n- CLOSED_NO_RESPONSE: Closed due to customer not providing required documentation\n\n**Timeline Monitoring:**\nWhen checking dispute status, verify that regulatory timelines are being met:\n- Provisional credit should be issued within 10 days (20 for new accounts)\n- Investigation should complete within 45 days (90 for international/POS)\n\nIf a dispute appears to be exceeding timelines, escalate to a supervisor.# Internal: Closing/Cancelling a Debit Card\n\nProcedure for when a customer wants to close, cancel, or deactivate their debit card.\n\n## Reasons for Closing a Debit Card\n\n- Lost card\n- Stolen card\n- Suspected fraud/unauthorized transactions\n- Damaged card (customer wants replacement)\n- Customer no longer needs the card\n- Closing the linked checking account\n\n## Requirements\n\n1. Customer must be verified\n2. Customer must be the owner of the debit card (verify user_id matches)\n3. The debit card must currently be in ACTIVE or PENDING status\n4. No pending transactions: The card must not have any pending or processing transactions. If pending transactions exist, inform the customer they must wait for all transactions to settle before the card can be closed.\n5. No pending refunds: The card must not have any pending refunds. If pending refunds exist, inform the customer they must wait for the refunds to process (typically 3-5 business days) or acknowledge in writing that the refunds will be credited to the linked checking account instead.\n6. Minimum card age: The debit card must have been active for at least 14 days. Calculate this from the date_issued field. If the card is newer than this, inform the customer they cannot close the card yet and provide the earliest eligible closure date.\n\n## Closing Steps\n\n1. Verify customer identity using standard verification procedures\n2. Ask customer for the reason they want to close the card (select from: lost, stolen, fraud_suspected, damaged, no_longer_needed, account_closing)\n3. Check eligibility requirements. If any requirement is not met, inform the customer what needs to be resolved and do not proceed with closure.\n4. If reason is 'lost', 'stolen', or 'fraud_suspected':\n   - These reasons bypass the minimum card age requirement (requirement 6) for security purposes\n   - Inform customer that any pending transactions will still be processed\n   - Ask if they want to order a replacement card immediately\n   - If fraud is suspected, advise customer to review recent transactions and file disputes for any unauthorized charges\n5. Use close_debit_card_4721 to close the card with parameters: card_id, reason\n6. Confirm the card has been closed and provide the following information:\n   - The card is now permanently deactivated and cannot be reactivated\n   - Any recurring payments linked to this card will need to be updated with new payment information\n   - If they need a new card, they can order one through the standard ordering process\n\n## Important Notes\n\n- Cards reported as lost or stolen are closed immediately with no cooling-off period\n- For fraud_suspected closures, recommend the customer also change their online banking password\n- If the linked checking account is being closed, all associated debit cards must be closed first\n- Closed cards cannot be reopened - customer must order a new card if needed\n- Refunds to a closed card will be credited to the linked checking account# Internal: Ordering a Debit Card for a Bank Account\n\nProcedure for if the customer inquires about ordering a debit card linked to a specific checking account. Debit cards can only be ordered for checking accounts (personal or business) - savings accounts are not eligible for debit cards.\n\nEligibility requirements:\n1) Customer must be verified\n2) The account must be a checking account (account_type must be 'checking')\n3) Account status must be OPEN\n4) Account must have been open for at least 3 business days (excluding weekends)\n5) Customer cannot have more than 1 active debit cards per checking account\n6) Account must have a minimum balance of $25 (to cover potential fees)\n7) Customer must be at least 18 years old (verify using date_of_birth)\n8) Customer cannot have a pending debit card order for the same account (check debit_cards table for PENDING status)\n9) Customer's address on file must be a valid US domestic address (international shipping is not available)\n \n\nDelivery Options:\n- STANDARD: Free shipping, arrives in 7-10 business days\n- EXPEDITED: $15 fee, arrives in 3-5 business days\n- RUSH: $35 fee, arrives in 1-2 business days, fees may vary based on account tier. \n\nCard Design Options:\n- CLASSIC: Standard Rho-Bank blue design (default, no fee)\n- PREMIUM: Metallic silver finish ($10 one-time fee)\n- CUSTOM: Customer-uploaded image ($25 one-time fee, subject to approval), fees may vary ased on account tier. \n\nSteps:\n1) Verify customer identity\n2) Confirm which checking account the debit card should be linked to. \n3) Check eligibility requirements for the specified account\n4) Ask customer for preferred delivery option (STANDARD, EXPEDITED, or RUSH) and explain fees. \n5) Ask customer for preferred card design (CLASSIC, PREMIUM, or CUSTOM) and explain fees. \n6) Confirm the address that the customer would like to mail the card to. \n7) Use order_debit_card_5739 to order the card. \n8) Inform customer of expected delivery timeframe and any applicable fees\n\nImportant Notes:\n- Expedited and rush delivery fees are automatically deducted from the linked checking account\n- If the account has insufficient funds for delivery or design fees, the order will fail\n- Customers can track their card shipment status using the Rho-Bank mobile app\n- New cards are automatically activated upon first use with PIN entry\n- The customer's existing debit card (if any) will remain active until the new card is activated.# Internal: Debit Card Replacement Options by Account Tier\n\nWhen a customer requests a replacement debit card (due to lost, stolen, damaged, or other reasons), the replacement policies vary based on the customer's checking account tier.\n\nIMPORTANT - Fee Charging: All applicable fees (shipping, design, excess replacement) are AUTOMATICALLY CHARGED to the linked checking account when the card is ordered. Always inform the customer that the fee will be deducted from their checking account balance before placing the order. When using order_debit_card_5739, you must provide the exact delivery_fee and design_fee amounts based on the tier rules below.\n\nReplacement Limits and Shipping Fees by Tier:\n\nENTRY TIER:\n- Maximum 2 replacement cards per rolling 12-month period\n- 48-hour waiting period after card closure before a replacement can be ordered\n- Standard shipping only (no expedited option available) - delivery_fee: $0\n- If customer has exceeded the 2-card limit, they must wait until oldest replacement ages out of the 12-month window, OR pay a $25 excess replacement fee\n\nMID TIER:\n- Maximum 3 replacement cards per rolling 12-month period\n- No waiting period - can order immediately after closure\n- Standard (delivery_fee: $0) or expedited shipping available (delivery_fee: $15)\n- If customer has exceeded the 3-card limit, they must wait until oldest replacement ages out, OR pay a $15 excess replacement fee\n\nPREMIUM TIER:\n- Maximum 5 replacement cards per rolling 12-month period\n- No waiting period - can order immediately after closure\n- Free expedited shipping on all replacements (delivery_fee: $0 for both STANDARD and EXPEDITED)\n- Rush shipping available (delivery_fee: $35)\n- If customer has exceeded the 5-card limit, they must wait until oldest replacement ages out (no fee option - must wait)\n\nELITE TIER:\n- Unlimited replacement cards\n- No waiting period - can order immediately after closure\n- Complimentary shipping on all replacements (delivery_fee: $0 for STANDARD, EXPEDITED, and RUSH)\n- Priority processing - cards ship same business day if ordered before 2pm EST\n\nCard Design Fees by Tier:\n\nENTRY TIER:\n- CLASSIC design: design_fee $0\n- PREMIUM design (metallic silver): design_fee $10\n- CUSTOM design (uploaded image): design_fee $25\n\nMID TIER:\n- CLASSIC design: design_fee $0\n- PREMIUM design (metallic silver): design_fee $10\n- CUSTOM design (uploaded image): design_fee $25\n\nPREMIUM TIER:\n- CLASSIC design: design_fee $0\n- PREMIUM design (metallic silver): design_fee $0 (complimentary)\n- CUSTOM design (uploaded image): design_fee $15 (discounted from $25)\n\nELITE TIER:\n- CLASSIC design: design_fee $0\n- PREMIUM design (metallic silver): design_fee $0 (complimentary)\n- CUSTOM design (uploaded image): design_fee $0 (complimentary)\n\nHow to Check Replacement History:\n1) Retrieve all cards for the account\n2) Look for cards with issue_reason of 'lost', 'stolen', 'fraud', or 'damaged'\n3) Check the date_issued field and count cards issued within the last 12 months\n4) Cards with issue_reason of 'new_account', 'first_card', 'expired', 'upgrade', or 'bank_reissue' do NOT count toward the replacement limit.# Internal: Lost/Stolen Card - Cross-Product Security Protocol\n\nWhen a customer reports a lost or stolen debit card, there is a risk that other cards in their wallet were also compromised. Agents must follow this cross-product security protocol to protect the customer's full relationship with Rho-Bank.\n\n## Required Security Check\n\nWhen a customer reports a lost or stolen debit card:\n1) Complete the standard debit card freeze/close procedure\n2) Check if the customer has any Rho-Bank credit cards on file\n3) If yes, proactively offer to order a replacement credit card as a security precaution\n4) Explain that wallet theft often involves multiple cards and this protects against potential fraud\n\n## How to Check for Credit Cards\n\nUse get_credit_card_accounts_by_user to retrieve any credit card accounts for the customer. This will return all active and closed credit card accounts.\n\n## Offering Credit Card Protection\n\nIf the customer has one or more credit cards:\n- Inform them that you noticed they also have a credit card with Rho-Bank\n- Ask if their credit card was also in the lost/stolen wallet\n- Offer to order a replacement credit card with a new card number to prevent any unauthorized charges\n- If they decline, note in the account that the offer was made\n\n## Why This Matters\n\nCustomers who lose their wallet often focus on their debit card and forget about credit cards until fraudulent charges appear. Proactively offering this protection demonstrates excellent customer service and reduces fraud losses for the bank.\n\n## Agent Script Example\n\n\"I see that you also have a [Card Type] credit card with us. Was that card also in your lost wallet? If so, I can order a replacement card with a new card number to protect you from any potential fraud. Would you like me to do that for you?\"",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 14,
+      "timestamp": "2026-11-27T15:20:02.975999"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_01MD9B9BHiaBcZfK5uyuDkhK",
+          "name": "unlock_discoverable_agent_tool",
+          "arguments": {
+            "agent_tool_name": "get_all_user_accounts_by_user_id_3847"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "toolu_01P8FqUq4jREYoRnL1r4qdPa",
+          "name": "unlock_discoverable_agent_tool",
+          "arguments": {
+            "agent_tool_name": "get_debit_dispute_status_7483"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 15,
+      "timestamp": "2026-11-27T15:20:04.704191",
+      "cost": 0.087726,
+      "usage": {
+        "completion_tokens": 274,
+        "prompt_tokens": 42493
+      },
+      "generation_time_seconds": 1.7253837089810986,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "toolu_01MD9B9BHiaBcZfK5uyuDkhK",
+      "role": "tool",
+      "content": "Tool unlocked: get_all_user_accounts_by_user_id_3847\nDescription: Retrieve all accounts (checking, savings, credit cards) for a customer.\n\nTool: get_all_user_accounts_by_user_id_3847\nDescription: Retrieve all accounts (checking, savings, credit cards) for a customer.\nParameters:\n  - user_id: string (required) - The customer's unique identifier in the system\n\nYou can now use this tool by calling `call_discoverable_agent_tool` with agent_tool_name='get_all_user_accounts_by_user_id_3847' and the required arguments.",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 16,
+      "timestamp": "2026-11-27T15:20:04.705522"
+    },
+    {
+      "id": "toolu_01P8FqUq4jREYoRnL1r4qdPa",
+      "role": "tool",
+      "content": "Tool unlocked: get_debit_dispute_status_7483\nDescription: Retrieve a user's debit card dispute history from the debit_card_disputes table. Returns all debit card disputes filed by the user, including dispute IDs, categories, amounts, statuses, and provisional credit information.\n\nTool: get_debit_dispute_status_7483\nDescription: Retrieve a user's debit card dispute history from the debit_card_disputes table. Returns all debit card disputes filed by the user, including dispute IDs, categories, amounts, statuses, and provisional credit information.\nParameters:\n  - user_id: string (required) - The user's unique identifier in the system\n\nYou can now use this tool by calling `call_discoverable_agent_tool` with agent_tool_name='get_debit_dispute_status_7483' and the required arguments.",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 17,
+      "timestamp": "2026-11-27T15:20:04.706070"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_01M3Jp4TN1e36YVR6yAAHHJt",
+          "name": "call_discoverable_agent_tool",
+          "arguments": {
+            "agent_tool_name": "get_all_user_accounts_by_user_id_3847",
+            "arguments": "{\"user_id\": \"dk83f5c2a1\"}"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "toolu_01Aa3s1NfQQ94r5hZWZXBVWx",
+          "name": "call_discoverable_agent_tool",
+          "arguments": {
+            "agent_tool_name": "get_debit_dispute_status_7483",
+            "arguments": "{\"user_id\": \"dk83f5c2a1\"}"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 18,
+      "timestamp": "2026-11-27T15:20:06.151144",
+      "cost": 0.08868999999999999,
+      "usage": {
+        "completion_tokens": 230,
+        "prompt_tokens": 43195
+      },
+      "generation_time_seconds": 1.4416232079965994,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "toolu_01M3Jp4TN1e36YVR6yAAHHJt",
+      "role": "tool",
+      "content": "User accounts retrieved successfully.\n\nExecuted: get_all_user_accounts_by_user_id_3847\nAccounts for user dk83f5c2a1:\n\nBank Accounts:\nFound 2 record(s) in 'accounts':\n\n1. Record ID: chk_dk83f5c2a1_blue\n   account_id: chk_dk83f5c2a1_blue\n   user_id: dk83f5c2a1\n   class: checking\n   level: Blue Account\n   date_opened: 04/20/2022\n   status: OPEN\n   current_holdings: 8925.00\n\n2. Record ID: chk_dk83f5c2a1_gff\n   account_id: chk_dk83f5c2a1_gff\n   user_id: dk83f5c2a1\n   class: checking\n   level: Green Fee-Free Account\n   date_opened: 09/12/2024\n   status: OPEN\n   current_holdings: 2340.00\n\n\nCredit Card Accounts:\n  No credit card accounts found.",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 19,
+      "timestamp": "2026-11-27T15:20:06.152092"
+    },
+    {
+      "id": "toolu_01Aa3s1NfQQ94r5hZWZXBVWx",
+      "role": "tool",
+      "content": "Debit card dispute history retrieved successfully.\n\nExecuted: get_debit_dispute_status_7483\nDebit card dispute history for user dk83f5c2a1:\n\nNo debit card disputes found for this user.",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 20,
+      "timestamp": "2026-11-27T15:20:06.152488"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_017pDUtfMT4bDccn9uBJ3CXg",
+          "name": "unlock_discoverable_agent_tool",
+          "arguments": {
+            "agent_tool_name": "get_bank_account_transactions_9173"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "toolu_011UPWHZh7dnr4MHWceGcrcK",
+          "name": "unlock_discoverable_agent_tool",
+          "arguments": {
+            "agent_tool_name": "get_debit_cards_by_account_id_7823"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "toolu_01XDgA7bvxoqHs5YenqVGeyo",
+          "name": "shell",
+          "arguments": {
+            "command": "grep -il \"tier\" doc_checking_accounts_blue_account_*.md doc_checking_accounts_green_fee-free_account_*.md doc_checking_accounts_checking_accounts__general__*.md"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 21,
+      "timestamp": "2026-11-27T15:20:08.175174",
+      "cost": 0.09068999999999999,
+      "usage": {
+        "completion_tokens": 291,
+        "prompt_tokens": 43890
+      },
+      "generation_time_seconds": 2.0192549590137787,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "toolu_017pDUtfMT4bDccn9uBJ3CXg",
+      "role": "tool",
+      "content": "Tool unlocked: get_bank_account_transactions_9173\nDescription: Retrieve the transaction history for a bank account.\n\nTransactions are returned in reverse chronological order (most recent\nfirst).\n\nTool: get_bank_account_transactions_9173\nDescription: Retrieve the transaction history for a bank account.\n\nTransactions are returned in reverse chronological order (most recent\nfirst).\nParameters:\n  - account_id: string (required) - The bank account ID to retrieve transactions for\n\nYou can now use this tool by calling `call_discoverable_agent_tool` with agent_tool_name='get_bank_account_transactions_9173' and the required arguments.",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 22,
+      "timestamp": "2026-11-27T15:20:08.175871"
+    },
+    {
+      "id": "toolu_011UPWHZh7dnr4MHWceGcrcK",
+      "role": "tool",
+      "content": "Tool unlocked: get_debit_cards_by_account_id_7823\nDescription: Retrieve all debit cards associated with a checking account. Returns card details including status, issue reason, and expiration date.\n\nTool: get_debit_cards_by_account_id_7823\nDescription: Retrieve all debit cards associated with a checking account. Returns card details including status, issue reason, and expiration date.\nParameters:\n  - account_id: string (required) - The checking account ID to retrieve debit cards for\n\nYou can now use this tool by calling `call_discoverable_agent_tool` with agent_tool_name='get_debit_cards_by_account_id_7823' and the required arguments.",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 23,
+      "timestamp": "2026-11-27T15:20:08.176159"
+    },
+    {
+      "id": "toolu_01XDgA7bvxoqHs5YenqVGeyo",
+      "role": "tool",
+      "content": "No matches found.",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 24,
+      "timestamp": "2026-11-27T15:20:08.557343"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_01AZtzh73VwNdVcJSue7eBcq",
+          "name": "call_discoverable_agent_tool",
+          "arguments": {
+            "agent_tool_name": "get_bank_account_transactions_9173",
+            "arguments": "{\"account_id\": \"chk_dk83f5c2a1_blue\"}"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "toolu_01TgemueN9YDS6jnfy67HKEg",
+          "name": "call_discoverable_agent_tool",
+          "arguments": {
+            "agent_tool_name": "get_bank_account_transactions_9173",
+            "arguments": "{\"account_id\": \"chk_dk83f5c2a1_gff\"}"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "toolu_01LLbbea1Cov3Yg3JEL31c5Q",
+          "name": "call_discoverable_agent_tool",
+          "arguments": {
+            "agent_tool_name": "get_debit_cards_by_account_id_7823",
+            "arguments": "{\"account_id\": \"chk_dk83f5c2a1_blue\"}"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "toolu_01EDgcnSr7Xuvp8vgPtn6FXe",
+          "name": "call_discoverable_agent_tool",
+          "arguments": {
+            "agent_tool_name": "get_debit_cards_by_account_id_7823",
+            "arguments": "{\"account_id\": \"chk_dk83f5c2a1_gff\"}"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "toolu_01UjJiaAWJLHUadvCdbu4qW4",
+          "name": "shell",
+          "arguments": {
+            "command": "grep -ril \"entry tier\\|mid tier\\|premium tier\\|elite tier\" . | head -20"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 25,
+      "timestamp": "2026-11-27T15:20:11.490664",
+      "cost": 0.094916,
+      "usage": {
+        "completion_tokens": 553,
+        "prompt_tokens": 44693
+      },
+      "generation_time_seconds": 2.9299029580142815,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "toolu_01AZtzh73VwNdVcJSue7eBcq",
+      "role": "tool",
+      "content": "Bank account transactions retrieved successfully.\n\nExecuted: get_bank_account_transactions_9173\nTransactions for account chk_dk83f5c2a1_blue:\nFound 10 record(s) in 'bank_account_transaction_history':\n\n1. Record ID: btxn_ba1c00a2c36e\n   transaction_id: btxn_ba1c00a2c36e\n   account_id: chk_dk83f5c2a1_blue\n   date: 11/10/2025\n   description: TARGET STORE #2847\n   amount: -78.34\n   type: debit_card_purchase\n   status: posted\n\n2. Record ID: btxn_36fd10197841\n   transaction_id: btxn_36fd10197841\n   account_id: chk_dk83f5c2a1_blue\n   date: 11/08/2025\n   description: QUICKCASH ATM #7749 WITHDRAWAL\n   amount: -250.0\n   type: atm_withdrawal\n   status: posted\n\n3. Record ID: btxn_173a76fa6fd4\n   transaction_id: btxn_173a76fa6fd4\n   account_id: chk_dk83f5c2a1_blue\n   date: 11/07/2025\n   description: ADORAMA CAMERA SUPPLY\n   amount: -324.99\n   type: debit_card_purchase\n   status: posted\n\n4. Record ID: btxn_43745fd7f2b3\n   transaction_id: btxn_43745fd7f2b3\n   account_id: chk_dk83f5c2a1_blue\n   date: 11/06/2025\n   description: NETFLIX SUBSCRIPTION\n   amount: -15.99\n   type: debit_card_purchase\n   status: posted\n\n5. Record ID: btxn_5c889b7e1aba\n   transaction_id: btxn_5c889b7e1aba\n   account_id: chk_dk83f5c2a1_blue\n   date: 11/04/2025\n   description: DIRECT DEPOSIT - PHOTOWORKS LLC\n   amount: 3200.0\n   type: direct_deposit\n   status: posted\n\n6. Record ID: btxn_5230e065a1e7\n   transaction_id: btxn_5230e065a1e7\n   account_id: chk_dk83f5c2a1_blue\n   date: 11/02/2025\n   description: PREMIUM PHOTO FRAMES ONLINE\n   amount: -189.5\n   type: debit_card_purchase\n   status: posted\n\n7. Record ID: btxn_56d6596251f2\n   transaction_id: btxn_56d6596251f2\n   account_id: chk_dk83f5c2a1_blue\n   date: 11/01/2025\n   description: AMAZON MARKETPLACE\n   amount: -234.56\n   type: debit_card_purchase\n   status: posted\n\n8. Record ID: btxn_03985f4be28e\n   transaction_id: btxn_03985f4be28e\n   account_id: chk_dk83f5c2a1_blue\n   date: 10/30/2025\n   description: CHEVRON GAS STATION\n   amount: -45.67\n   type: debit_card_purchase\n   status: posted\n\n9. Record ID: btxn_7d0fcef2e33a\n   transaction_id: btxn_7d0fcef2e33a\n   account_id: chk_dk83f5c2a1_blue\n   date: 10/27/2025\n   description: WHOLE FOODS MARKET #127\n   amount: -89.34\n   type: debit_card_purchase\n   status: posted\n\n10. Record ID: btxn_64d528884f43\n   transaction_id: btxn_64d528884f43\n   account_id: chk_dk83f5c2a1_blue\n   date: 10/25/2025\n   description: B&H PHOTO VIDEO\n   amount: -567.89\n   type: debit_card_purchase\n   status: posted\n",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 26,
+      "timestamp": "2026-11-27T15:20:11.492218"
+    },
+    {
+      "id": "toolu_01TgemueN9YDS6jnfy67HKEg",
+      "role": "tool",
+      "content": "Bank account transactions retrieved successfully.\n\nExecuted: get_bank_account_transactions_9173\nTransactions for account chk_dk83f5c2a1_gff:\nFound 10 record(s) in 'bank_account_transaction_history':\n\n1. Record ID: btxn_1c520c1a1fc9\n   transaction_id: btxn_1c520c1a1fc9\n   account_id: chk_dk83f5c2a1_gff\n   date: 11/13/2025\n   description: CHIPOTLE #127\n   amount: -14.23\n   type: debit_card_purchase\n   status: posted\n\n2. Record ID: btxn_ff7d3926dee0\n   transaction_id: btxn_ff7d3926dee0\n   account_id: chk_dk83f5c2a1_gff\n   date: 11/11/2025\n   description: AUSTIN COFFEE ROASTERS\n   amount: -67.25\n   type: debit_card_purchase\n   status: posted\n\n3. Record ID: btxn_d937eaa1d21d\n   transaction_id: btxn_d937eaa1d21d\n   account_id: chk_dk83f5c2a1_gff\n   date: 11/11/2025\n   description: AUSTIN COFFEE ROASTERS\n   amount: -67.25\n   type: debit_card_purchase\n   status: posted\n\n4. Record ID: btxn_5a5ec5101bfb\n   transaction_id: btxn_5a5ec5101bfb\n   account_id: chk_dk83f5c2a1_gff\n   date: 11/10/2025\n   description: WALGREENS #2847\n   amount: -34.67\n   type: debit_card_purchase\n   status: posted\n\n5. Record ID: btxn_333f5b136543\n   transaction_id: btxn_333f5b136543\n   account_id: chk_dk83f5c2a1_gff\n   date: 11/09/2025\n   description: GAMESTOP #4892 AUSTIN TX\n   amount: -475.0\n   type: debit_card_purchase\n   status: posted\n\n6. Record ID: btxn_121fd52a7920\n   transaction_id: btxn_121fd52a7920\n   account_id: chk_dk83f5c2a1_gff\n   date: 11/07/2025\n   description: SHELL GAS STATION\n   amount: -52.18\n   type: debit_card_purchase\n   status: posted\n\n7. Record ID: btxn_c9798b18ab3e\n   transaction_id: btxn_c9798b18ab3e\n   account_id: chk_dk83f5c2a1_gff\n   date: 11/06/2025\n   description: HEB GROCERY #127\n   amount: -92.47\n   type: debit_card_purchase\n   status: posted\n\n8. Record ID: btxn_3902d5313d4a\n   transaction_id: btxn_3902d5313d4a\n   account_id: chk_dk83f5c2a1_gff\n   date: 11/02/2025\n   description: SPOTIFY PREMIUM\n   amount: -10.99\n   type: debit_card_purchase\n   status: posted\n\n9. Record ID: btxn_d7b1a2400544\n   transaction_id: btxn_d7b1a2400544\n   account_id: chk_dk83f5c2a1_gff\n   date: 10/27/2025\n   description: STARBUCKS #8472\n   amount: -12.45\n   type: debit_card_purchase\n   status: posted\n\n10. Record ID: btxn_295683023ac2\n   transaction_id: btxn_295683023ac2\n   account_id: chk_dk83f5c2a1_gff\n   date: 10/25/2025\n   description: DIRECT DEPOSIT - PHOTOWORKS LLC\n   amount: 3200.0\n   type: direct_deposit\n   status: posted\n",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 27,
+      "timestamp": "2026-11-27T15:20:11.492981"
+    },
+    {
+      "id": "toolu_01LLbbea1Cov3Yg3JEL31c5Q",
+      "role": "tool",
+      "content": "[\n  {\n    \"card_id\": \"dbc_dk83f5c2a1_blue\",\n    \"account_id\": \"chk_dk83f5c2a1_blue\",\n    \"user_id\": \"dk83f5c2a1\",\n    \"cardholder_name\": \"DIANA KOWALSKI\",\n    \"cvv\": \"347\",\n    \"status\": \"ACTIVE\",\n    \"expiration_date\": \"04/30/2026\",\n    \"issue_reason\": \"new_account\",\n    \"card_number_last_4\": \"5291\",\n    \"date_issued\": \"04/25/2022\"\n  }\n]",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 28,
+      "timestamp": "2026-11-27T15:20:11.493291"
+    },
+    {
+      "id": "toolu_01EDgcnSr7Xuvp8vgPtn6FXe",
+      "role": "tool",
+      "content": "[\n  {\n    \"card_id\": \"dbc_dk83f5c2a1_gff\",\n    \"account_id\": \"chk_dk83f5c2a1_gff\",\n    \"user_id\": \"dk83f5c2a1\",\n    \"cardholder_name\": \"DIANA KOWALSKI\",\n    \"cvv\": \"592\",\n    \"status\": \"ACTIVE\",\n    \"expiration_date\": \"09/30/2028\",\n    \"issue_reason\": \"new_account\",\n    \"card_number_last_4\": \"8463\",\n    \"date_issued\": \"09/15/2024\"\n  }\n]",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 29,
+      "timestamp": "2026-11-27T15:20:11.493505"
+    },
+    {
+      "id": "toolu_01UjJiaAWJLHUadvCdbu4qW4",
+      "role": "tool",
+      "content": "./doc_bank_accounts_bank_accounts__general__007.md\n./doc_bank_accounts_bank_accounts__general__006.md\n./doc_buy_now_pay_later_bnpl_platinum_008.md\n./doc_bank_accounts_bank_accounts__general__029.md\n./doc_bank_accounts_bank_accounts__general__008.md\n./doc_bank_accounts_bank_accounts__general__005.md\n./doc_credit_cards_credit_cards__general__015.md\n./doc_bank_accounts_bank_accounts__general__031.md\n./doc_checking_accounts_light_green_account_005.md\n",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 30,
+      "timestamp": "2026-11-27T15:20:12.035714"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_01DM43bFS4dS3cbZYgJMmsfD",
+          "name": "shell",
+          "arguments": {
+            "command": "grep -i -B2 -A8 \"tier\" doc_bank_accounts_bank_accounts__general__005.md doc_checking_accounts_light_green_account_005.md | head -80; grep -ril \"entry\" doc_checking_accounts_*.md | head"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 31,
+      "timestamp": "2026-11-27T15:20:13.457024",
+      "cost": 0.09873,
+      "usage": {
+        "completion_tokens": 168,
+        "prompt_tokens": 48525
+      },
+      "generation_time_seconds": 1.4184289170079865,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "toolu_01DM43bFS4dS3cbZYgJMmsfD",
+      "role": "tool",
+      "content": "doc_bank_accounts_bank_accounts__general__005.md-- No pending transactions for this account\ndoc_bank_accounts_bank_accounts__general__005.md-\ndoc_bank_accounts_bank_accounts__general__005.md:## Tier-Specific Closure Requirements\ndoc_bank_accounts_bank_accounts__general__005.md-\ndoc_bank_accounts_bank_accounts__general__005.md:- ENTRY TIER (Light Blue Account, Light Green Account, Green Fee-Free Account)\ndoc_bank_accounts_bank_accounts__general__005.md-  - Early closure fee: $15 if closed within 30 days\ndoc_bank_accounts_bank_accounts__general__005.md-  - Notice period: 0 days\ndoc_bank_accounts_bank_accounts__general__005.md-\ndoc_bank_accounts_bank_accounts__general__005.md:- MID TIER (Blue Account, Green Account (checking))\ndoc_bank_accounts_bank_accounts__general__005.md-  - Early closure fee: $25 if closed within 60 days\ndoc_bank_accounts_bank_accounts__general__005.md-  - Notice period: 3 days\ndoc_bank_accounts_bank_accounts__general__005.md-\ndoc_bank_accounts_bank_accounts__general__005.md:- PREMIUM TIER (Evergreen Account)\ndoc_bank_accounts_bank_accounts__general__005.md-  - Early closure fee: $50 if closed within 90 days\ndoc_bank_accounts_bank_accounts__general__005.md-  - Notice period: 7 days\ndoc_bank_accounts_bank_accounts__general__005.md-\ndoc_bank_accounts_bank_accounts__general__005.md:- ELITE TIER (Bluest Account)\ndoc_bank_accounts_bank_accounts__general__005.md-  - Early closure fee: $100 if closed within 180 days\ndoc_bank_accounts_bank_accounts__general__005.md-  - Notice period: 14 days\ndoc_bank_accounts_bank_accounts__general__005.md-\ndoc_bank_accounts_bank_accounts__general__005.md-## Closure Procedure\ndoc_bank_accounts_bank_accounts__general__005.md-\ndoc_bank_accounts_bank_accounts__general__005.md-1. Verify pre-closure requirements are met.\ndoc_bank_accounts_bank_accounts__general__005.md:2. Determine the account tier and applicable fees/notice period.\ndoc_bank_accounts_bank_accounts__general__005.md-3. Use close_bank_account_7392 to close the account.\n--\ndoc_checking_accounts_light_green_account_005.md-2. If customer needs higher limit:\ndoc_checking_accounts_light_green_account_005.md-   - **Temporary Increase**: Temporary increases last 24 hours.\ndoc_checking_accounts_light_green_account_005.md:   - **Permanent Increase**: Depends on account tier. Elite tier can request permanent increases. Tell customer: 'I can request a temporary increase that lasts 24 hours. Would you like me to do that?'\ndoc_checking_accounts_light_green_account_005.md-\ndoc_checking_accounts_light_green_account_005.md-3. IMPORTANT: For ATM limits at non-Rho ATMs, the other bank's ATM may have its own lower limit that we cannot override.\ndoc_checking_accounts_light_green_account_005.md-\ndoc_checking_accounts_light_green_account_005.md-### CODE 62 - Restricted Card\ndoc_checking_accounts_light_green_account_005.md-\ndoc_checking_accounts_light_green_account_005.md-Card has geographic restrictions. Check allowed_regions and blocked_regions from the debit card lookup.\ndoc_checking_accounts_light_green_account_005.md-\ndoc_checking_accounts_light_green_account_005.md-1. **Geographic Restriction**: Card may be region-locked.\ndoc_checking_accounts_blue_account_008.md\ndoc_checking_accounts_checking_accounts__general__003.md\ndoc_checking_accounts_purple_account_008.md\n",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 32,
+      "timestamp": "2026-11-27T15:20:13.858593"
+    },
+    {
+      "role": "assistant",
+      "content": "Thank you, Diana. You're verified. I found these charges that look like the ones you mean:\n\n**Blue Account (card ending 5291)**\n- QUICKCASH ATM #7749 withdrawal, 11/08/2025, $250.00 (ATM short on cash?)\n- PREMIUM PHOTO FRAMES ONLINE, 11/02/2025, $189.50 (ordered but not received?)\n\n**Green Fee-Free Account (card ending 8463)**\n- AUSTIN COFFEE ROASTERS, 11/11/2025, $67.25, listed twice (duplicate?)\n- GAMESTOP #4892, 11/09/2025, $475.00 (family member took more than you authorized?)\n\nPlease confirm whether these are the right four. If any are wrong, tell me which ones you mean. I also need these details:\n\n**For all four**\n1. What is the date of the statement that first showed each charge?\n2. When did you first notice each problem, and when did you first tell Rho-Bank about it? Telling a merchant doesn't count as telling the bank.\n3. Are you willing to let this conversation serve as your written statement? That is needed for provisional credit eligibility.\n4. Do you still have each physical card, card 5291 and card 8463?\n5. Do you think your PIN was compromised on either card? If so, did you share it, or do you think it was observed or skimmed?\n\n**ATM charge:** How much cash did the machine actually give you?\n\n**Photo frames, coffee and GameStop:** Have you tried to resolve each one with the merchant?\n\n**GameStop:** How much of the $475.00 did you authorize, and how much was taken beyond that?",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 33,
+      "timestamp": "2026-11-27T15:20:21.706999",
+      "cost": 0.11003399999999999,
+      "usage": {
+        "completion_tokens": 986,
+        "prompt_tokens": 50087
+      },
+      "generation_time_seconds": 7.845648542017443,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Yeah, those are the right four.\n\n- **Statement:** They all showed up on the statement that became available today, 11/14/2025.\n- **When I noticed:**\n  - ATM: right away on 11/08, when the cash came out short.\n  - Photo frames: I called the merchant on 11/10 when the frames never showed.\n  - Coffee: today, 11/14.\n  - GameStop: 11/12.\n- **Telling Rho-Bank:** Today is the first time. I only talked to merchants before.\n- **Written statement:** Yes. You can use this conversation.\n- **Cards:** I have both, 5291 and 8463.\n- **PIN:**\n  - Blue 5291: not compromised.\n  - Green 8463: I gave my nephew the PIN myself. That's the GameStop one.\n- **ATM:** It gave me $100. I asked for $250. The receipt says $250.\n- **Merchants:**\n  - Frames: I called 11/10. They said they shipped it, had no tracking, and refused a refund.\n  - Coffee: I haven't contacted them.\n- **GameStop:** I authorized $50. He took $475, so $425 was beyond what I okayed.",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 34,
+      "timestamp": "2026-11-27T15:20:28.891159",
+      "cost": 0.019628,
+      "usage": {
+        "completion_tokens": 898,
+        "prompt_tokens": 5324
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": "Thank you, Diana. I have what I need except three answers, which are at the bottom. Here is the plan.\n\n**Your liability exposure:** The statement was available today (11/14) and today is also the first time you've told Rho-Bank. That is within 2 business days, so your maximum liability is **$50** on each dispute.\n\n**Dispute limits:** You have no open disputes. Two on each account is within the limit for both.\n\n**Blue Account, card 5291 (stays active)**\n1. **QuickCash ATM #7749, 11/08, ATM cash discrepancy.**\n   - I'd dispute **$150.00**, the difference between the $250 requested and the $100 dispensed.\n   - This is a third-party ATM, so we submit a chargeback request to the ATM owner. That takes up to 90 days.\n   - Provisional credit of $150.00 is eligible. It would be issued within 10 business days.\n   - The disputed amount is under $200, so no affidavit is needed.\n2. **Premium Photo Frames Online, 11/02, goods or services not received.**\n   - I'd dispute **$189.50**.\n   - Provisional credit isn't required for this category, so I'd file it without credit unless you tell me otherwise.\n\n**Green Fee-Free Account, card 8463**\n3. **Austin Coffee Roasters, 11/11, duplicate charge.**\n   - I'd dispute the earliest of the two $67.25 charges, **btxn_d937eaa1d21d**.\n   - You haven't contacted the merchant. Provisional credit is therefore discretionary rather than automatic.\n4. **GameStop #4892, 11/09, unauthorized transaction (family member).**\n   - Since this wasn't fraud by a stranger, it's filed as unauthorized. It's recorded as a PIN purchase with a shared PIN.\n   - I'd dispute **$425.00**, the part beyond the $50 you authorized.\n   - Provisional credit isn't required when the PIN was shared voluntarily, so I'd file it without credit.\n   - Because of this dispute, I'd **freeze card 8463** after filing. While it's frozen, all new transactions and recurring payments (such as your Spotify charge) will be declined. Pending authorizations may still process. You can unfreeze it in the mobile app or by calling us.\n\n**Before I file, please tell me:**\n1. Do you want provisional credit on the **coffee duplicate**? It's optional because you haven't contacted the merchant.\n2. Have you contacted **GameStop** or **QuickCash/the ATM operator** about these charges? A yes or no for each is fine.\n3. Do you confirm I should file all four disputes as described above, including freezing card 8463?",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 35,
+      "timestamp": "2026-11-27T15:20:46.889343",
+      "cost": 0.127574,
+      "usage": {
+        "completion_tokens": 2553,
+        "prompt_tokens": 51022
+      },
+      "generation_time_seconds": 17.99556079102331,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "1. Coffee duplicate: yes, I'd like the provisional credit if you can give it. I haven't reached out to the merchant yet.\n2. GameStop: no. QuickCash: no. I haven't contacted either one.\n3. Yes, file all four as you described. Freeze the Green card, 8463, pending the investigation. I'll talk about a new card after that. The Blue card stays active.",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 36,
+      "timestamp": "2026-11-27T15:20:48.776910",
+      "cost": 0.015462,
+      "usage": {
+        "completion_tokens": 225,
+        "prompt_tokens": 6606
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_012DU5nmbPdFCb2b8eFF39LA",
+          "name": "unlock_discoverable_agent_tool",
+          "arguments": {
+            "agent_tool_name": "file_debit_card_transaction_dispute_6281"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "toolu_01PvP313GLvvBgQWeMZo2c7b",
+          "name": "unlock_discoverable_agent_tool",
+          "arguments": {
+            "agent_tool_name": "freeze_debit_card_3892"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 37,
+      "timestamp": "2026-11-27T15:20:52.113322",
+      "cost": 0.10869199999999998,
+      "usage": {
+        "completion_tokens": 460,
+        "prompt_tokens": 52046
+      },
+      "generation_time_seconds": 3.3341447499988135,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "toolu_012DU5nmbPdFCb2b8eFF39LA",
+      "role": "tool",
+      "content": "Tool unlocked: file_debit_card_transaction_dispute_6281\nDescription: File a formal dispute for a debit card transaction under Regulation E. Debit card disputes affect actual bank funds and have different liability rules based on reporting timing.\n\nTool: file_debit_card_transaction_dispute_6281\nDescription: File a formal dispute for a debit card transaction under Regulation E. Debit card disputes affect actual bank funds and have different liability rules based on reporting timing.\nParameters:\n  - transaction_id: string (required) - The unique identifier for the transaction being disputed\n  - account_id: string (required) - The checking account ID linked to the debit card\n  - card_id: string (required) - The debit card ID\n  - user_id: string (required) - The user's unique identifier in the system\n  - dispute_category: string (required) - Category of the dispute. Must be one of: 'unauthorized_transaction', 'atm_cash_discrepancy', 'atm_deposit_not_credited', 'duplicate_charge', 'incorrect_amount', 'goods_services_not_received', 'recurring_charge_after_cancellation', 'card_present_fraud', 'card_not_present_fraud'\n  - transaction_date: string (required) - Date when the transaction occurred, format MM/DD/YYYY\n  - discovery_date: string (required) - Date when the user first noticed the issue, format MM/DD/YYYY\n  - disputed_amount: number (required) - The dollar amount being disputed\n  - transaction_type: string (required) - Type of transaction. Must be one of: 'pin_purchase', 'signature_purchase', 'online_purchase', 'atm_withdrawal', 'atm_deposit', 'recurring_payment', 'person_to_person'\n  - card_in_possession: boolean (required) - Whether the customer still has their physical debit card in their possession\n  - pin_compromised: string (required) - Whether the customer's PIN may have been compromised. Must be one of: 'yes_shared', 'yes_observed', 'no', 'unknown'\n  - contacted_merchant: boolean (required) - Whether the user attempted to resolve the issue with the merchant first\n  - police_report_filed: boolean (required) - Whether a police report has been filed (recommended for fraud over $500)\n  - written_statement_provided: boolean (required) - Whether the customer has provided a written statement describing what happened (required for Reg E provisional credit)\n  - provisional_credit_eligible: boolean (required) - Whether the user is eligible for provisional credit based on Debit Card Provisional Credit Guidelines\n  - customer_max_liability_amount: number (required) - The maximum dollar amount the customer could be liable for based on Regulation E reporting timing rules and the disputed amount. Use -1 for unlimited liability.\n  - card_action: string (required) - Action to take on the card. Must be one of: 'keep_active', 'freeze_pending_investigation', 'close_and_reissue'\n\nYou can now use this tool by calling `call_discoverable_agent_tool` with agent_tool_name='file_debit_card_transaction_dispute_6281' and the required arguments.",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 38,
+      "timestamp": "2026-11-27T15:20:52.114618"
+    },
+    {
+      "id": "toolu_01PvP313GLvvBgQWeMZo2c7b",
+      "role": "tool",
+      "content": "Tool unlocked: freeze_debit_card_3892\nDescription: Temporarily freeze a debit card. The card can be unfrozen later.\n\nTool: freeze_debit_card_3892\nDescription: Temporarily freeze a debit card. The card can be unfrozen later.\nParameters:\n  - card_id: string (required) - The debit card ID to freeze\n\nYou can now use this tool by calling `call_discoverable_agent_tool` with agent_tool_name='freeze_debit_card_3892' and the required arguments.",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 39,
+      "timestamp": "2026-11-27T15:20:52.115542"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_01Ez5euTXKv2cEJhpUF3a2fn",
+          "name": "call_discoverable_agent_tool",
+          "arguments": {
+            "agent_tool_name": "file_debit_card_transaction_dispute_6281",
+            "arguments": "{\"transaction_id\":\"btxn_36fd10197841\",\"account_id\":\"chk_dk83f5c2a1_blue\",\"card_id\":\"dbc_dk83f5c2a1_blue\",\"user_id\":\"dk83f5c2a1\",\"dispute_category\":\"atm_cash_discrepancy\",\"transaction_date\":\"11/08/2025\",\"discovery_date\":\"11/08/2025\",\"disputed_amount\":150.0,\"transaction_type\":\"atm_withdrawal\",\"card_in_possession\":true,\"pin_compromised\":\"no\",\"contacted_merchant\":false,\"police_report_filed\":false,\"written_statement_provided\":true,\"provisional_credit_eligible\":true,\"customer_max_liability_amount\":50,\"card_action\":\"keep_active\"}"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "toolu_01XPih1du5ViCV56S9YhLco4",
+          "name": "call_discoverable_agent_tool",
+          "arguments": {
+            "agent_tool_name": "file_debit_card_transaction_dispute_6281",
+            "arguments": "{\"transaction_id\":\"btxn_5230e065a1e7\",\"account_id\":\"chk_dk83f5c2a1_blue\",\"card_id\":\"dbc_dk83f5c2a1_blue\",\"user_id\":\"dk83f5c2a1\",\"dispute_category\":\"goods_services_not_received\",\"transaction_date\":\"11/02/2025\",\"discovery_date\":\"11/10/2025\",\"disputed_amount\":189.5,\"transaction_type\":\"online_purchase\",\"card_in_possession\":true,\"pin_compromised\":\"no\",\"contacted_merchant\":true,\"police_report_filed\":false,\"written_statement_provided\":true,\"provisional_credit_eligible\":false,\"customer_max_liability_amount\":50,\"card_action\":\"keep_active\"}"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "toolu_015QSdtWJEA2WvsVRWJZw2cZ",
+          "name": "call_discoverable_agent_tool",
+          "arguments": {
+            "agent_tool_name": "file_debit_card_transaction_dispute_6281",
+            "arguments": "{\"transaction_id\":\"btxn_d937eaa1d21d\",\"account_id\":\"chk_dk83f5c2a1_gff\",\"card_id\":\"dbc_dk83f5c2a1_gff\",\"user_id\":\"dk83f5c2a1\",\"dispute_category\":\"duplicate_charge\",\"transaction_date\":\"11/11/2025\",\"discovery_date\":\"11/14/2025\",\"disputed_amount\":67.25,\"transaction_type\":\"signature_purchase\",\"card_in_possession\":true,\"pin_compromised\":\"no\",\"contacted_merchant\":false,\"police_report_filed\":false,\"written_statement_provided\":true,\"provisional_credit_eligible\":true,\"customer_max_liability_amount\":50,\"card_action\":\"keep_active\"}"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "toolu_01H27Vibvgkc98A6fRXNMM9t",
+          "name": "call_discoverable_agent_tool",
+          "arguments": {
+            "agent_tool_name": "file_debit_card_transaction_dispute_6281",
+            "arguments": "{\"transaction_id\":\"btxn_333f5b136543\",\"account_id\":\"chk_dk83f5c2a1_gff\",\"card_id\":\"dbc_dk83f5c2a1_gff\",\"user_id\":\"dk83f5c2a1\",\"dispute_category\":\"unauthorized_transaction\",\"transaction_date\":\"11/09/2025\",\"discovery_date\":\"11/12/2025\",\"disputed_amount\":425.0,\"transaction_type\":\"pin_purchase\",\"card_in_possession\":true,\"pin_compromised\":\"yes_shared\",\"contacted_merchant\":false,\"police_report_filed\":false,\"written_statement_provided\":true,\"provisional_credit_eligible\":false,\"customer_max_liability_amount\":50,\"card_action\":\"freeze_pending_investigation\"}"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 40,
+      "timestamp": "2026-11-27T15:21:03.358046",
+      "cost": 0.12691,
+      "usage": {
+        "completion_tokens": 1991,
+        "prompt_tokens": 53500
+      },
+      "generation_time_seconds": 11.234849625005154,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "toolu_01Ez5euTXKv2cEJhpUF3a2fn",
+      "role": "tool",
+      "content": "Dispute ID: dsp_c6862fde0964\nTransaction: btxn_36fd10197841\nAccount: chk_dk83f5c2a1_blue\nCategory: Atm Cash Discrepancy\nDisputed Amount: $150.00\nCard Action: Keep Active\nProvisional Credit: ISSUED - $150.00 credited within 10 business days per Regulation E.",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 41,
+      "timestamp": "2026-11-27T15:21:03.358928"
+    },
+    {
+      "id": "toolu_01XPih1du5ViCV56S9YhLco4",
+      "role": "tool",
+      "content": "Dispute ID: dsp_b0245aaeb743\nTransaction: btxn_5230e065a1e7\nAccount: chk_dk83f5c2a1_blue\nCategory: Goods Services Not Received\nDisputed Amount: $189.50\nCard Action: Keep Active\nProvisional Credit: Not eligible - see Debit Card Provisional Credit Guidelines for details.",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 42,
+      "timestamp": "2026-11-27T15:21:03.359456"
+    },
+    {
+      "id": "toolu_015QSdtWJEA2WvsVRWJZw2cZ",
+      "role": "tool",
+      "content": "Dispute ID: dsp_d48db18d79a9\nTransaction: btxn_d937eaa1d21d\nAccount: chk_dk83f5c2a1_gff\nCategory: Duplicate Charge\nDisputed Amount: $67.25\nCard Action: Keep Active\nProvisional Credit: ISSUED - $67.25 credited within 10 business days per Regulation E.",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 43,
+      "timestamp": "2026-11-27T15:21:03.359815"
+    },
+    {
+      "id": "toolu_01H27Vibvgkc98A6fRXNMM9t",
+      "role": "tool",
+      "content": "Dispute ID: dsp_d4d39aa4f2df\nTransaction: btxn_333f5b136543\nAccount: chk_dk83f5c2a1_gff\nCategory: Unauthorized Transaction\nDisputed Amount: $425.00\nCard Action: Freeze Pending Investigation\nProvisional Credit: Not eligible - see Debit Card Provisional Credit Guidelines for details.\nWARNING: Customer indicated PIN was shared voluntarily. This may affect liability determination.",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 44,
+      "timestamp": "2026-11-27T15:21:03.360123"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_01UWhC3w7CgebEkBwRPQRG23",
+          "name": "call_discoverable_agent_tool",
+          "arguments": {
+            "agent_tool_name": "freeze_debit_card_3892",
+            "arguments": "{\"card_id\": \"dbc_dk83f5c2a1_gff\"}"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 45,
+      "timestamp": "2026-11-27T15:21:04.326296",
+      "cost": 0.112314,
+      "usage": {
+        "completion_tokens": 119,
+        "prompt_tokens": 55562
+      },
+      "generation_time_seconds": 0.9624561659875326,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "toolu_01UWhC3w7CgebEkBwRPQRG23",
+      "role": "tool",
+      "content": "Debit Card Frozen Successfully\nCard ID: dbc_dk83f5c2a1_gff\nStatus: FROZEN\nFrozen Date: 11/14/2025\n\nWhile frozen:\n- All new purchase transactions will be declined\n- Recurring payments and subscriptions will be declined\n- Pending transactions already authorized may still process\n\nTo unfreeze, the customer can call customer service or use the mobile app.\nIf the card is confirmed lost or stolen, recommend closing the card permanently instead.",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 46,
+      "timestamp": "2026-11-27T15:21:04.327107"
+    },
+    {
+      "role": "assistant",
+      "content": "All four disputes are filed, and I've frozen your Green card.\n\n| # | Charge | Dispute ID | Amount disputed | Provisional credit |\n|---|---|---|---|---|\n| 1 | QuickCash ATM, 11/08 (ATM cash discrepancy) | dsp_c6862fde0964 | $150.00 | **Yes, $150.00**, within 10 business days |\n| 2 | Premium Photo Frames, 11/02 (goods not received) | dsp_b0245aaeb743 | $189.50 | No, not eligible for this category |\n| 3 | Austin Coffee Roasters, 11/11 (duplicate; earliest charge btxn_d937eaa1d21d) | dsp_d48db18d79a9 | $67.25 | **Yes, $67.25**, within 10 business days |\n| 4 | GameStop, 11/09 (unauthorized, family member) | dsp_d4d39aa4f2df | $425.00 | No, because the PIN was shared voluntarily |\n\n- **Liability:** Your maximum liability is $50 on each dispute, because you reported within 2 business days of the statement.\n- **ATM dispute:** It's a third-party ATM, so we submit a chargeback to the ATM operator. That can take up to 90 days.\n- **Green card 8463:** It is frozen pending the investigation. New purchases and recurring payments, such as Spotify, will be declined. You can unfreeze it in the mobile app or by calling us. We can talk about a replacement card whenever you're ready.\n- **Blue card 5291:** It stays active.\n- **GameStop:** The system flagged that the PIN was shared voluntarily. That may affect how the investigation decides liability.\n\nIs there anything else I can help you with?",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 47,
+      "timestamp": "2026-11-27T15:21:08.035841",
+      "cost": 0.117562,
+      "usage": {
+        "completion_tokens": 586,
+        "prompt_tokens": 55851
+      },
+      "generation_time_seconds": 3.7062409579812083,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Thanks for handling all of this. So I've got four disputes filed, and some might come out differently. Can you summarize what I should expect for each one?",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 48,
+      "timestamp": "2026-11-27T15:21:08.798470",
+      "cost": 0.015113999999999999,
+      "usage": {
+        "completion_tokens": 47,
+        "prompt_tokens": 7322
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": "Here's what the documents say to expect for each dispute. I can't predict the outcomes.\n\n**1. QuickCash ATM, $150.00 (dsp_c6862fde0964)**\n- **Credit:** Provisional credit of $150.00 should arrive within 10 business days.\n- **Investigation:** Because it's a third-party ATM, we send a chargeback request to the ATM operator. That can take up to 90 days.\n- **If it goes against you:** If the investigation finds the claim invalid, the provisional credit is reversed. You get written notice at least 3 business days before the reversal. You can also ask for the documentation behind the decision.\n\n**2. Premium Photo Frames, $189.50 (dsp_b0245aaeb743)**\n- **Credit:** There's no provisional credit for this category, so the $189.50 stays out of your account while the investigation runs.\n- **Outcome:** I don't have a documented timeline or outcome rule for this dispute type beyond that.\n\n**3. Austin Coffee Roasters, $67.25 (dsp_d48db18d79a9)**\n- **Credit:** Provisional credit of $67.25 should arrive within 10 business days. It was granted at the bank's discretion because you haven't contacted the merchant.\n- **Investigation:** With provisional credit, the bank has up to 45 business days to finish.\n- **If it goes against you:** The same reversal rules apply: written notice at least 3 business days ahead, and you can request documentation.\n\n**4. GameStop, $425.00 (dsp_d4d39aa4f2df)**\n- **Credit:** There's no provisional credit, because you shared your PIN voluntarily.\n- **Outcome:** The system flagged the shared PIN, which may affect how liability is decided. I can't say how it will come out.\n- **Card:** Your Green card 8463 stays frozen during the investigation.\n\n**For all four**\n- Your maximum liability is $50 per dispute, since you reported within 2 business days of the statement.\n- The ATM dispute is under $200, so no affidavit is needed.\n- You can ask us to check any dispute's status at any time.\n\nIs there anything else I can help you with?",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 49,
+      "timestamp": "2026-11-27T15:21:15.273204",
+      "cost": 0.12189199999999999,
+      "usage": {
+        "completion_tokens": 892,
+        "prompt_tokens": 56486
+      },
+      "generation_time_seconds": 6.471984875010094,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "That covers it. Thanks for walking me through each one.\n\n###STOP###",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 50,
+      "timestamp": "2026-11-27T15:21:15.978141",
+      "cost": 0.016413999999999998,
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 8082
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    }
+  ],
+  "ticks": null,
+  "trial": 0,
+  "seed": 626729,
+  "mode": "half_duplex",
+  "speech_environment": null,
+  "user_only_review": null,
+  "info": null,
+  "auth_classification": null,
+  "hallucination_retries_used": 0,
+  "hallucination_check": null,
+  "effect_timeline": null
+}

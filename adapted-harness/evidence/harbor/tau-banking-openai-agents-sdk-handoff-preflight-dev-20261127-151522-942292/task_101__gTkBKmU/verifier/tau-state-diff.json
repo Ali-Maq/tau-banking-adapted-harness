@@ -1,0 +1,54 @@
+{
+  "reward_basis": [
+    "DB"
+  ],
+  "banking_db_match": false,
+  "customer_db_match": false,
+  "difference_count": 4,
+  "differences": [
+    {
+      "change": "dictionary_item_added",
+      "path": [
+        "referrals",
+        "data",
+        "2b19b042b2d8eda5"
+      ],
+      "actual": {
+        "referred_account_type": "Bluest Account"
+      }
+    },
+    {
+      "change": "dictionary_item_added",
+      "path": [
+        "referrals",
+        "data",
+        "70513b4bc8860b73"
+      ],
+      "actual": {
+        "referred_account_type": "Beige Account"
+      }
+    },
+    {
+      "change": "dictionary_item_removed",
+      "path": [
+        "referrals",
+        "data",
+        "37bce99de414890e"
+      ],
+      "expected": {
+        "referred_account_type": "Sky Blue Account"
+      }
+    },
+    {
+      "change": "dictionary_item_removed",
+      "path": [
+        "referrals",
+        "data",
+        "54ffe36af24dfbea"
+      ],
+      "expected": {
+        "referred_account_type": "Purple Account"
+      }
+    }
+  ]
+}

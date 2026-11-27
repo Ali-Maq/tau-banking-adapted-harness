@@ -1,0 +1,6 @@
+{
+  "retrieval_config": "terminal_use_handoff_preflight",
+  "customer_scenario_adjusted": true,
+  "customer_scenario_profile": "dev-scenario-v3",
+  "reference_profile": "dev-reference-v3"
+}

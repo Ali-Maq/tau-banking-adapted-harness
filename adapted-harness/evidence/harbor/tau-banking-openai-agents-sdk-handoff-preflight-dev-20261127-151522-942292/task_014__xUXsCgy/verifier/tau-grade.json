@@ -1,0 +1,39 @@
+{
+  "reward": 1.0,
+  "db_check": {
+    "db_match": true,
+    "db_reward": 1.0
+  },
+  "env_assertions": [],
+  "action_checks": [
+    {
+      "action": {
+        "action_id": "014_0",
+        "requestor": "assistant",
+        "name": "transfer_to_human_agents",
+        "arguments": {
+          "reason": "unconfirmed_external_communication",
+          "summary": ""
+        },
+        "compare_args": [
+          "reason"
+        ]
+      },
+      "action_match": true,
+      "action_reward": 1.0,
+      "tool_type": "generic"
+    }
+  ],
+  "reward_basis": [
+    "ACTION"
+  ],
+  "reward_breakdown": {
+    "ACTION": 1.0
+  },
+  "info": {
+    "env": null,
+    "nl": null,
+    "communicate": null,
+    "action": null
+  }
+}

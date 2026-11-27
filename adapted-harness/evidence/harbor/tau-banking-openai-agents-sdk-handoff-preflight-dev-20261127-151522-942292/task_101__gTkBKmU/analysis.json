@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_101__gTkBKmU",
+  "summary": "Customer Nalini Krishnamurthy (nk80d5r2j7) asked for the best combined referral bonuses for four referrals before year end. The agent verified her (step 8, log_verification), read her referral history and accounts, and recommended Beige, True Blue, World Blue and Sky Blue. After the customer limited it to one personal and one business referral, the agent recommended Bluest and Beige (step 16). The simulated customer then submitted Bluest and Beige referrals (step 17) and stopped. The reference expected Purple and Sky Blue referrals, so the DB check failed and the reward was 0.0.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "The counts match across files. The banking role has 14 calls (steps 3-13) with 14 pre/post hook pairs. These are the shell calls toolu_013Wb..., 01HyA..., 018Dq..., 016CG..., 01G7b..., 011h2..., 01TFy..., plus get_user_information_by_name, get_current_time, log_verification, get_referrals_by_user, unlock_discoverable_agent_tool, call_discoverable_agent_tool and grep. The customer role has 2 submit_referral calls (step 17, toolu_01UWgyg... and toolu_017Pha...) with their own hooks. Model step IDs are present for both roles, with 12 for the banking role and 5 for the customer. Discrepancy: call toolu_015QV7UJzAf3K1PYceXF72Sq was 'grep' with empty arguments. That is not in the banking dictionary and returned 'Error: Tool grep not found.' (hook error=true). One call outside the dictionary means the trace is not fully clean.",
+      "outcome": "fail"
+    },
+    "banking_execution": {
+      "explanation": "Step 8 logged verification and read referrals correctly. Step 12 showed Purple (checking) and True Blue (business) accounts. The agent then ranked accounts by combined bonus. It dropped Sky Blue after the customer's step 15 request for one personal and one business referral. It recommended Bluest and Beige (step 16), apparently without applying the November 2025 promotion in step 13 that prioritizes Sky Blue. The customer then executed submit_referral for Bluest (referral 2b19b042b2d8eda5) and Beige (70513b4bc8860b73) at step 17. The reference expected Purple Account and Sky Blue Account referrals (actions 101_2 and 101_3), so the wrong accounts were referred. The state diff shows the added Bluest and Beige referrals and the missing Purple and Sky Blue ones. The customer's own step 15 wording (one personal, one business) fits the agent's Bluest and Beige picks. Why the reference expects Purple and Sky Blue is not fully resolved in the files, though the promotion and the Sky Blue and Purple availability are the likely drivers.",
+      "outcome": "fail"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 0.0 and verifier/tau-grade.json reward is 0.0. They agree. The reward basis is DB (db_match false). Action checks 101_0 (log_verification) and 101_1 (get_referrals_by_user) matched. 101_2 (Purple) and 101_3 (Sky Blue) did not match. The state diff has 4 differences: Bluest and Beige referrals added, and Sky Blue and Purple referrals missing. The banking-live-config shows no simulator adjustment.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.10657390000000001
+}

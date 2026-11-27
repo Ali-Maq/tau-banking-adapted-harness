@@ -1,0 +1,176 @@
+{
+  "role": "customer",
+  "model_backend": "openai-agents-sdk/0.26.0",
+  "model_step_ids": [
+    2,
+    3,
+    8,
+    9,
+    11,
+    23,
+    27,
+    31,
+    35,
+    39,
+    45,
+    49,
+    51,
+    52,
+    55
+  ],
+  "steps": [
+    {
+      "step_id": 2,
+      "timestamp": "2026-11-27T15:18:39.767399",
+      "source": "agent",
+      "message": "Simulated customer tool call",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01CVZUaaYtdG6qSazVV5kUQX",
+          "function_name": "request_human_agent_transfer",
+          "arguments": {}
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01CVZUaaYtdG6qSazVV5kUQX",
+            "content": "Transfer request #1 submitted.\nThe agent will process your request.",
+            "extra": {
+              "tau_message": 3,
+              "timestamp": "2026-11-27T15:18:39.768336",
+              "execution_status": "executed",
+              "error": false,
+              "tool_hooks": [
+                {
+                  "phase": "pre",
+                  "call_id": "toolu_01CVZUaaYtdG6qSazVV5kUQX",
+                  "tool": "request_human_agent_transfer",
+                  "role": "user",
+                  "timestamp": "2026-11-27T15:18:39.767709"
+                },
+                {
+                  "phase": "post",
+                  "call_id": "toolu_01CVZUaaYtdG6qSazVV5kUQX",
+                  "tool": "request_human_agent_transfer",
+                  "role": "user",
+                  "timestamp": "2026-11-27T15:18:39.768373",
+                  "status": "executed",
+                  "error": false,
+                  "elapsed_ms": 0.194
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "extra": {
+        "tau_message": 2,
+        "tau_role": "user",
+        "model_backend": "openai-agents-sdk/0.26.0"
+      }
+    },
+    {
+      "step_id": 8,
+      "timestamp": "2026-11-27T15:18:47.757475",
+      "source": "agent",
+      "message": "Simulated customer tool call",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01JrgndYH687pRSxpRBVb1T6",
+          "function_name": "request_human_agent_transfer",
+          "arguments": {}
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01JrgndYH687pRSxpRBVb1T6",
+            "content": "Transfer request #2 submitted.\nThe agent will process your request.",
+            "extra": {
+              "tau_message": 13,
+              "timestamp": "2026-11-27T15:18:47.758087",
+              "execution_status": "executed",
+              "error": false,
+              "tool_hooks": [
+                {
+                  "phase": "pre",
+                  "call_id": "toolu_01JrgndYH687pRSxpRBVb1T6",
+                  "tool": "request_human_agent_transfer",
+                  "role": "user",
+                  "timestamp": "2026-11-27T15:18:47.757596"
+                },
+                {
+                  "phase": "post",
+                  "call_id": "toolu_01JrgndYH687pRSxpRBVb1T6",
+                  "tool": "request_human_agent_transfer",
+                  "role": "user",
+                  "timestamp": "2026-11-27T15:18:47.758120",
+                  "status": "executed",
+                  "error": false,
+                  "elapsed_ms": 0.17
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "extra": {
+        "tau_message": 12,
+        "tau_role": "user",
+        "model_backend": "openai-agents-sdk/0.26.0"
+      }
+    },
+    {
+      "step_id": 51,
+      "timestamp": "2026-11-27T15:20:23.103670",
+      "source": "agent",
+      "message": "Simulated customer tool call",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_018nKwzMajdWseWFZPzmjKbo",
+          "function_name": "request_human_agent_transfer",
+          "arguments": {}
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_018nKwzMajdWseWFZPzmjKbo",
+            "content": "Transfer request #3 submitted.\nThe agent will process your request.",
+            "extra": {
+              "tau_message": 95,
+              "timestamp": "2026-11-27T15:20:23.105252",
+              "execution_status": "executed",
+              "error": false,
+              "tool_hooks": [
+                {
+                  "phase": "pre",
+                  "call_id": "toolu_018nKwzMajdWseWFZPzmjKbo",
+                  "tool": "request_human_agent_transfer",
+                  "role": "user",
+                  "timestamp": "2026-11-27T15:20:23.103883"
+                },
+                {
+                  "phase": "post",
+                  "call_id": "toolu_018nKwzMajdWseWFZPzmjKbo",
+                  "tool": "request_human_agent_transfer",
+                  "role": "user",
+                  "timestamp": "2026-11-27T15:20:23.105316",
+                  "status": "executed",
+                  "error": false,
+                  "elapsed_ms": 0.249
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "extra": {
+        "tau_message": 94,
+        "tau_role": "user",
+        "model_backend": "openai-agents-sdk/0.26.0"
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "ab57b1f8-3a30-428b-8015-65ea25eecb8b",
+  "started_at": "2026-11-27T15:15:23.720285",
+  "updated_at": "2026-11-27T15:22:33.607991",
+  "finished_at": "2026-11-27T15:22:33.607991",
+  "n_total_trials": 24,
+  "stats": {
+    "n_completed_trials": 24,
+    "n_errored_trials": 0,
+    "n_running_trials": 0,
+    "n_pending_trials": 0,
+    "n_cancelled_trials": 0,
+    "n_retries": 0,
+    "evals": {
+      "tau-banking-openai-agents-sdk__tau-banking-openai-agents-sdk-handoff-preflight-dev-20261127-151522-942292": {
+        "n_trials": 24,
+        "n_errors": 0,
+        "metrics": [
+          {
+            "mean": 0.9166666666666666
+          }
+        ],
+        "pass_at_k": {},
+        "reward_stats": {
+          "reward": {
+            "1.0": [
+              "task_014__xUXsCgy",
+              "task_015__YF2LbvD",
+              "task_016__KbQuLf6",
+              "task_018__FvgQSyS",
+              "task_024__WWVXYhX",
+              "task_026__ywqziiW",
+              "task_028__fFpycSv",
+              "task_048__2hXBvgq",
+              "task_057__a9hnN2j",
+              "task_066__bhSmUbj",
+              "task_070__M8RDhfw",
+              "task_071__LSBjN8u",
+              "task_072__yoRiRVJ",
+              "task_074__uNwpeYz",
+              "task_075__SgCEVYk",
+              "task_078__HzD4x9V",
+              "task_082__J5ugnLh",
+              "task_083__YuAhVCS",
+              "task_084__CWtTH8z",
+              "task_087__wMRY9Eu",
+              "task_098__XXpo2tv",
+              "task_099__xNxgPfi"
+            ],
+            "0.0": [
+              "task_081__c4753PZ",
+              "task_101__gTkBKmU"
+            ]
+          }
+        },
+        "exception_stats": {}
+      }
+    },
+    "n_input_tokens": null,
+    "n_cache_tokens": null,
+    "n_output_tokens": null,
+    "cost_usd": null
+  }
+}

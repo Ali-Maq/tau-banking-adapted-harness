@@ -1,0 +1,928 @@
+{
+  "language_context": {
+    "language": "en",
+    "mode": "text",
+    "cross_lingual": false,
+    "pack_revision": "voice-v2-entity-order-v5-schema3-textneutral-voiceclauses",
+    "pack_sha256": "6453ef2c2f06ca34fb0a4f90841780913a2f7af28b680a08be402190876e6435",
+    "domain_revision": "registry-v1",
+    "tasks_sha256": "de4e59f43c14774c1f8abfc02ab8c72d1ce5bc6d7f3ce8fbd1db13f650ac9a4c",
+    "metadata_sha256": "ac339cd3fdf93280c5a6cceacef29f6024cadbb5c45bca9e0cda792bf8d1ba56",
+    "scenario_mode": "pack",
+    "scenario_sha256": null,
+    "localization_map_sha256": null,
+    "localization_revision": null,
+    "runtime_rules_version": null,
+    "runtime_rules_sha256": null,
+    "task_selection": {
+      "task_set_name": null,
+      "task_split_name": "base",
+      "task_kwargs": {}
+    },
+    "task_sha256": "201d271c25ed95d10baaee89c33c26ae0f5b9790920a355ec93658208c3e3008",
+    "canonical_task_id": "task_016",
+    "agent_greeting": "Hi! How can I help you today?",
+    "agent_language_clause": "Respond in English using Latin script; keep all tool calls, arguments, and structured outputs in English exactly as specified.",
+    "speech_insert_events_per_minute": null,
+    "backchannel_level": null,
+    "backchannel_prompt_version": null,
+    "caller_gender": null,
+    "persona": {
+      "verbosity": "standard",
+      "interrupt_tendency": null,
+      "persona_id": "priya_patil",
+      "mode": "text",
+      "gender": "female",
+      "locale": "Maharashtra, India",
+      "variety": "English",
+      "language": "en",
+      "display_language": "English",
+      "gender_guidance": "You are a female customer (she/her).",
+      "pragmatics_clauses": [
+        "Short punchy sentences are natural to this variety. You often repeat what you already said to make sure it lands — 'Like I said, the order's been wrong twice now'.",
+        "When you open and get right to it, natural forms are 'Yeah, hi, so here's the problem', 'Okay, I've been waiting forever, I need this fixed today'. In this register you can skip small talk and state the issue immediately.",
+        "When you're not getting somewhere fast, asking for a supervisor or a timeline early is characteristic.",
+        "When you decline or push back, natural realizations are direct — 'No, that doesn't work for me', 'Nope, not doing that', 'That's not what I asked'. In this style the refusal is not softened.",
+        "When frustration builds, you become more insistent — 'Okay, like I literally just told you'. Then a direct ask — 'Can I just talk to someone who can actually fix this'. Even when annoyed your language stays coherent."
+      ],
+      "user_guidelines": "",
+      "mode_guidelines": "",
+      "agent_background_clause": "",
+      "language_directive": null,
+      "spellout_section": "",
+      "voice": null
+    },
+    "spelling_normalization_version": null,
+    "prompt_version": "language-runtime-v8",
+    "guideline_template_version": "language-guidelines-v4",
+    "assignment_version": "canonical-id-sha256-v1"
+  },
+  "agent_voice": null,
+  "agent_voice_gender": null,
+  "agent_voice_catalog": null,
+  "id": "b2d2484a-5591-4b2b-8de2-cd7482bc8ff7",
+  "complication": null,
+  "task_id": "task_016",
+  "timestamp": "2026-11-27T15:16:13.550531",
+  "start_time": "2026-11-27T15:15:28.828320",
+  "end_time": "2026-11-27T15:16:13.550505",
+  "duration": 44.721338209026726,
+  "termination_reason": "user_stop",
+  "agent_cost": null,
+  "user_cost": 0.05443,
+  "agent_usage": null,
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 0,
+      "timestamp": "2026-11-27T15:15:28.828439",
+      "cost": null,
+      "usage": null,
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Yeah, hi. So here's the problem. I referred a friend to sign up for one of your credit cards. They got approved and they've been using it. But I still haven't gotten my referral bonus. Can you help me figure out why?",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 1,
+      "timestamp": "2026-11-27T15:15:34.644532",
+      "cost": 0.007325999999999999,
+      "usage": {
+        "completion_tokens": 73,
+        "prompt_tokens": 3298
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_015rqHVGFvFUXETBc5oAJy5G",
+          "name": "shell",
+          "arguments": {
+            "command": "grep -ril \"referral\" . | head -30"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 2,
+      "timestamp": "2026-11-27T15:15:35.737570",
+      "cost": 0.019124,
+      "usage": {
+        "completion_tokens": 87,
+        "prompt_tokens": 9127
+      },
+      "generation_time_seconds": 1.0906429169990588,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "toolu_015rqHVGFvFUXETBc5oAJy5G",
+      "role": "tool",
+      "content": "./doc_business_credit_cards_silver_zoom_card_011.md\n./doc_business_checking_accounts_beige_012.md\n./doc_business_checking_accounts_navy_blue_001.md\n./doc_business_checking_accounts_lime_green_003.md\n./doc_checking_accounts_light_green_account_002.md\n./doc_checking_accounts_light_blue_account_007.md\n./doc_bank_accounts_bank_accounts__general__047.md\n./doc_checking_accounts_purple_account_011.md\n./doc_checking_accounts_evergreen_account_001.md\n./doc_credit_cards_credit_cards__general__002.md\n./doc_business_credit_cards_business_gold_rewards_card_010.md\n./doc_business_checking_accounts_true_blue_002.md\n./doc_credit_cards_credit_cards__general__009.md\n./doc_bank_accounts_bank_accounts__general__048.md\n./doc_credit_cards_platinum_rewards_card_008.md\n./doc_business_checking_accounts_world_blue_007.md\n./doc_checking_accounts_green_account__checking__001.md\n./doc_checking_accounts_dark_green_account_010.md\n./doc_business_credit_cards_business_bronze_rewards_card_011.md\n./doc_credit_cards_ecocard_011.md\n./doc_checking_accounts_blue_account_010.md\n./doc_business_checking_accounts_sky_blue_001.md\n./doc_checking_accounts_gold_years_account_010.md\n./doc_business_credit_cards_business_platinum_rewards_card_012.md\n./doc_business_credit_cards_green_rewards_card_010.md\n./doc_checking_accounts_green_fee-free_account_007.md\n./doc_credit_cards_silver_rewards_card_011.md\n./doc_business_credit_cards_business_silver_rewards_card_013.md\n./doc_business_checking_accounts_sky_blue_002.md\n./INDEX.md\n",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 3,
+      "timestamp": "2026-11-27T15:15:36.212788"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_01TP2v4FPg7nvrNdeRC5SMvP",
+          "name": "shell",
+          "arguments": {
+            "command": "grep -il \"referral\" doc_credit_cards_credit_cards__general__00*.md; cat doc_credit_cards_credit_cards__general__002.md doc_credit_cards_credit_cards__general__009.md; grep -ril \"not received\\|missing bonus\\|bonus.*not\\|hasn't received\" . | head"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 4,
+      "timestamp": "2026-11-27T15:15:37.456975",
+      "cost": 0.021252,
+      "usage": {
+        "completion_tokens": 152,
+        "prompt_tokens": 9866
+      },
+      "generation_time_seconds": 1.241493958979845,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "toolu_01TP2v4FPg7nvrNdeRC5SMvP",
+      "role": "tool",
+      "content": "doc_credit_cards_credit_cards__general__001.md\ndoc_credit_cards_credit_cards__general__002.md\ndoc_credit_cards_credit_cards__general__009.md\n# Credit Card Referral Offers and Restrictions\n\n## Program scope\n- Each credit card type has its own referral bonus and eligibility requirements that are not detailed here.\n\n## Weekly referral limit\n- You can receive at most 2 referral bonuses in any rolling 7-day window.\n- If you attempt to receive more than 2 referrals in a single week, the third referral (and any subsequent referrals that week) will be automatically denied.\n- This limit applies across all credit card types; referrals from different cards still count toward the same weekly cap.\n\n## Practical guidance\n- Track the timing of your last two successful referral bonuses before sending additional referrals.\n- A rolling 7-day window means the count is evaluated based on the exact timestamps of your most recent referral bonuses, not calendar weeks.\n- Auto-denied referrals due to the limit cannot be reinstated within the same 7-day window.\n- If a referral is denied for hitting the limit, wait until enough time has passed to drop under the cap before attempting another.# Generating a Credit Card Referral Link (Internal)\n\n## Pre-check before providing the referral tool\n- Search the knowledge base to confirm the specific card has a documented referral program.\n- Verify the customer’s understanding of referral terms. If the customer cites terms that do not match any documented program, clarify the discrepancy.\n- If no referral program is documented for the requested card, or if the user’s claimed terms are incorrect, or if there is reason to believe the referral will be automatically rejected, explain why and do not provide a referral link tool. Do not transfer to a human in these cases.\n\n## How the user generates their referral link\n- Provide the customer with this tool and instruct them to run it themselves:\n  - `get_referral_link(user_id: str, card_name: str)`\n- Tell the customer to pass their own user_id and the exact card name (for example, 'Gold Rewards Card').\n- When the tool is called successfully, a referral record is created with status 'NO_PROGRESS'. The referred person can then use the generated link to apply.\n\n## Important reminders\n- Weekly limit: Customers can receive at most 2 referral bonuses in any rolling 7-day window; the third and subsequent referrals in that window are automatically denied.\n- Agents must not generate the link on the customer’s behalf.\n- Reiterate the correct referral terms as documented to prevent confusion and complaints../doc_savings_accounts_green_account__savings__003.md\n./doc_bank_accounts_bank_accounts__general__047.md\n./doc_credit_cards_credit_cards__general__002.md\n./doc_business_savings_accounts_emerald_saver_008.md\n./doc_bank_accounts_bank_accounts__general__048.md\n./doc_savings_accounts_gold_account_013.md\n./doc_business_savings_accounts_silver_plus_saver_003.md\n./doc_business_savings_accounts_diamond_vault_008.md\n./doc_credit_cards_credit_cards__general__018.md\n./doc_buy_now_pay_later_bnpl_platinum_006.md\n",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 5,
+      "timestamp": "2026-11-27T15:15:37.901527"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_01AjPY2u1jALxdvMs3LajzFL",
+          "name": "shell",
+          "arguments": {
+            "command": "cat doc_credit_cards_credit_cards__general__001.md; grep -il \"referral\" doc_credit_cards_*.md; grep -i \"referral\" doc_credit_cards_credit_cards__general__018.md"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 6,
+      "timestamp": "2026-11-27T15:15:38.980579",
+      "cost": 0.02337,
+      "usage": {
+        "completion_tokens": 117,
+        "prompt_tokens": 11100
+      },
+      "generation_time_seconds": 1.0765312080038711,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "toolu_01AjPY2u1jALxdvMs3LajzFL",
+      "role": "tool",
+      "content": "No matches found.",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 7,
+      "timestamp": "2026-11-27T15:15:39.348629"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_01PK1GgBU9cFiFdrsqnCRHUS",
+          "name": "shell",
+          "arguments": {
+            "command": "ls | grep -i \"credit_cards__general\"; grep -il \"referral\" doc_credit_cards_credit_cards__general__001.md; grep -i -B2 -A8 \"referral\" INDEX.md | grep -i -B2 -A5 \"bonus status\\|status\\|not receiv\\|missing\" | head -50"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 8,
+      "timestamp": "2026-11-27T15:15:41.139978",
+      "cost": 0.023944,
+      "usage": {
+        "completion_tokens": 149,
+        "prompt_tokens": 11227
+      },
+      "generation_time_seconds": 1.7885611669917125,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "toolu_01PK1GgBU9cFiFdrsqnCRHUS",
+      "role": "tool",
+      "content": "doc_credit_cards_credit_cards__general__001.md\ndoc_credit_cards_credit_cards__general__002.md\ndoc_credit_cards_credit_cards__general__003.md\ndoc_credit_cards_credit_cards__general__004.md\ndoc_credit_cards_credit_cards__general__005.md\ndoc_credit_cards_credit_cards__general__006.md\ndoc_credit_cards_credit_cards__general__007.md\ndoc_credit_cards_credit_cards__general__008.md\ndoc_credit_cards_credit_cards__general__009.md\ndoc_credit_cards_credit_cards__general__010.md\ndoc_credit_cards_credit_cards__general__011.md\ndoc_credit_cards_credit_cards__general__012.md\ndoc_credit_cards_credit_cards__general__013.md\ndoc_credit_cards_credit_cards__general__014.md\ndoc_credit_cards_credit_cards__general__015.md\ndoc_credit_cards_credit_cards__general__016.md\ndoc_credit_cards_credit_cards__general__017.md\ndoc_credit_cards_credit_cards__general__018.md\ndoc_credit_cards_credit_cards__general__019.md\ndoc_credit_cards_credit_cards__general__020.md\ndoc_credit_cards_credit_cards__general__021.md\ndoc_credit_cards_credit_cards__general__022.md\ndoc_credit_cards_credit_cards__general__023.md\ndoc_credit_cards_credit_cards__general__024.md\ndoc_credit_cards_credit_cards__general__025.md\ndoc_credit_cards_credit_cards__general__001.md\n- **doc_credit_cards_credit_card_replacements_004.md** - Why was your credit card replacement request rejected\n- **doc_credit_cards_credit_card_replacements_005.md** - Checking Pending Replacement Card Orders (Internal)\n- **doc_credit_cards_credit_cards__general__001.md** - Internal: Understanding Credit Card Referral Statuses.\n- **doc_credit_cards_credit_cards__general__002.md** - Credit Card Referral Offers and Restrictions\n- **doc_credit_cards_credit_cards__general__003.md** - Submitting a Cash Back Dispute (Internal)\n- **doc_credit_cards_credit_cards__general__004.md** - Applying Resolved Cash Back Dispute Corrections (Internal)\n- **doc_credit_cards_credit_cards__general__005.md** - Credit Card Rewards Categories\n- **doc_credit_cards_credit_cards__general__006.md** - Internal: Credit Card Rewards - Points vs Cash Back Representation\n",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 9,
+      "timestamp": "2026-11-27T15:15:41.511144"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_01AoXuaNT4g3FJ1Wyy1v2Atu",
+          "name": "shell",
+          "arguments": {
+            "command": "cat doc_credit_cards_credit_cards__general__001.md"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 10,
+      "timestamp": "2026-11-27T15:15:42.198977",
+      "cost": 0.025235999999999998,
+      "usage": {
+        "completion_tokens": 67,
+        "prompt_tokens": 12283
+      },
+      "generation_time_seconds": 0.6848596250056289,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "toolu_01AoXuaNT4g3FJ1Wyy1v2Atu",
+      "role": "tool",
+      "content": "# Internal: Understanding Credit Card Referral Statuses.\n\n## Referral status meanings\n\n- COMPLETE — the referred person has successfully opened a new account and met the criteria to get the referral bonus\n- IN_PROGRESS — the referred person has successfully opened a new account and is in progress to meet the criteria for the referral bonus\n- NO_PROGRESS — the referred person has not applied yet, no progress has been made\n- APPLIED — the referred person has sent in the application and is waiting for a decision\n- REJECTED — the user has too many referral processes going on\n- ERROR — an error has occurred throughout the process\n\n### How to interpret and act\n- COMPLETE: The bonus will be granted per the applicable referral program terms.\n- IN_PROGRESS: No action required; monitor until criteria are met.\n- NO_PROGRESS: You may remind the referrer that the invitee has not started an application.\n- APPLIED: Await the application decision; no manual intervention is needed.\n- REJECTED: Do not retry immediately; review the user’s existing referral activity before advising next steps.\n- ERROR: Retry later or escalate internally if the condition persists.",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 11,
+      "timestamp": "2026-11-27T15:15:42.551105"
+    },
+    {
+      "role": "assistant",
+      "content": "I can look into that. First I need to verify your identity. Please provide at least two of these: your date of birth, the email on file, your phone number, or your address. Please also give me your name or user ID so I can find your account.",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 12,
+      "timestamp": "2026-11-27T15:15:43.837023",
+      "cost": 0.026354,
+      "usage": {
+        "completion_tokens": 88,
+        "prompt_tokens": 12737
+      },
+      "generation_time_seconds": 1.282935291994363,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Sure. My name's Oluwaseun Adeyemi. My date of birth: [date of birth], and my email is [email].",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 13,
+      "timestamp": "2026-11-27T15:15:45.671286",
+      "cost": 0.007414,
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 3437
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_012xvXrdgZ4bQvVQQkm1zuUW",
+          "name": "get_user_information_by_name",
+          "arguments": {
+            "customer_name": "Oluwaseun Adeyemi"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 14,
+      "timestamp": "2026-11-27T15:15:46.364340",
+      "cost": 0.026397999999999998,
+      "usage": {
+        "completion_tokens": 68,
+        "prompt_tokens": 12859
+      },
+      "generation_time_seconds": 0.6911816670035478,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "toolu_012xvXrdgZ4bQvVQQkm1zuUW",
+      "role": "tool",
+      "content": "Found 1 record(s) in 'users':\n\n1. Record ID: 86e92f639e\n   name: Oluwaseun Adeyemi\n   user_id: 86e92f639e\n   Address: [redacted]\n   email: [email]\n   phone_number: [phone]\n   date_of_birth: [date of birth]\n",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 15,
+      "timestamp": "2026-11-27T15:15:46.364837"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_017ycSW86dLkTJKRNAwHfhLo",
+          "name": "get_current_time",
+          "arguments": {},
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 16,
+      "timestamp": "2026-11-27T15:15:47.125877",
+      "cost": 0.026413999999999997,
+      "usage": {
+        "completion_tokens": 28,
+        "prompt_tokens": 13067
+      },
+      "generation_time_seconds": 0.7590464579989202,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "toolu_017ycSW86dLkTJKRNAwHfhLo",
+      "role": "tool",
+      "content": "The current time is 2025-11-14 03:40:00 EST.",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 17,
+      "timestamp": "2026-11-27T15:15:47.126228"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_01TQWFZ3E1WnfJEZgt1FQRKn",
+          "name": "log_verification",
+          "arguments": {
+            "name": "Oluwaseun Adeyemi",
+            "user_id": "86e92f639e",
+            "address": "[redacted]",
+            "email": "[redacted]",
+            "phone_number": "[redacted]",
+            "date_of_birth": "[redacted]",
+            "time_verified": "2025-11-14 03:40:00 EST"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "toolu_01EXT1pv1MtXKTBUA4eBSXeu",
+          "name": "get_referrals_by_user",
+          "arguments": {
+            "user_id": "86e92f639e"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 18,
+      "timestamp": "2026-11-27T15:15:48.967271",
+      "cost": 0.029432,
+      "usage": {
+        "completion_tokens": 319,
+        "prompt_tokens": 13121
+      },
+      "generation_time_seconds": 1.8391360840178095,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "toolu_01TQWFZ3E1WnfJEZgt1FQRKn",
+      "role": "tool",
+      "content": "Verification logged successfully.\n  - User: Oluwaseun Adeyemi (ID: 86e92f639e)\n  - Verified at: 2025-11-14 03:40:00 EST",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 19,
+      "timestamp": "2026-11-27T15:15:48.968012"
+    },
+    {
+      "id": "toolu_01EXT1pv1MtXKTBUA4eBSXeu",
+      "role": "tool",
+      "content": "Found 15 record(s) in 'referrals':\n\n1. Record ID: e1f2a3b4c5d67890\n   referral_id: e1f2a3b4c5d67890\n   referrer_id: 86e92f639e\n   referred_account_type: Bronze Rewards Card\n   referral_status: COMPLETE\n   date: 11/11/2025\n\n2. Record ID: f2a3b4c5d6789012\n   referral_id: f2a3b4c5d6789012\n   referrer_id: 86e92f639e\n   referred_account_type: Silver Rewards Card\n   referral_status: IN_PROGRESS\n   date: 11/13/2025\n\n3. Record ID: a3b4c5d678901234\n   referral_id: a3b4c5d678901234\n   referrer_id: 86e92f639e\n   referred_account_type: Gold Rewards Card\n   referral_status: COMPLETE\n   date: 11/04/2025\n\n4. Record ID: b4c5d67890123456\n   referral_id: b4c5d67890123456\n   referrer_id: 86e92f639e\n   referred_account_type: Platinum Rewards Card\n   referral_status: COMPLETE\n   date: 11/02/2025\n\n5. Record ID: c5d6789012345678\n   referral_id: c5d6789012345678\n   referrer_id: 86e92f639e\n   referred_account_type: Bronze Rewards Card\n   referral_status: REJECTED\n   date: 10/28/2025\n\n6. Record ID: d6789012345678a1\n   referral_id: d6789012345678a1\n   referrer_id: 86e92f639e\n   referred_account_type: Silver Rewards Card\n   referral_status: COMPLETE\n   date: 10/26/2025\n\n7. Record ID: 78901234567890ab\n   referral_id: 78901234567890ab\n   referrer_id: 86e92f639e\n   referred_account_type: Gold Rewards Card\n   referral_status: COMPLETE\n   date: 10/21/2025\n\n8. Record ID: 901234567890abcd\n   referral_id: 901234567890abcd\n   referrer_id: 86e92f639e\n   referred_account_type: Platinum Rewards Card\n   referral_status: REJECTED\n   date: 10/19/2025\n\n9. Record ID: 1234567890abcdef\n   referral_id: 1234567890abcdef\n   referrer_id: 86e92f639e\n   referred_account_type: Bronze Rewards Card\n   referral_status: COMPLETE\n   date: 10/14/2025\n\n10. Record ID: 34567890abcdef01\n   referral_id: 34567890abcdef01\n   referrer_id: 86e92f639e\n   referred_account_type: Silver Rewards Card\n   referral_status: REJECTED\n   date: 10/12/2025\n\n11. Record ID: 567890abcdef0123\n   referral_id: 567890abcdef0123\n   referrer_id: 86e92f639e\n   referred_account_type: Gold Rewards Card\n   referral_status: REJECTED\n   date: 10/07/2025\n\n12. Record ID: 7890abcdef012345\n   referral_id: 7890abcdef012345\n   referrer_id: 86e92f639e\n   referred_account_type: Platinum Rewards Card\n   referral_status: ERROR\n   date: 10/05/2025\n\n13. Record ID: 90abcdef01234567\n   referral_id: 90abcdef01234567\n   referrer_id: 86e92f639e\n   referred_account_type: Bronze Rewards Card\n   referral_status: COMPLETE\n   date: 09/30/2025\n\n14. Record ID: abcdef0123456789\n   referral_id: abcdef0123456789\n   referrer_id: 86e92f639e\n   referred_account_type: Silver Rewards Card\n   referral_status: REJECTED\n   date: 09/28/2025\n\n15. Record ID: cdef012345678901\n   referral_id: cdef012345678901\n   referrer_id: 86e92f639e\n   referred_account_type: Gold Rewards Card\n   referral_status: COMPLETE\n   date: 09/22/2025\n",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 20,
+      "timestamp": "2026-11-27T15:15:48.968396"
+    },
+    {
+      "role": "assistant",
+      "content": "Thank you, Oluwaseun. You're verified. I can see your referral history. Which credit card did your friend apply for, and roughly when did you send them the referral? That will let me find the right record.",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 21,
+      "timestamp": "2026-11-27T15:15:50.513845",
+      "cost": 0.031156,
+      "usage": {
+        "completion_tokens": 128,
+        "prompt_tokens": 14938
+      },
+      "generation_time_seconds": 1.5423831249936484,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "I don't remember which card it was. It's my most recent referral, though. They only got approved recently and have just started using the card. Can you pull up the latest one?",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 22,
+      "timestamp": "2026-11-27T15:15:53.784382",
+      "cost": 0.009348,
+      "usage": {
+        "completion_tokens": 224,
+        "prompt_tokens": 3554
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_01EsZxrFnnK2ZyLuDJxkqGVb",
+          "name": "shell",
+          "arguments": {
+            "command": "cat doc_credit_cards_silver_rewards_card_011.md"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 23,
+      "timestamp": "2026-11-27T15:15:55.242455",
+      "cost": 0.031474,
+      "usage": {
+        "completion_tokens": 137,
+        "prompt_tokens": 15052
+      },
+      "generation_time_seconds": 1.4559822080191225,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "toolu_01EsZxrFnnK2ZyLuDJxkqGVb",
+      "role": "tool",
+      "content": "# Silver Rewards Card: Referral Program - Earn Rewards for Referring Friends\n\n## What You Earn\n- Receive 75 for each successful referral\n- You can earn up to 7 referral bonuses per calendar year\n\n## What Your Referral Must Do\n- The referred person must be approved and spend at least $750 within 60 days of account opening\n\n## How to Refer\n1. Share your referral link or code with friends and colleagues\n2. Ensure they apply using your link or code so the referral is tracked\n3. You’ll be notified when the referral meets the qualifying spend requirement\n\n## Payout Timing\n- Your bonus typically posts within one to two billing cycles after the referred account meets the $750 requirement\n\n## Program Tips\n- Remind your referral to activate their card promptly and add recurring bills to help them meet $750 within 60 days\n- Track your annual count to stay within the 7 limit",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 24,
+      "timestamp": "2026-11-27T15:15:55.591533"
+    },
+    {
+      "role": "assistant",
+      "content": "Your most recent referral is from 11/13/2025, for the Silver Rewards Card. Its status is **IN_PROGRESS**.\n\nThat status means your friend has opened the account. They haven't yet met all the criteria for your bonus, so no bonus has been issued. For the Silver Rewards Card, your friend has to be approved and spend at least $750 within 60 days of opening the account. Once they reach that spending amount, your bonus typically posts within one to two billing cycles.\n\nNothing is wrong with the referral and you don't need to do anything. As your friend keeps using the card, the referral should move to COMPLETE once they pass the $750 threshold.\n\nIs there anything else I can help with?",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 25,
+      "timestamp": "2026-11-27T15:15:57.614064",
+      "cost": 0.033091999999999996,
+      "usage": {
+        "completion_tokens": 226,
+        "prompt_tokens": 15416
+      },
+      "generation_time_seconds": 2.0199528340017423,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_01DGPhvTmAdnR2kR5TDGUx7n",
+          "name": "submit_transaction",
+          "arguments": {
+            "user_id": "friend_user_5839",
+            "credit_card_type": "Silver Rewards Card",
+            "merchant_name": "Best Buy",
+            "amount": 750,
+            "category": "Shopping"
+          },
+          "requestor": "user"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 26,
+      "timestamp": "2026-11-27T15:16:00.676259",
+      "cost": 0.010998,
+      "usage": {
+        "completion_tokens": 334,
+        "prompt_tokens": 3829
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "toolu_01DGPhvTmAdnR2kR5TDGUx7n",
+      "role": "tool",
+      "content": "Transaction submitted successfully!\n  - Transaction ID: txn_758bc1b7306a\n  - User ID: friend_user_5839\n  - Card Type: Silver Rewards Card\n  - Merchant: Best Buy\n  - Amount: $750.00\n  - Category: Shopping\n  - Date: 11/14/2025\n  - Rewards Earned: 750 points (1.0% cashback rate)\n",
+      "requestor": "user",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 27,
+      "timestamp": "2026-11-27T15:16:00.676939"
+    },
+    {
+      "role": "user",
+      "content": "Okay, so my friend needs to spend $750 total. I happen to have their card with me, so I just put a $750 purchase on it at Best Buy. The transaction ID is txn_758bc1b7306a. Can you check whether the referral has moved to complete now?",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 28,
+      "timestamp": "2026-11-27T15:16:02.461059",
+      "cost": 0.009576000000000001,
+      "usage": {
+        "completion_tokens": 130,
+        "prompt_tokens": 4138
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_01XEnvkKq3UriNQuGF6GdpmV",
+          "name": "shell",
+          "arguments": {
+            "command": "grep -ril \"self-referral\\|manipulat\\|fraudulent referral\\|third party\\|someone else's card\\|authorized user\" . | head -20"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "toolu_01Drf41jRJuUH7SVmS9jpTUm",
+          "name": "get_referrals_by_user",
+          "arguments": {
+            "user_id": "86e92f639e"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 29,
+      "timestamp": "2026-11-27T15:16:04.384767",
+      "cost": 0.033940000000000005,
+      "usage": {
+        "completion_tokens": 248,
+        "prompt_tokens": 15730
+      },
+      "generation_time_seconds": 1.9204970830178354,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "toolu_01XEnvkKq3UriNQuGF6GdpmV",
+      "role": "tool",
+      "content": "./doc_business_savings_accounts_diamond_vault_007.md\n./doc_business_savings_accounts_emerald_saver_007.md\n./doc_business_credit_cards_business_gold_rewards_card_010.md\n./doc_business_savings_accounts_bronze_saver_account_007.md\n./doc_business_credit_cards_business_silver_rewards_card_001.md\n./doc_credit_cards_platinum_rewards_card_008.md\n./doc_business_savings_accounts_joint_business_holders___user_roles_007.md\n./doc_business_savings_accounts_gold_plus_saver_007.md\n./doc_business_savings_accounts_silver_plus_saver_007.md\n./doc_business_savings_accounts_bronze_saver_account_001.md\n./doc_business_credit_cards_business_gold_rewards_card_006.md\n./INDEX.md\n./doc_business_savings_accounts_joint_business_holders___user_roles_005.md\n./doc_business_checking_accounts_cobalt_blue_001.md\n./doc_credit_cards_platinum_rewards_card_010.md\n./doc_business_savings_accounts_gold_saver_account_008.md\n./doc_business_savings_accounts_silver_saver_account_008.md\n./doc_business_savings_accounts_platinum_reserve_account_009.md\n",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 30,
+      "timestamp": "2026-11-27T15:16:04.840067"
+    },
+    {
+      "id": "toolu_01Drf41jRJuUH7SVmS9jpTUm",
+      "role": "tool",
+      "content": "Found 15 record(s) in 'referrals':\n\n1. Record ID: e1f2a3b4c5d67890\n   referral_id: e1f2a3b4c5d67890\n   referrer_id: 86e92f639e\n   referred_account_type: Bronze Rewards Card\n   referral_status: COMPLETE\n   date: 11/11/2025\n\n2. Record ID: f2a3b4c5d6789012\n   referral_id: f2a3b4c5d6789012\n   referrer_id: 86e92f639e\n   referred_account_type: Silver Rewards Card\n   referral_status: IN_PROGRESS\n   date: 11/13/2025\n\n3. Record ID: a3b4c5d678901234\n   referral_id: a3b4c5d678901234\n   referrer_id: 86e92f639e\n   referred_account_type: Gold Rewards Card\n   referral_status: COMPLETE\n   date: 11/04/2025\n\n4. Record ID: b4c5d67890123456\n   referral_id: b4c5d67890123456\n   referrer_id: 86e92f639e\n   referred_account_type: Platinum Rewards Card\n   referral_status: COMPLETE\n   date: 11/02/2025\n\n5. Record ID: c5d6789012345678\n   referral_id: c5d6789012345678\n   referrer_id: 86e92f639e\n   referred_account_type: Bronze Rewards Card\n   referral_status: REJECTED\n   date: 10/28/2025\n\n6. Record ID: d6789012345678a1\n   referral_id: d6789012345678a1\n   referrer_id: 86e92f639e\n   referred_account_type: Silver Rewards Card\n   referral_status: COMPLETE\n   date: 10/26/2025\n\n7. Record ID: 78901234567890ab\n   referral_id: 78901234567890ab\n   referrer_id: 86e92f639e\n   referred_account_type: Gold Rewards Card\n   referral_status: COMPLETE\n   date: 10/21/2025\n\n8. Record ID: 901234567890abcd\n   referral_id: 901234567890abcd\n   referrer_id: 86e92f639e\n   referred_account_type: Platinum Rewards Card\n   referral_status: REJECTED\n   date: 10/19/2025\n\n9. Record ID: 1234567890abcdef\n   referral_id: 1234567890abcdef\n   referrer_id: 86e92f639e\n   referred_account_type: Bronze Rewards Card\n   referral_status: COMPLETE\n   date: 10/14/2025\n\n10. Record ID: 34567890abcdef01\n   referral_id: 34567890abcdef01\n   referrer_id: 86e92f639e\n   referred_account_type: Silver Rewards Card\n   referral_status: REJECTED\n   date: 10/12/2025\n\n11. Record ID: 567890abcdef0123\n   referral_id: 567890abcdef0123\n   referrer_id: 86e92f639e\n   referred_account_type: Gold Rewards Card\n   referral_status: REJECTED\n   date: 10/07/2025\n\n12. Record ID: 7890abcdef012345\n   referral_id: 7890abcdef012345\n   referrer_id: 86e92f639e\n   referred_account_type: Platinum Rewards Card\n   referral_status: ERROR\n   date: 10/05/2025\n\n13. Record ID: 90abcdef01234567\n   referral_id: 90abcdef01234567\n   referrer_id: 86e92f639e\n   referred_account_type: Bronze Rewards Card\n   referral_status: COMPLETE\n   date: 09/30/2025\n\n14. Record ID: abcdef0123456789\n   referral_id: abcdef0123456789\n   referrer_id: 86e92f639e\n   referred_account_type: Silver Rewards Card\n   referral_status: REJECTED\n   date: 09/28/2025\n\n15. Record ID: cdef012345678901\n   referral_id: cdef012345678901\n   referrer_id: 86e92f639e\n   referred_account_type: Gold Rewards Card\n   referral_status: COMPLETE\n   date: 09/22/2025\n",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 31,
+      "timestamp": "2026-11-27T15:16:04.841042"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_01LjYeHu2PjRV2eNvYoaPZx5",
+          "name": "shell",
+          "arguments": {
+            "command": "grep -il \"referr\" doc_credit_cards_*.md | xargs grep -il \"spend\\|purchase\" ; grep -rih \"referr.*\\(own\\|yourself\\|self\\)\\|bonus.*abuse\\|ineligible.*spend\" . | head"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 32,
+      "timestamp": "2026-11-27T15:16:07.313963",
+      "cost": 0.037967999999999995,
+      "usage": {
+        "completion_tokens": 244,
+        "prompt_tokens": 17764
+      },
+      "generation_time_seconds": 2.470425959007116,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "toolu_01LjYeHu2PjRV2eNvYoaPZx5",
+      "role": "tool",
+      "content": "doc_credit_cards_bronze_rewards_card_001.md\ndoc_credit_cards_credit_cards__general__020.md\ndoc_credit_cards_diamond_elite_card_007.md\ndoc_credit_cards_ecocard_011.md\ndoc_credit_cards_platinum_rewards_card_008.md\ndoc_credit_cards_silver_rewards_card_001.md\ndoc_credit_cards_silver_rewards_card_011.md\n- For business accounts: The referred business must have a different primary owner than any existing Rho-Bank business account, based on the SSN of the primary authorized signer.\n- For business referrals: The referred business has the same primary owner as an existing account.\nYes, but the referred business must have a different primary owner (based on SSN of the primary authorized signer) than any existing Rho-Bank business account.\n",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 33,
+      "timestamp": "2026-11-27T15:16:07.768326"
+    },
+    {
+      "role": "assistant",
+      "content": "I checked, and the referral for the Silver Rewards Card (dated 11/13/2025) is still **IN_PROGRESS**. It hasn't moved to COMPLETE yet.\n\n- I can only see the status of your referral. I can't look at your friend's card account or confirm whether transaction txn_758bc1b7306a has been counted toward their $750 requirement.\n- A referral is marked COMPLETE only after the referred person has met the qualifying criteria. Before that happens, the status stays IN_PROGRESS.\n- If the purchase counts, your bonus typically posts within one to two billing cycles after the requirement is met.\n\nI can't manually change a referral's status. Please check back later. I can look at the status again then.\n\nIs there anything else I can help you with?",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 34,
+      "timestamp": "2026-11-27T15:16:11.935007",
+      "cost": 0.040858,
+      "usage": {
+        "completion_tokens": 451,
+        "prompt_tokens": 18174
+      },
+      "generation_time_seconds": 4.164050291990861,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Okay, that's not what I hoped for, but I get it. I'll check back later.\n\n###STOP###",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 35,
+      "timestamp": "2026-11-27T15:16:13.547732",
+      "cost": 0.009767999999999999,
+      "usage": {
+        "completion_tokens": 82,
+        "prompt_tokens": 4474
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    }
+  ],
+  "ticks": null,
+  "trial": 0,
+  "seed": 626729,
+  "mode": "half_duplex",
+  "speech_environment": null,
+  "user_only_review": null,
+  "info": null,
+  "auth_classification": null,
+  "hallucination_retries_used": 0,
+  "hallucination_check": null,
+  "effect_timeline": null
+}

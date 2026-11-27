@@ -31,7 +31,9 @@ def evaluation_setup(
         json.loads(manifest.read_text(encoding="utf-8")) if manifest.is_file() else {}
     )
     if run_config.get("customer_scenario_adjusted"):
-        clarified = clarified_dev_scenario(task)
+        clarified = clarified_dev_scenario(
+            task, run_config.get("customer_scenario_profile")
+        )
         if clarified is task:
             raise ValueError(
                 "Trace claims a simulator adjustment without a configured clarification"

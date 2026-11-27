@@ -5,18 +5,48 @@ from pathlib import Path
 
 from tau2.data_model.tasks import Task
 
+SCENARIO_REVISIONS = (
+    ("dev-scenario-v2", "followup_instructions"),
+    ("dev-scenario-v3", "statement_timing_instructions"),
+)
 
-def clarified_dev_scenario(task: Task) -> Task:
+
+def _scenario_override(task_id: str) -> dict:
     with (
         Path(__file__)
         .with_name("dev_customer_scenario_overrides.toml")
         .open("rb") as source
     ):
-        override = tomllib.load(source).get(task.id)
-    if override is None:
+        return tomllib.load(source).get(task_id, {})
+
+
+def scenario_profile(task_id: str) -> str | None:
+    override = _scenario_override(task_id)
+    return next(
+        (
+            profile
+            for profile, field in reversed(SCENARIO_REVISIONS)
+            if field in override
+        ),
+        None,
+    )
+
+
+def clarified_dev_scenario(task: Task, profile: str | None = None) -> Task:
+    override = _scenario_override(task.id)
+    additions = [override["instructions"]] if "instructions" in override else []
+    if profile is not None:
+        for revision, field in SCENARIO_REVISIONS:
+            if field in override:
+                additions.append(override[field])
+                if revision == profile:
+                    break
+        else:
+            raise ValueError(f"Unknown scenario profile for {task.id}: {profile}")
+    if not additions:
         return task
     scenario = task.user_scenario
-    instructions = scenario.instructions + "\n\n" + override["instructions"]
+    instructions = "\n\n".join([scenario.instructions, *additions])
     updates = {
         "user_scenario": scenario.model_copy(update={"instructions": instructions})
     }

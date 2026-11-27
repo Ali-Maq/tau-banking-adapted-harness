@@ -9,7 +9,7 @@ from collections import defaultdict, deque
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from customer_scenario import clarified_dev_scenario
+from customer_scenario import clarified_dev_scenario, scenario_profile
 from dev_reference import reference_profile
 from dotenv import dotenv_values
 from loguru import logger
@@ -261,11 +261,13 @@ async def run(
     info = recorded.info
     retrieval_config = info.retrieval_config
     scenario_adjusted = False
+    scenario_revision = None
     if handoff_preflight:
         if retrieval_config != "terminal_use":
             raise ValueError("Handoff preflight requires a terminal_use baseline")
         retrieval_config = "terminal_use_handoff_preflight"
-        clarified = clarified_dev_scenario(task)
+        scenario_revision = scenario_profile(task.id)
+        clarified = clarified_dev_scenario(task, scenario_revision)
         scenario_adjusted = clarified is not task
         task = clarified
     bank_model = info.agent_info.llm.removeprefix("anthropic/")
@@ -297,6 +299,7 @@ async def run(
             {
                 "retrieval_config": retrieval_config,
                 "customer_scenario_adjusted": scenario_adjusted,
+                "customer_scenario_profile": scenario_revision,
                 "reference_profile": reference_profile(task_id)
                 if handoff_preflight
                 else None,

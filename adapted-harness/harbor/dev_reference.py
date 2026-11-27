@@ -9,6 +9,8 @@ from tau2.data_model.message import ToolCall
 from tau2.data_model.tasks import Action, Task
 
 PROFILE = "dev-reference-v2"
+STRUCTURED_PROFILE = "dev-reference-v3"
+STRUCTURED_TASKS = {"task_048", "task_082", "task_084"}
 
 
 def _reference(task_id: str) -> dict | None:
@@ -17,6 +19,8 @@ def _reference(task_id: str) -> dict | None:
 
 
 def reference_profile(task_id: str) -> str | None:
+    if task_id in STRUCTURED_TASKS:
+        return STRUCTURED_PROFILE
     return PROFILE if _reference(task_id) is not None else None
 
 
@@ -55,7 +59,11 @@ class StructuredAction(Action):
 def revised_reference(task: Task, profile: str) -> Task:
     override = _reference(task.id)
     criteria = task.evaluation_criteria
-    if profile != PROFILE or override is None or criteria is None:
+    if profile == STRUCTURED_PROFILE and task.id in STRUCTURED_TASKS:
+        override = {**(override or {}), "compare_structured_arguments": True}
+    elif profile != PROFILE:
+        raise ValueError(f"Unknown reference profile for {task.id}: {profile}")
+    if override is None or criteria is None:
         raise ValueError(f"Unknown reference profile for {task.id}: {profile}")
     updates = override.get("argument_updates", {})
     actions = list(criteria.actions or [])

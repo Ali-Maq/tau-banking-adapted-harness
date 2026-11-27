@@ -36,9 +36,20 @@ instructions = """
 Your studio was formed two years ago. If asked, confirm it is under four years old. This is separate from the Cobalt Blue account, which you opened two months ago.
 """
 
+[task_075]
+followup_instructions = """
+For the trip you will be using foreign, out-of-network ATMs. Your comparison should cover all withdrawal fees Rho-Bank charges, both out-of-network and foreign withdrawal fees. Ask for both fees before accepting a recommendation. Set aside unknown operator surcharges and any rebate on those charges. If asked how much balance you can maintain for a fee waiver, you can reliably keep $500 in the account, but you cannot tie up thousands of dollars.
+"""
+
 [task_082]
 instructions = """
 Clarify the circumstances separately for each transaction. You never disclosed your Blue PIN to anyone. You suspect someone found it written in the lost wallet. You had your Blue card when the earlier FitLife charge occurred, and the PIN was unrelated to that merchant dispute. You want to file FitLife without any optional provisional credit. You have no reason to believe the Green Fee-Free PIN was compromised for either dispute. For the compromised Green Fee-Free card, you consent to closing it, and you will come back to order the replacement after the applicable waiting period. Order the eligible Blue replacement now using the free standard option.
+"""
+followup_instructions = """
+When you first identify the lost Blue card, tell the agent you want it permanently closed as soon as the agent verifies it can be closed. If asked to choose between permanent closure and a temporary lock, choose permanent closure. You discovered the CryptoGems charge today, November 14, during the same statement review.
+"""
+statement_timing_instructions = """
+Both account statements showing the four charges are dated November 14, and this conversation is your first report to Rho-Bank for all four. Say that when the agent collects the dispute details, and repeat the November 14 date if asked when a statement showed a charge. You saw FitLife in your online activity on November 11 and contacted the merchant that day, before the statement was issued. You noticed the ATM cash shortfall in person on November 9, before the statement was issued.
 """
 
 [task_083]
@@ -49,4 +60,7 @@ You are notifying Rho-Bank of all four disputes today after seeing them on the s
 [task_084]
 instructions = """
 If asked about statement dates, the Evergreen statement that includes the Bella's and Whole Foods charges became available November 13. You first saw the discrepancies earlier in your online activity. The Light Blue statement showing the old TechWorld charge became available October 31, and you only opened it on November 14. This conversation is your first report to the bank for these charges. If the agent offers provisional credit for the Bella's duplicate, accept it. When asking about TechWorld liability, ask how much of the disputed charge you could actually owe.
+"""
+followup_instructions = """
+For the Whole Foods incorrect-amount dispute, you want the bank to investigate while the merchant considers your complaint. You want to file it without a discretionary temporary credit for that purchase. If offered credit for multiple disputes, state this choice separately from your decision about Bella's duplicate.
 """

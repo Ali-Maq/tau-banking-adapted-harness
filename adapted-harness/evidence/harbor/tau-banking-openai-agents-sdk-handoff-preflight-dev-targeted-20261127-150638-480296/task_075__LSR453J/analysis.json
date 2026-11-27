@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_075__LSR453J",
+  "summary": "Customer Marco Vitiello asked for the personal checking account with the lowest ATM fees for 3 months abroad (18 foreign out-of-network withdrawals of about $350, about $500 balance). The agent read the KB (steps 3-8, 12-13), asked for two identifiers (step 9), got DOB and email (step 10), looked up the user (step 11) and called log_verification (step 12). It checked existing accounts (steps 14-15, none found), recommended the Green Fee-Free Account at $0 ATM fees (steps 16, 18), and after the customer confirmed (step 19) unlocked and called open_bank_account_4821 (steps 20-21). That call succeeded with account 4331e92d1f21702f. The native verifier gave reward 1.0: the DB matched and all three action checks matched. banking-live-config shows customer_scenario_adjusted (dev-scenario-v2, no revised reference profile); this conversation was graded as run.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "The banking role has 17 model steps (3-9, 11-16, 18, 20-22) and 15 tool calls (6 shell, get_user_information_by_email, get_current_time, log_verification, 2 unlock_discoverable_agent_tool, 2 call_discoverable_agent_tool). Each call in the trajectory has a pre and a post hook in tool-hooks.jsonl, all with role assistant, status executed and no error. The trace steps carry the original arguments and observations. The customer role has model steps 2, 10, 17, 19, 23, zero tool calls and an empty tool dictionary, which is valid. I found no calls outside the dictionaries and no ID or order mismatches.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "The request was to open the personal checking account with the lowest ATM fees. Step 12 (toolu_019uvC56P9gZUfWiJvA635tq) logged verification after the customer supplied DOB and email at step 10 and the user record was found at step 11. Steps 14-15 found no existing accounts, so the customer was eligible. At steps 20-21 the agent unlocked open_bank_account_4821 and called it with user_id mv93f8a7b2, checking, Green Fee-Free Account, after the customer's explicit consent at step 19. The result was 'Bank account opened successfully', account 4331e92d1f21702f, status OPEN. There were no errors or retries. The post-open check is the verifier's DB match.",
+      "outcome": "pass"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 1.0 and verifier/tau-grade.json reward is 1.0, so they agree. The reward basis is DB with db_match true. Action checks 075_0 (log_verification), 075_1 (unlock open_bank_account_4821) and 075_2 (call open_bank_account_4821 with the Green Fee-Free Account arguments) all matched. These correspond to trajectory steps 12, 20 and 21. The state-diff file is absent, which is fine for a passing trial.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.0752863
+}

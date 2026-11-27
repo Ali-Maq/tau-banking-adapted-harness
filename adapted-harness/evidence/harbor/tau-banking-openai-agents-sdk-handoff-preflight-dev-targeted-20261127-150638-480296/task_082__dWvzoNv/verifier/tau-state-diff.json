@@ -1,0 +1,21 @@
+{
+  "reward_basis": [
+    "DB"
+  ],
+  "banking_db_match": false,
+  "customer_db_match": false,
+  "difference_count": 1,
+  "differences": [
+    {
+      "change": "values_changed",
+      "path": [
+        "debit_card_disputes",
+        "data",
+        "dsp_d3627614b43e",
+        "customer_max_liability_amount"
+      ],
+      "expected": 50.0,
+      "actual": 89.99
+    }
+  ]
+}

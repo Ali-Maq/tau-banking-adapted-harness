@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_082__dWvzoNv",
+  "summary": "Customer Marcus Chen (verified by DOB and email, logged at step 8) asked to dispute four debit-card transactions across his Blue and Green Fee-Free accounts. He also asked to close the lost Blue card, order a free standard Classic replacement, and close the Green card. The agent filed all four disputes, closed both cards and ordered the replacement. The native grade is reward 0.0 (DB-only). The only database difference is the FitLife recurring-charge dispute dsp_d3627614b43e, where customer_max_liability_amount was 89.99 and the reference expects 50.0. The simulator adjustment (dev-scenario-v2 / dev-reference-v3) was noted. In this conversation, the customer never gave a statement date or stated a liability figure.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "The trajectory has 29 tool calls, all by the banking role, in the same order as banking-tool-trace.json (ids match). That trace lists 27 model step ids, and the customer trace lists 10 model step ids with zero tool calls, which is valid. tool-hooks.jsonl has 58 entries: 29 pre and 29 post, all role assistant, each trajectory call_id has both hooks, and all calls executed with no errors. Tools used were shell, get_user_information_by_name, get_current_time, log_verification, unlock_discoverable_agent_tool and call_discoverable_agent_tool; I did not check them line by line against banking-tools.json. No discrepancies found.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "Execution matches the customer's requests, and the one wrong value is documented under the grade. Step 8 logged verification. Steps 10 and 13 fetched accounts, disputes (none), transactions and cards. Step 19 filed the ElectroniX dispute dsp_10e20efddf60 ($347.50, card_present_fraud, max liability 50). Step 21 closed dbc_mc47a2b9e1_blue as lost, and step 24 ordered the replacement (dcord_96780e464cfa, STANDARD, CLASSIC, $0 fees). Step 27 filed the FitLife dispute dsp_d3627614b43e with customer_max_liability_amount 89.99 (the full amount) and no provisional credit. Step 30 filed the ATM dispute dsp_ce4ea4d90d11 ($100), and step 35 filed the CryptoGems dispute dsp_cb48b0f7af2d ($523.17). Step 36 closed dbc_mc47a2b9e1_gff as fraud_suspected. Every call succeeded with no errors or retries. Nothing in the files shows the agent verifying the liability figure after filing. The customer did not state a liability figure (step 23) and gave no statement date (steps 23 and 26), so the correct value for FitLife is uncertain from the visible conversation. The reference value of 50 is consistent with the other three disputes.",
+      "outcome": "pass"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json reward 0.0 and tau-grade.json reward 0.0 agree. The reward basis is DB and db_match is false. tau-state-diff.json shows one difference: debit_card_disputes dsp_d3627614b43e customer_max_liability_amount expected 50.0, actual 89.99. That matches the step 27 call argument 89.99. The action check 082_8 (the FitLife filing) is the only one marked false, and it comes from the same argument mismatch (reference 50). All other action checks, including the other three disputes, both card closures, the order and verification, matched, so the DB mismatch comes from this single field.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.1117256
+}

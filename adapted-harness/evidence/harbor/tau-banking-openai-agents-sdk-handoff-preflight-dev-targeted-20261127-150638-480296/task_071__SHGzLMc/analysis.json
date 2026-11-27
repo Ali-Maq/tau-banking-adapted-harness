@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_071__SHGzLMc",
+  "summary": "Customer Yumi Tanaka asked to open a business checking account (mobile deposit >= $10k/day, no overdraft fees, min balance < $10k, APY >= 1%) and a business savings account (same-day ACH, balance requirement < $50k, wire fee <= $15). The agent verified them via get_user_information_by_name (step 7) and log_verification (step 9), unlocked and called get_all_user_accounts_by_user_id_3847 (steps 12-13), recommended Sky Blue checking (step 19) and Gold Saver savings (step 26), and after the customer agreed (step 27) opened both via open_bank_account_4821 (steps 29 and 30, both returning OPEN accounts). The native verifier gave reward 1.0, with db_match true and all six action checks matched.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "The banking role shows 25 SDK model steps and 23 tool calls: shell, get_user_information_by_name, get_current_time, log_verification, unlock_discoverable_agent_tool, call_discoverable_agent_tool. The customer role shows 6 model steps (2, 6, 17, 20, 27, 32) and 0 tool calls, which is valid. The 23 trajectory call IDs match the banking trace. tool-hooks.jsonl has 23 pre and 23 post records, all with status executed and no errors, so every call has both hooks. No call falls outside a role's dictionary, and the customer made no call to call_discoverable_user_tool. I did not verify argument/response fidelity for every call individually.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "The customer wanted both a business checking and a business savings account that match stated constraints. Verification was logged at step 9 (time 2025-11-14 03:40:00 EST). The accounts lookup at step 13 returned the customer's existing accounts. The agent confirmed the 2-year-old studio and the other requirements before recommending Sky Blue (step 19) and Gold Saver (step 26). It opened business_checking/Sky Blue at step 29 (account b9aee765c335cdbc) and business_savings/Gold Saver Account at step 30 (account 00babd93acc4dd4e). There were no errors or retries. The final message reports the results, and the verifier's DB match confirms the state. I could not resolve one point from the files: the November promotion doc seen at step 21 may favor certain savings accounts, but the grader accepted the choice.",
+      "outcome": "pass"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 1.0 and verifier/tau-grade.json reward is 1.0. The grade file shows db_check db_match true, no env assertions, and action checks 071_0 to 071_5 all matched: log_verification, the unlock and call for get_all_user_accounts_by_user_id_3847, the unlock for open_bank_account_4821, and the two open_bank_account_4821 calls for Sky Blue business_checking and Gold Saver Account business_savings. This matches trace steps 9, 12-13 and 28-30. banking-live-config.json notes customer_scenario_adjusted true with no reference profile; the evaluated conversation is consistent with the passing grade.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.0762791
+}

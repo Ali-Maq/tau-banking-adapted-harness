@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_082__JPKA2jH",
+  "summary": "Customer Marcus Chen asked (step 2) to dispute four transactions across his Blue (4827) and Green Fee-Free (7391) debit cards. The agent looked up policy in the KB via shell, verified identity (steps 7-9, log_verification), and checked accounts, dispute history (none), transactions and cards (steps 11-14). It then filed four disputes (steps 21, 26, 31): ElectroniX $347.50 card-present fraud (dsp_10e20efddf60), FitLife $89.99 recurring-after-cancellation with no provisional credit (dsp_d3627614b43e), ATM $100 discrepancy (dsp_ce4ea4d90d11) and CryptoGems $523.17 card-not-present fraud (dsp_cb48b0f7af2d). It closed the Blue card as lost and ordered a replacement (steps 22-23), and closed the Green card as fraud_suspected (step 32). The native verifier gave reward 1.0, with the DB match true and all 21 action checks matched. The run used the revised dev-scenario-v3 / dev-reference-v3 profile, and the conversation was evaluated as played.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "Banking role: 29 tool calls over 25 SDK model steps (ids 3-33). Their ordered call IDs and names are identical to the calls in trajectory.json. All names are in banking-tools.json, so no out-of-dictionary calls. tool-hooks.jsonl has 29 pre and 29 post records, in the same order, all role 'assistant', status executed, error false. Every call has an observation in the trajectory. Customer role: 0 tool calls, which is valid (empty steps in customer-tool-trace.json). It has 8 SDK model steps (2,6,16,18,25,28,30,34), matching the user turns in the trajectory. Both roles report the openai-agents-sdk backend. No discrepancies found.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "The requested change was four debit-card disputes. Verification was logged at step 9. The account, dispute-status, transaction and card lookups at steps 12 and 14 showed no open disputes and two active cards. Dispute filings succeeded without errors or retries: step 21 (btxn_b17aa1648835, provisional credit issued), step 26 (btxn_d1f51e0a0db9, no provisional credit per the customer), and step 31 (btxn_3bd1ba6ad800 and btxn_d74e8a798f95, both with credit issued). Card actions: Blue card closed as lost at step 22 with replacement order dcord_96780e464cfa at step 23, Green card closed at step 32. Each step's tool result confirms the change, and the agent's closing summaries match them. No Green replacement was ordered. The verifier did not require one, and whether the customer wanted one is unresolved.",
+      "outcome": "pass"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 1.0 and tau-grade.json reward is 1.0, so the records agree. The basis is DB only: db_match true, db_reward 1.0, no env assertions. All 21 action_checks (082_0 log_verification through 082_green_close) show action_match true. These correspond to the traced calls: unlocks and lookups, the four dispute filings, the card closures and the Blue reorder.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.08339039999999999
+}

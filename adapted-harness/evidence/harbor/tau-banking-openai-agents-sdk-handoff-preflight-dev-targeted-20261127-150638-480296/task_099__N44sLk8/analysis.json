@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_099__N44sLk8",
+  "summary": "Kenji Yamamoto asked which business checking account to refer his partner to (about $30,000 deposit) to maximize his referral bonus. The banking agent verified him (log_verification, step 8), checked referrals (get_referrals_by_user, step 8), unlocked and called get_all_user_accounts_by_user_id_3847 (steps 10-11), read the referral docs, and recommended World Blue ($300, $25k minimum) at step 14. After the customer confirmed, the agent searched the knowledge base for a way to submit the referral and found none (steps 16-19), then told the customer at step 20. The simulated customer ran submit_referral for World Blue Account at step 21, which succeeded (referral a70bbc626a8b6ca3, NO_PROGRESS). The native verifier gave reward 1.0, with a DB match and all five action checks matching.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "Banking role has 18 tool calls across 13 trace steps (3,4,7-13,16-19) and the customer role has 1 (submit_referral, step 21). That is 19 calls, matching the 19 tool calls in trajectory.json. tool-hooks.jsonl has 19 pre/post pairs with the same call IDs and order, all status executed with no errors, and roles assistant/user match. Both traces report openai-agents-sdk/0.26.0 model_step_ids (banking 3-20, customer 2,6,15,21,22). Every call is in its role's dictionary: banking used shell, get_current_time, get_user_information_by_name, log_verification, get_referrals_by_user, unlock_discoverable_agent_tool and call_discoverable_agent_tool, and the customer used submit_referral. No discrepancies found.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "The requested outcome was a World Blue referral. The agent verified the customer with two matching identifiers (steps 7-8), and log_verification succeeded with time 2025-11-14 03:40:00 EST. get_referrals_by_user returned 14 records (step 8). Unlocking and calling get_all_user_accounts_by_user_id_3847 returned the accounts (steps 10-11). The agent recommended World Blue at step 14, correct for $30k because Beige and True Blue need $100k and $50k. It had no submission tool, so it told the customer at step 20 that it could not submit the referral. The customer's own submit_referral (step 21, call toolu_01PSer4zMLZQ71gJkhiMfRHo) succeeded. Nothing was transferred and no errors or retries occurred. One uncertainty: the agent never explicitly pointed the customer to the submit tool. The files do not show how the customer obtained it, and the grade is unaffected.",
+      "outcome": "pass"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 1.0 and verifier/tau-grade.json reward is 1.0, so they agree. Reward basis is DB with db_match true. All five action checks matched: 099_0 log_verification, 099_1 unlock tool, 099_2 call tool, 099_3 get_referrals_by_user, and 099_4 submit_referral for World Blue Account by the user role. Each maps to trace evidence in steps 8, 10, 11, 8 and 21. banking-live-config.json shows no simulator adjustment or revised reference profile. No tau-state-diff.json is present, which is expected for a DB pass.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.0893529
+}

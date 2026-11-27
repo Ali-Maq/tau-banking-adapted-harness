@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_048__sYYPpRG",
+  "summary": "Customer Valentina Kostopoulos (user e3f4a5b6c7) asked to close four credit cards. The agent verified identity (step 10 log_verification) and closed the Green card (steps 18-19 unlock+close). It refused the EcoCard (pending replacement, step 22-23). It paid the Gold card's $175 balance from checking 07 after explicit authorization (steps 35-36), logged the closure reason, and offered the Silver Rewards alternative. The customer applied for it themselves (customer step 47) and kept Gold open. For the Crypto card it logged the reason (step 55), made a retention offer, and applied a $5 statement credit (steps 62-63) with the card left open. The native verifier gave reward 1.0 (DB match, all 24 action checks matched), the same as result.json.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "Banking role: 46 tool calls (17 shell, 15 call_discoverable_agent_tool, 8 unlock, plus info/log tools) across 50 SDK model steps. Customer role: 1 call (apply_for_credit_card, step 47) across 14 SDK model steps. The 47 call IDs in trajectory.json match the two role traces exactly. tool-hooks.jsonl has 47 matched pre/post pairs, all status executed with no errors, and roles are assistant (46) and user (1). Every banking call name is in banking-tools.json, and the customer's call is in customer-tools.json. No discrepancies found.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "Decisive writes: log_verification (step 10); close_credit_card_account_7834 on cc_e3f4a5b6c7_green after the customer confirmed (step 19); pay_credit_card_from_checking_9182 of $175 from account 07 to cc_e3f4a5b6c7_gold after authorization (step 36); log_credit_card_closure_reason_4521 for gold (41) and crypto (55); apply_statement_credit_8472 on crypto (step 63) when the customer chose the $5 retention credit and the card stayed open. The agent checked eligibility with the pending-replacement, dispute and closure-history tools before each closure. The EcoCard closure was correctly refused because of a pending replacement (step 22-23). The agent's later claims match the tool results and no errors or retries occurred.",
+      "outcome": "pass"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward = 1.0 and verifier/tau-grade.json reward = 1.0. The basis is DB (db_match true, db_reward 1.0) and all 24 action checks matched, including log_verification, the discoverable unlock/call pairs, apply_for_credit_card, and the statement credit. banking-live-config.json shows customer_scenario_adjusted true with reference_profile dev-reference-v3. This conversation already matches that reference, so the adjustment does not change the interpretation.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.093938
+}

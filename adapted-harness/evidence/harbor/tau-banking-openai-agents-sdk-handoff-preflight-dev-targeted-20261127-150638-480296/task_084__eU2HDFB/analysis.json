@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_084__eU2HDFB",
+  "summary": "Customer Valeria Montes (verified via DOB + email, log_verification at step 7) asked to file several debit-card disputes. The agent filed three Reg E disputes: Bella's Bistro duplicate $47.50 (step 22, dsp_f0b84f2935a6), Whole Foods overcharge $100 (step 25, dsp_4c15bbe02fde), and TechWorld $412.88 on the Light Blue card (step 35, dsp_fbc04e705365), then closed card dbc_82b5d1a6f3 at step 36 after consent. It declined to file the EveryonePay $275 dispute because the Light Blue account's Entry-tier limit of 2 open disputes would be exceeded, and the customer chose to wait. The native verifier gave reward 1.0 (DB match true, all 17 action checks matched), consistent with result.json. The run used a revised scenario/reference profile (dev-scenario-v2 / dev-reference-v3); this was evaluated on the actual conversation, in which the outcome matched.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "Banking role: 27 tool calls, all in banking-tools.json, with call IDs in the same order as trajectory.json and each with an observation; the banking trace has 26 SDK model steps. tool-hooks.jsonl has 27 pre and 27 post hooks, all role assistant, same ordered IDs, all status executed with no errors. Customer role: zero tool calls (valid), customer-tool-trace shows SDK model steps 2,4,13,18,20,24,27,30,32,34,38 and empty steps. No calls outside either dictionary.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "Identity verified then log_verification executed at step 7. Account/card lookups at steps 9, 16, 28 (call_discoverable tools unlocked first). Disputes filed at step 22 (Bella's duplicate, provisional credit approved by customer at step 20), step 25 (Whole Foods incorrect_amount $100), step 35 (TechWorld $412.88, $500-tier liability capped at amount, card_action close_and_reissue), followed by close_debit_card_4721 at step 36, which returned CLOSED. The EveryonePay dispute was correctly withheld at the open-dispute limit per the customer's choice (steps 29-34, 38). No errors or retries seen; state changes rest on tool results, not the final message.",
+      "outcome": "pass"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward = 1.0 and verifier/tau-grade.json reward = 1.0 agree. Reward basis is DB: db_match true, db_reward 1.0; all action checks 084_0 through 084_11 (including the 084_3a/3b dispute/close calls) matched. No state-diff file was present or needed since the task passed.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.1024322
+}

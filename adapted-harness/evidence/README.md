@@ -16,6 +16,7 @@ Every completed Harbor banking job from the session is in [harbor/](harbor/). Th
 | Rewards fixture repair for `026` | 1/1 | [Trial and analysis](harbor/tau-banking-openai-agents-sdk-handoff-preflight-dev-targeted-20261127-143826-940263/) |
 | Tool dispatch follow-up for `066` | 1/1 | [Trial and analysis](harbor/tau-banking-openai-agents-sdk-handoff-preflight-dev-targeted-20261127-144311-239323/) |
 | Full Harbor Dev rerun | 18/24 | [Grade comparison and failure calls](final-dev-2026-11-27.md) |
+| Follow-up on six Dev failures | 6/6 | [Grades, calls, and native analysis](dev-six-repairs-2026-11-27.md) |
 
 ## Passing attempts for the eight repairs
 

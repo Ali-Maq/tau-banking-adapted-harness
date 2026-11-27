@@ -1,0 +1,68 @@
+{
+  "reward": 1.0,
+  "db_check": {
+    "db_match": true,
+    "db_reward": 1.0
+  },
+  "env_assertions": [],
+  "action_checks": [
+    {
+      "action": {
+        "action_id": "075_0",
+        "requestor": "assistant",
+        "name": "log_verification",
+        "arguments": {
+          "name": "Marco Vitiello",
+          "user_id": "mv93f8a7b2",
+          "address": "[redacted]",
+          "email": "[redacted]",
+          "phone_number": "[redacted]",
+          "date_of_birth": "[redacted]",
+          "time_verified": "2025-11-14 03:40:00 EST"
+        }
+      },
+      "action_match": true,
+      "action_reward": 1.0,
+      "tool_type": "write"
+    },
+    {
+      "action": {
+        "action_id": "075_1",
+        "requestor": "assistant",
+        "name": "unlock_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "open_bank_account_4821"
+        }
+      },
+      "action_match": true,
+      "action_reward": 1.0,
+      "tool_type": "generic"
+    },
+    {
+      "action": {
+        "action_id": "075_2",
+        "requestor": "assistant",
+        "name": "call_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "open_bank_account_4821",
+          "arguments": "{\"user_id\": \"mv93f8a7b2\", \"account_type\": \"checking\", \"account_class\": \"Green Fee-Free Account\"}"
+        }
+      },
+      "action_match": true,
+      "action_reward": 1.0,
+      "tool_type": "write"
+    }
+  ],
+  "reward_basis": [
+    "DB"
+  ],
+  "reward_breakdown": {
+    "DB": 1.0
+  },
+  "info": {
+    "env": null,
+    "nl": null,
+    "communicate": null,
+    "action": null
+  }
+}

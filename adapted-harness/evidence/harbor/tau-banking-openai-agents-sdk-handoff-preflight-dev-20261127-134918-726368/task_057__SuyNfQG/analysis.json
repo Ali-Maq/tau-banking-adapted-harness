@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_057__SuyNfQG",
+  "summary": "Customer Marcus Thompson (a8c4e2f7b3) asked to open a checking account, narrowed to the Blue Account, then asked for a savings account and to deposit a $2,000 check. The agent verified him (step 9 log_verification), found no existing accounts (step 11), opened Blue Account ac554054181e71ad (step 32), and correctly refused the savings account because of the 14-day rule (steps 37, 40). It gave the customer deposit_check_3847 (step 43). The simulated customer's first call used the wrong key 'amount' and got an error (step 45). The retry with check_amount=2000 succeeded (step 46). The agent then confirmed the $2,000 balance via get_all_user_accounts (step 48). The native grader returned reward 1.0: the DB matched, and 6 of 7 action checks matched.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "Banking role has model steps from openai-agents-sdk/0.26.0 (34 step IDs) and 22 tool-bearing steps holding 24 calls. Customer role has 15 model step IDs and 2 calls (steps 45-46: toolu_012nWbpTzsyXwBEzBdv4zZE1, toolu_011Kirsun1DpWbUStS4FiP8P). tool-hooks.jsonl has 26 pre and 26 post records (24 assistant, 2 user), matching the trajectory call IDs in order, all status executed. Each trace step carries its original arguments and response. All banking calls are in banking-tools.json. The customer calls use call_discoverable_user_tool, which is the only entry in customer-tools.json. The only mismatch is that the trajectory-level dictionary check shows call_discoverable_user_tool absent from the banking dictionary, which is correct because that tool belongs to the customer role. No out-of-role calls were found.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "Requested operations: open a checking account, then deposit a $2,000 check. The write actions executed: log_verification (step 9, toolu_01WyjGTRRAUzKjYmHNVmq7rZ), open_bank_account_4821 with Blue Account (step 32, toolu_0184kgV3WhZPL7cCg8vFBfdJ, account ac554054181e71ad, status OPEN), and the customer's deposit_check_3847 (step 46, balance $0 -> $2000). One error and retry: step 45 failed with 'Missing required parameter: check_amount' because the customer used 'amount'. Step 46 retried correctly. A follow-up check at step 48 (toolu_01U1N2AtYHSx2gwkGnjhewXw) showed the account with the new balance. The savings request was properly declined (steps 36-40), so no unwanted write occurred.",
+      "outcome": "pass"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward = 1.0 and verifier/tau-grade.json reward = 1.0 (reward_valid true). The grade is DB-based: db_match true, db_reward 1.0. Action checks 057_0 to 057_4 and 057_6 matched; 057_5 (give_discoverable_user_tool) is marked false, but it does not affect the DB-only reward basis. That action's trace (step 43) used the same arguments the later deposit needed. The records agree.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.11986409999999999
+}

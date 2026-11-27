@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_083__p3ZS48d",
+  "summary": "Customer Diana Kowalski (dk83f5c2a1) asked to dispute four debit-card charges across her Blue and Green Fee-Free checking accounts. The agent verified her and logged it (step 9), unlocked the lookup tools and found no prior disputes (step 11). It listed transactions and cards (step 13), collected details (steps 14-17), and filed four disputes at step 21. All four succeeded: dsp_c6862fde0964, dsp_b0245aaeb743, dsp_d4d39aa4f2df and dsp_d48db18d79a9. It then froze the Green card at step 23. The native grade is 0.0 (ACTION-based). The ATM dispute (083_6) and the frames dispute (083_7) did not match the reference because the agent sent customer_max_liability_amount=500 where the reference expects 50. The GameStop dispute, the coffee duplicate, the verification log, the unlocks and the freeze all matched. The config marks a customer-scenario adjustment (dev-reference-v2). In this conversation the customer said she noticed the ATM short-pay on 11/08 and contacted the frames merchant on 11/10, with a report date of 11/14. The agent applied the doc's 60-day tier ($500). The reference apparently expects $50, and the files do not resolve how business days or statement timing should be counted, so the right value is uncertain.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "Banking role: 19 model steps from the SDK (steps 3-26) and 27 tool calls. The calls in banking-tool-trace.json match trajectory.json in order and in call IDs. tool-hooks.jsonl has 27 pre and 27 post hooks, all role 'assistant', with matching IDs in the same order. Every post hook has status 'executed' and error false. Every tool name is in banking-tools.json, with no out-of-dictionary calls. Customer role: 7 SDK model steps (2, 6, 15, 17, 20, 25, 27) and zero tool calls. customer-tool-trace.json shows empty steps, which is valid. I found no discrepancies.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "The requested operation was four debit-card disputes plus a freeze of the Green card. The agent verified the customer and logged it (step 9). It unlocked and used the account, card, transaction and dispute-status tools (steps 10-13). It filed all four disputes in one batch at step 21, with no errors or retries. The results were dsp_c6862fde0964 (ATM, $150, provisional credit issued), dsp_b0245aaeb743 (frames, $189.50), dsp_d4d39aa4f2df (GameStop, $425, with a PIN-shared warning) and dsp_d48db18d79a9 (coffee duplicate $67.25, provisional credit issued). It unlocked and called freeze_debit_card on dbc_dk83f5c2a1_gff (steps 22-23), which returned FROZEN. The one error was a wrong customer_max_liability_amount of 500 on the ATM and frames filings, where the reference has 50. The agent classified both as the 60-day tier even though it was told they were reported at once, and it never confirmed the tier against the document. The agent did not re-check the filed records afterward. The tool results are the evidence, not the final message.",
+      "outcome": "pass"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 0.0 and verifier/tau-grade.json reward is 0.0, so the two records agree. The grade is ACTION-based (reward_basis ACTION, db_match false). Failing checks: 083_6 (ATM dispute, step 21 call toolu_012WqVDKGEKGNHqKgK9QxLCv) and 083_7 (frames dispute, toolu_01S31tRD6QvJRrTHdN8wVkf5). Both differ in customer_max_liability_amount (agent 500 vs expected 50). Passing checks: 083_0 to 083_5, 083_8, 083_9, and the freeze unlock and call. The adjusted scenario was taken into account. The reference's $50 conflicts with the agent's reading of the customer's stated dates under the 60-day tier. Which value the simulator intended is uncertain. No tau-state-diff.json is present.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.12450209999999998
+}

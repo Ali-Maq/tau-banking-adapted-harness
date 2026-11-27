@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_081__GJTpngZ",
+  "summary": "The agent handled a stolen-card/fraud case for Taylor Morrison: verified identity, froze all three debit cards, checked transactions, closed debit cards, ordered replacements, and filed disputes before transferring to a human. It tried to close the blue and gff debit cards while they were still FROZEN. Both closes failed, and it then unfroze them and retried. All 40+ native action checks matched, but the final database comparison failed (db_match false), so the reward was 0.0. The likely cause is the out-of-order or extra freeze/unfreeze/close sequence, though the log doesn't show the exact differing field.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "Banking role has 61 tool calls (shell 22, unlock 10, call_discoverable 23, and others). Customer role has 3 request_human_agent_transfer calls. tool-hooks.jsonl has 61 assistant and 3 user pre/post pairs, matching the traces. Every call's tool name is in its role's dictionary. Both roles show SDK model steps (openai-agents-sdk/0.26.0).",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "The agent froze the cards, then tried close_debit_card on blue and gff while they were FROZEN. Both returned errors ('cannot be closed. Current status: FROZEN'). It then unfroze them and retried the close, ordered replacements, and filed disputes. Despite the recovery, the final DB state did not match the expected state (db_match false), so the banking task failed.",
+      "outcome": "fail"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 0.0 and tau-grade.json reward is 0.0, so they agree. The reward basis is DB only. db_check shows db_match false and db_reward 0.0. All action_checks show action_match true, so the DB mismatch drove the failure.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.0810793
+}

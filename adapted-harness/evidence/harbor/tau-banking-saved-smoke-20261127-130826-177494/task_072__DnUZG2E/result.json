@@ -1,0 +1,19 @@
+{
+  "id": "5fbde999-dfa9-44f2-8abb-519c0ca693fe",
+  "task_name": "task_072",
+  "trial_name": "task_072__DnUZG2E",
+  "agent_info": {
+    "name": "tau-banking-saved-trace",
+    "version": "1.0",
+    "model_info": null
+  },
+  "verifier_result": {
+    "rewards": {
+      "reward": 1.0
+    }
+  },
+  "reward_valid": true,
+  "started_at": "2026-11-27T18:08:27.768191Z",
+  "finished_at": "2026-11-27T18:08:33.801557Z",
+  "exception_info": null
+}

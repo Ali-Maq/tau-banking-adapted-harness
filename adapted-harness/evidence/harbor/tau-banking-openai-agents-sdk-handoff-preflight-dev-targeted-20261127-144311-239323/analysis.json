@@ -1,0 +1,24 @@
+{
+  "results": [
+    {
+      "trial_name": "task_066__t4zk5NZ",
+      "summary": "Customer Riley Parker (user rp65a7b3c4) asked to close a $0 Light Blue checking account, open a better checking account, and open a high-yield savings account for $6,000. The banking agent verified identity (step 9 log_verification), researched docs, and recommended Evergreen checking plus Green savings (steps 23, 33). It explained that the checking account must exist before the savings account opens. After the customer simulated applying for a Silver Rewards Card themselves (step 34) and confirmed (step 35), the agent opened Evergreen (step 37, ea5b7b43219306b9), opened Green savings (step 38, 4ba63ba5b4a98c12), and closed chk_rp65a7b3c4 (step 40). The native verifier gave reward 1.0, with db_match true and all action checks matched. Config notes customer_scenario_adjusted=true, which is consistent with the customer's own card application; reference_profile is null.",
+      "checks": {
+        "role_tool_trace": {
+          "explanation": "Banking trace has 35 tool calls and customer trace has 1 (apply_for_credit_card, step 34). Banking model steps are 3-41 and customer steps are 2, 6, 24, 34, 35, 42, all from openai-agents-sdk/0.26.0. Call IDs and names match trajectory.json: 36 calls, no missing or extra ones. Every call is inside its role's tool dictionary. tool-hooks.jsonl has exactly one pre and one post hook per call, 70 assistant and 2 user entries, and all posts show executed with no error.",
+          "outcome": "pass"
+        },
+        "banking_execution": {
+          "explanation": "The requested operations were executed with no errors or retries. log_verification ran at step 9. The account lookup ran at step 11. Transaction history at step 22 showed Light Blue had no transactions, and the balance is $0. open_bank_account for Evergreen checking returned OPEN at step 37. Green savings returned OPEN at step 38. close_bank_account on chk_rp65a7b3c4 returned CLOSED at step 40. The tool results confirm the DB changes, not only the final message. The customer-side card application at step 34 matched action 066_6.",
+          "outcome": "pass"
+        },
+        "native_grade_consistency": {
+          "explanation": "result.json verifier_result.rewards.reward is 1.0 and verifier/tau-grade.json reward is 1.0. Both agree. db_check db_match is true, and action checks 066_0 through 066_8 all have action_match true. These cover verification, the account lookup, the open for Evergreen and Green savings, the card application, and the close.",
+          "outcome": "pass"
+        }
+      },
+      "cost_usd": 0.1132123,
+      "error": null
+    }
+  ]
+}

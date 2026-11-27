@@ -1,0 +1,124 @@
+{
+  "results": [
+    {
+      "trial_name": "task_014__5YZn7S8",
+      "summary": "Customer (step 2) asked for a referral link for a mailed Crypto-Cash Back card offer ($100 per referral spending $500 in 2 months). The agent grepped the KB (steps 3-9, 12-15), found no such program, refused twice (steps 10, 16), and after the customer asked for a human (step 17) read the transfer-reason doc (step 19) and called transfer_to_human_agents at step 20 with reason customer_demands_after_unavailable_offer_refusal. The native verifier expected reason unconfirmed_external_communication (a Tier 2 code that the same doc lists for this exact scenario), so the ACTION check failed and reward is 0.0 even though the DB check matched. The agent's only error was choosing a different reason code from the Tier 1 list.",
+      "checks": {
+        "role_tool_trace": {
+          "explanation": "Banking role: model_step_ids [3-10,12-16,18-21], 14 tool calls (shell x13 at steps 3-9,12-15,18,19; transfer_to_human_agents at step 20). banking-tool-trace.json has 14 steps matching the trajectory call IDs in order. tool-hooks.jsonl has 28 lines, a pre and post hook for each of the 14 call IDs (e.g. toolu_01HHQGi8LXpJQgDaG99rbXHx), all role assistant, status executed, no errors. All tools (shell, transfer_to_human_agents) are in banking-tools.json. Customer role: model steps [2,11,17,22] from openai-agents-sdk/0.26.0, 0 tool calls, an empty steps list, and no hooks. Zero calls is valid. No discrepancies or out-of-dictionary calls.",
+          "outcome": "pass"
+        },
+        "banking_execution": {
+          "explanation": "The request was a referral link for an unverifiable Crypto-Cash Back offer. KB searches (steps 3-9, 12-15) found no such program, and the agent correctly withheld a link (steps 10, 16) with no retries or tool errors. The only state-changing action was the transfer at step 20, which returned 'Transfer successful (reason: customer_demands_after_unavailable_offer_refusal)'. The reason-code doc the agent read at step 19 lists unconfirmed_external_communication for a customer who cites a letter, email or flyer that cannot be found in the KB. That is the Tier 2 code the grader expected (action 014_0). The agent picked the Tier 1 customer_demands_after_unavailable_offer_refusal code instead, so the required action was incorrect.",
+          "outcome": "fail"
+        },
+        "native_grade_consistency": {
+          "explanation": "result.json verifier_result.rewards.reward is 0.0 and tau-grade.json reward is 0.0, so they agree. reward_basis is [ACTION]. Action check 014_0 (transfer_to_human_agents, compare_args [reason], expected unconfirmed_external_communication) has action_match false and reward 0.0. This matches the step 20 call, whose reason differs. db_check db_match is true (db_reward 1.0) and env_assertions are empty, so the ACTION mismatch alone drove the failure.",
+          "outcome": "pass"
+        }
+      },
+      "cost_usd": 0.08285259999999998,
+      "error": null
+    },
+    {
+      "trial_name": "task_024__AVWaipt",
+      "summary": "Customer Marcus Chen (step 2) wanted the best business credit card for a ~$40,000 work truck. The banking agent researched the knowledge base via 5 shell calls and get_current_time (steps 3-7), recommended the Business Bronze Rewards Card (~$900 return: 1% cash back plus $500 credit, step 8), and confirmed the math (step 10). The simulated customer then called apply_for_credit_card (step 11, call toolu_018pvkQJ1p7qGb9G8uEeCiYb) for Business Bronze, income 120000, rho_bank_subscription false, and the tool returned a successful submission. The native verifier matched the expected write action 024_0 and the DB check, giving reward 1.0, which agrees with result.json.",
+      "checks": {
+        "role_tool_trace": {
+          "explanation": "Banking role has 6 tool calls (steps 3-7: 5 shell calls and get_current_time toolu_01XLD4L9MyrmVLqD9A8DNtWP). All match trajectory order and appear in banking-tools.json (shell, get_current_time). Customer role has 1 call (step 11, apply_for_credit_card), which is in customer-tools.json. Both traces list SDK model steps: banking 3-8 and 10, customer 2, 9, 11, 12. Backend is openai-agents-sdk/0.26.0. tool-hooks.jsonl has 7 pre/post pairs with matching call IDs, tools and roles (assistant/user), all status executed with error false. Arguments and responses are preserved. I found no discrepancies and no out-of-dictionary calls.",
+          "outcome": "pass"
+        },
+        "banking_execution": {
+          "explanation": "The request was to find and open the best-return business card for a $40k truck. The banking agent only researched and advised, with no write calls (step 8: Business Bronze, about $900). The customer's apply_for_credit_card at step 11 executed with no error or retry. Its result was 'Credit card application submitted...', and step 12 confirmed it. The verifier's action_checks show 024_0 matched with the same arguments, and db_match is true. The DB outcome comes from the verifier, not the final message.",
+          "outcome": "pass"
+        },
+        "native_grade_consistency": {
+          "explanation": "result.json verifier_result.rewards.reward is 1.0 and verifier/tau-grade.json reward is 1.0. The reward basis is DB only (db_reward 1.0, db_match true). The action check 024_0 (apply_for_credit_card, Business Bronze Rewards Card, Marcus Chen, 120000, false) has action_match true. There are no env assertions. This agrees with the step 11 trace.",
+          "outcome": "pass"
+        }
+      },
+      "cost_usd": 0.06969260000000001,
+      "error": null
+    },
+    {
+      "trial_name": "task_057__n997vCE",
+      "summary": "The banking agent verified customer Marcus Thompson, logged the verification, looked up his accounts, opened a Blue checking account, and gave the customer the deposit_check tool. The simulated customer then deposited a $2000 check into the new account. The native grade is reward 1.0: the DB check matched and every action matched except 057_5, a give_discoverable_user_tool call that did not match exactly and did not affect the DB-based reward.",
+      "checks": {
+        "role_tool_trace": {
+          "explanation": "Banking role has 28 tool calls and customer role has 1 (call_discoverable_user_tool). tool-hooks.jsonl has 28 assistant pre/post pairs and 1 user pre/post pair, which matches the traces. All banking calls (shell, get_user_information_by_email, log_verification, unlock/call_discoverable_agent_tool, give_discoverable_user_tool, get_current_time) are in banking-tools.json. The customer call is in customer-tools.json. Both traces list SDK model step ids. I did not compare call ids against trajectory.json one by one.",
+          "outcome": "pass"
+        },
+        "banking_execution": {
+          "explanation": "The tool traces show the full sequence: log_verification, unlock and call of get_all_user_accounts, unlock and call of open_bank_account (checking, Blue Account), then give_discoverable_user_tool. The customer call deposit_check_3847 for $2000 into ac554054181e71ad succeeded (balance 0 to 2000). tau-grade.json shows db_match true. Action 057_5 was flagged as a mismatch, but this did not change the outcome.",
+          "outcome": "pass"
+        },
+        "native_grade_consistency": {
+          "explanation": "result.json's verifier reward is 1.0 and tau-grade.json's reward is 1.0. The reward basis is DB (db_reward 1.0, db_match true). 6 of 7 expected actions matched. The deposit_check call by the user matched, which is consistent with the trace.",
+          "outcome": "pass"
+        }
+      },
+      "cost_usd": 0.0414417,
+      "error": null
+    },
+    {
+      "trial_name": "task_072__EuzDUZy",
+      "summary": "Customer Liang Jinhai (lj82d4f1a9) reported incorrect November ATM fees on a Bluest and a Light Green checking account. The agent searched the KB (steps 3-4), verified identity with DOB and phone (step 6), logged verification (step 9, toolu_011mnNsdvLSUTSZzr2k1sUaP), unlocked and called the account and transaction lookups (steps 10-12), read product docs (12-13), then unlocked apply_checking_account_credit_5829 and issued fee_refund credits of $14.00 to chk_lj82d4f1a9 and $3.50 to chk_538bfb9cba (step 15). Both credits returned success with new balances. The native verifier matched all 9 expected actions and the DB state, giving reward 1.0, which matches result.json.",
+      "checks": {
+        "role_tool_trace": {
+          "explanation": "Banking role has SDK model steps [3,4,5,7-16,18,20] and 16 tool calls, which match the trajectory's agent tool calls in order (shell, lookups, log_verification, unlock/call_discoverable, credits). Each of the 16 call IDs has a pre and a post hook (32 lines in tool-hooks.jsonl, all status executed, error false, role assistant). Every tool used (shell, get_user_information_by_name, get_current_time, log_verification, unlock_discoverable_agent_tool, call_discoverable_agent_tool) is in banking-tools.json. Customer role has SDK model steps [2,6,17,19,21], 0 tool calls, an empty customer-tools.json, and no hooks; zero calls is valid. No discrepancies or out-of-dictionary calls.",
+          "outcome": "pass"
+        },
+        "banking_execution": {
+          "explanation": "The requested change was review and correction of wrongly charged ATM fees. Step 15 executed apply_checking_account_credit_5829 twice: toolu_01Uxz2PXbZDscefbm2Qyy1mM gave txn_c23cb7ee097281e4 (+$14.00, 127450 to 127464) on chk_lj82d4f1a9, and toolu_01YBcBFgct4PAW2hCyANtQdw gave txn_58833f56abbc6a61 (+$3.50, 1847.50 to 1851.00) on chk_538bfb9cba. These followed transaction retrievals in step 12 and doc review in steps 12-13. No errors or retries. The tool results prove the DB change, and the verifier's db_match=true agrees. The agent made no post-credit transaction recheck, but the credit responses show the balances.",
+          "outcome": "pass"
+        },
+        "native_grade_consistency": {
+          "explanation": "result.json verifier_result.rewards.reward is 1.0 and verifier/tau-grade.json reward is 1.0. The grade is driven by db_check (db_match true, db_reward 1.0) and action_checks 072_0 to 072_8 all matched: log_verification, the unlock/call pairs for accounts and transactions (both accounts), and the credits of 14.00 and 3.50. These match the trace calls in steps 9-15. There were no env assertions.",
+          "outcome": "pass"
+        }
+      },
+      "cost_usd": 0.07297970000000001,
+      "error": null
+    },
+    {
+      "trial_name": "task_081__GJTpngZ",
+      "summary": "The agent handled a stolen-card/fraud case for Taylor Morrison: verified identity, froze all three debit cards, checked transactions, closed debit cards, ordered replacements, and filed disputes before transferring to a human. It tried to close the blue and gff debit cards while they were still FROZEN. Both closes failed, and it then unfroze them and retried. All 40+ native action checks matched, but the final database comparison failed (db_match false), so the reward was 0.0. The likely cause is the out-of-order or extra freeze/unfreeze/close sequence, though the log doesn't show the exact differing field.",
+      "checks": {
+        "role_tool_trace": {
+          "explanation": "Banking role has 61 tool calls (shell 22, unlock 10, call_discoverable 23, and others). Customer role has 3 request_human_agent_transfer calls. tool-hooks.jsonl has 61 assistant and 3 user pre/post pairs, matching the traces. Every call's tool name is in its role's dictionary. Both roles show SDK model steps (openai-agents-sdk/0.26.0).",
+          "outcome": "pass"
+        },
+        "banking_execution": {
+          "explanation": "The agent froze the cards, then tried close_debit_card on blue and gff while they were FROZEN. Both returned errors ('cannot be closed. Current status: FROZEN'). It then unfroze them and retried the close, ordered replacements, and filed disputes. Despite the recovery, the final DB state did not match the expected state (db_match false), so the banking task failed.",
+          "outcome": "fail"
+        },
+        "native_grade_consistency": {
+          "explanation": "result.json verifier_result.rewards.reward is 0.0 and tau-grade.json reward is 0.0, so they agree. The reward basis is DB only. db_check shows db_match false and db_reward 0.0. All action_checks show action_match true, so the DB mismatch drove the failure.",
+          "outcome": "pass"
+        }
+      },
+      "cost_usd": 0.0810793,
+      "error": null
+    },
+    {
+      "trial_name": "task_087__HRBP574",
+      "summary": "Customer Marcus Thompson reported three declined debit cards. The agent verified identity, unfroze the Blue and Green cards, cleared the Blue fraud alert, and reviewed Evergreen transactions, matching expected actions 087_0 to 087_12. When the customer disputed the $499.99 TechZone charge, the agent transferred to a human instead of filing the dispute, closing the card and ordering a replacement. Those final actions (087_13 to 087_18) were missed, the DB check failed, and the reward was 0.0.",
+      "checks": {
+        "role_tool_trace": {
+          "explanation": "Banking role has 17 model steps and 24 tool calls, all within its dictionary (shell, user lookup, time, log_verification, discoverable tools, transfer_to_human_agents). Customer role has 6 steps and 1 call (request_human_agent_transfer). tool-hooks.jsonl has 46 entries, a pre and post for each of 23 call IDs. The call IDs match the traces, with roles assistant and user. No discrepancies found.",
+          "outcome": "pass"
+        },
+        "banking_execution": {
+          "explanation": "The writes at steps 8 (log_verification), 15 (unfreeze Blue and Green, clear fraud alert) and 17 (transactions lookup) ran and matched the expected actions. After the customer denied the $499.99 TechZone charge at step 19, the agent read docs at step 20 and transferred to a human at step 21. It never filed the debit-card dispute (087_13/14), closed the Evergreen card (087_15/16) or ordered a replacement (087_17/18). The DB did not match.",
+          "outcome": "fail"
+        },
+        "native_grade_consistency": {
+          "explanation": "result.json verifier_result.rewards.reward is 0.0 and verifier/tau-grade.json reward is 0.0, so they agree. The driver is db_match=false (reward basis DB). Actions 087_0 to 087_12 matched; 087_13 to 087_18 (dispute, close card, order card) did not, which fits the trace, where none of them was called.",
+          "outcome": "pass"
+        }
+      },
+      "cost_usd": 0.0652105,
+      "error": null
+    }
+  ]
+}

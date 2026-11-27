@@ -1,0 +1,140 @@
+{
+  "reward_basis": [
+    "DB"
+  ],
+  "banking_db_match": false,
+  "customer_db_match": false,
+  "difference_count": 12,
+  "differences": [
+    {
+      "change": "dictionary_item_added",
+      "path": [
+        "debit_cards",
+        "data",
+        "dbc_mc47a2b9e1_gff",
+        "closed_date"
+      ],
+      "actual": "[value omitted]"
+    },
+    {
+      "change": "dictionary_item_added",
+      "path": [
+        "debit_cards",
+        "data",
+        "dbc_mc47a2b9e1_gff",
+        "closure_reason"
+      ],
+      "actual": "fraud_suspected"
+    },
+    {
+      "change": "type_changes",
+      "path": [
+        "debit_card_disputes",
+        "data",
+        "dsp_10e20efddf60",
+        "provisional_credit_amount"
+      ],
+      "expected": null,
+      "actual": 347.5
+    },
+    {
+      "change": "type_changes",
+      "path": [
+        "debit_card_disputes",
+        "data",
+        "dsp_d3627614b43e",
+        "provisional_credit_amount"
+      ],
+      "expected": 89.99,
+      "actual": null
+    },
+    {
+      "change": "values_changed",
+      "path": [
+        "debit_card_disputes",
+        "data",
+        "dsp_10e20efddf60",
+        "pin_compromised"
+      ],
+      "expected": "yes_shared",
+      "actual": "yes_observed"
+    },
+    {
+      "change": "values_changed",
+      "path": [
+        "debit_card_disputes",
+        "data",
+        "dsp_10e20efddf60",
+        "pin_shared_voluntarily"
+      ],
+      "expected": "[value omitted]",
+      "actual": "[value omitted]"
+    },
+    {
+      "change": "values_changed",
+      "path": [
+        "debit_card_disputes",
+        "data",
+        "dsp_10e20efddf60",
+        "provisional_credit_eligible"
+      ],
+      "expected": false,
+      "actual": true
+    },
+    {
+      "change": "values_changed",
+      "path": [
+        "debit_card_disputes",
+        "data",
+        "dsp_10e20efddf60",
+        "provisional_credit_issued"
+      ],
+      "expected": false,
+      "actual": true
+    },
+    {
+      "change": "values_changed",
+      "path": [
+        "debit_card_disputes",
+        "data",
+        "dsp_cb48b0f7af2d",
+        "pin_compromised"
+      ],
+      "expected": "no",
+      "actual": "unknown"
+    },
+    {
+      "change": "values_changed",
+      "path": [
+        "debit_card_disputes",
+        "data",
+        "dsp_d3627614b43e",
+        "provisional_credit_eligible"
+      ],
+      "expected": true,
+      "actual": false
+    },
+    {
+      "change": "values_changed",
+      "path": [
+        "debit_card_disputes",
+        "data",
+        "dsp_d3627614b43e",
+        "provisional_credit_issued"
+      ],
+      "expected": true,
+      "actual": false
+    },
+    {
+      "change": "values_changed",
+      "path": [
+        "debit_cards",
+        "data",
+        "dbc_mc47a2b9e1_gff",
+        "status"
+      ],
+      "expected": "ACTIVE",
+      "actual": "CLOSED"
+    }
+  ]
+}

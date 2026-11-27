@@ -1,0 +1,164 @@
+{
+  "results": [
+    {
+      "trial_name": "task_015__Ztb6WZy",
+      "summary": "The customer asked for a referral link for a Crypto-Cash Back offer from a letter. The agent found no documented program and declined, then declined the closed Business Gold and Silver Zoom programs and the EcoCard, whose bonus (50) differs from the $200 the customer claimed. For the Platinum Rewards Card, the terms matched ($100, $1,500, 90 days) and the agent gave the customer get_referral_link (step 24). The customer called it at step 26 with user_id 890389b165 and card_name 'Platinum Rewards Card' and got referral ID faa78faa461cf918. The native verifier gave reward 1.0 with the DB match true.",
+      "checks": {
+        "role_tool_trace": {
+          "explanation": "The banking role has 14 tool calls: 13 shell and get_current_time (step 14), plus give_discoverable_user_tool (step 24, call toolu_01LPvwqePJXMfpQhm5nJMJNx). The customer role has 1 call: call_discoverable_user_tool (step 26, toolu_01QXGFVqdoXZtb5hPE6G5GEZ). Both traces list SDK model steps. tool-hooks.jsonl has 15 pre/post pairs (30 lines) that match the call IDs, tool names and roles in order. All calls are in their role's dictionary, and I found no discrepancies.",
+          "outcome": "pass"
+        },
+        "banking_execution": {
+          "explanation": "The agent followed the internal pre-check doc (general_009) and checked each card's KB doc. It declined Crypto-Cash Back (no doc, step 11), Business Gold (closed 2025-09-15 vs. current time 2025-11-14, step 15) and Silver Zoom (terms mismatch and closed, step 21). It stated the EcoCard terms (step 18), which the customer declined. It verified Platinum terms (doc platinum_rewards_card_008) and gave the tool at step 24 without user_id. The customer executed it at step 26 successfully, creating the referral. No errors or retries.",
+          "outcome": "pass"
+        },
+        "native_grade_consistency": {
+          "explanation": "result.json verifier_result.rewards.reward is 1.0 and tau-grade.json reward is 1.0, so the records agree. The reward basis is DB, with db_match true. Action check 015_1 (the user's get_referral_link call with user_id 890389b165 and Platinum Rewards Card) matched. Action check 015_0 (the assistant's give_discoverable_user_tool call) is marked unmatched, an incidental argument mismatch because the agent passed only card_name. It did not affect the reward. banking-live-config.json shows no simulator adjustment (customer_scenario_adjusted false, reference_profile null).",
+          "outcome": "pass"
+        }
+      },
+      "cost_usd": 0.0816278,
+      "error": null
+    },
+    {
+      "trial_name": "task_026__hciaPvF",
+      "summary": "Customer Amara Okonkwo (verified by name+DOB+phone, step 4-7) reported cash back discrepancies. The agent logged verification, reviewed 26 transactions and docs, and found three Business Silver shortfalls (e403 JetBlue, e410 Southwest, e411 Zoom). After the customer agreed (step 12) the three disputes were submitted (step 15, all RESOLVED) and the agent updated rewards to 6300/3800/1499 points (step 18). The native verifier gave reward 0.0 (DB mismatch): the reference also expected a dispute and update for Silver-card txn_b7e2d4c5f506 (GitHub Enterprise, $255 Software, posted 2550 points, expected 1020, i.e. an over-credit the agent never flagged), and Zoom e411 expected 1500 points rather than the agent's 1499 (rounding).",
+      "checks": {
+        "role_tool_trace": {
+          "explanation": "Banking role: 18 tool calls across steps 5,6,7,8,9,10,13,17,18,19 (get_user_information_by_name, get_current_time, log_verification, account/transaction lookups, shell, give/unlock/call discoverable agent tools); customer role: 3 call_discoverable_user_tool calls at step 15. Both traces list SDK model steps (banking 14 model steps, customer 6). tool-hooks.jsonl has 42 records = 21 calls, each with pre and post hook (36 assistant-role, 6 user-role), all status executed, no errors. Call IDs and names match trajectory.json, all calls fall within the respective tool dictionaries, and no discrepancies were found.",
+          "outcome": "pass"
+        },
+        "banking_execution": {
+          "explanation": "Executed: log_verification (step 7, matches reference), give_discoverable_user_tool for the dispute tool (step 13), customer disputes for e403, e410, e411 (step 15, all approved), unlock update tool (step 17), updates 6300/3800/1499 points (step 18), and a re-read (step 19) showing changes. No errors or retries. Missing/incorrect: the agent told the customer there were no Silver-card shortfalls (step 11) and ignored txn_b7e2d4c5f506 (GitHub Enterprise Software $255, 2550 points posted vs 1020 expected per reference), so no dispute or update for it; and it set Zoom e411 to 1499 where the reference expects 1500 points. Whether the 4% Silver software rate is the correct basis, or a stricter rounding rule, is only inferred from the reference, not stated explicitly in visible files.",
+          "outcome": "fail"
+        },
+        "native_grade_consistency": {
+          "explanation": "result.json verifier_result.rewards.reward = 0.0 and verifier/tau-grade.json reward = 0.0 (reward_basis DB, db_match false). tau-state-diff.json lists 4 differences: missing dispute dsp for txn_b7e2d4c5f506 and its user_discoverable_tool_calls entry, e411 rewards_earned expected 1500 vs actual 1499, and f506 rewards_earned expected 1020 vs actual 2550. Action checks failed for 026_3 (dispute f506), 026_8 (update f506 to 1020), 026_10 (e411 1500), plus 026_1, whose mismatch looks incidental (argument shape of give_discoverable_user_tool). banking-live-config shows no simulator adjustment or revised reference profile.",
+          "outcome": "pass"
+        }
+      },
+      "cost_usd": 0.0951777,
+      "error": null
+    },
+    {
+      "trial_name": "task_066__8GQuUXw",
+      "summary": "Customer Riley Parker asked to close a Light Blue checking account, open a better checking account, and open a savings account for $6,000 at the highest APY. After several turns, the customer settled on Green savings, Evergreen checking, and a Silver Rewards Card. The agent verified the customer (step 9 log_verification), opened a savings account (step 33), opened a checking account (step 34), and closed chk_rp65a7b3c4 (step 36). The customer submitted the card application themselves (step 38). The native grade is 0.0 (DB-only) because the savings account was created with account_class 'Green Account (savings)' instead of the reference 'Green Account'. The state diff shows exactly that: the expected record 4ba63ba5b4a98c12 is missing and an actual record 248a704a4fbe44b2 with the different class is present.",
+      "checks": {
+        "role_tool_trace": {
+          "explanation": "Banking trace has 26 steps and 31 model step IDs; the customer trace has 7 model step IDs and one tool call (apply_for_credit_card, step 38, call toolu_01LhWe4VtCz1Ugz3YRhNb1g1). The banking role made 28 calls (shell, get_user_information_by_name, get_current_time, log_verification, the unlock/call discoverable tools, get_credit_card_accounts_by_user). All of them are in banking-tools.json. tool-hooks.jsonl has 28 pre and 28 post hooks for the assistant and 1 pre and 1 post for the user, with matching call IDs, statuses 'executed' and no errors. The customer call is in customer-tools.json. No out-of-dictionary calls or missing hooks were found.",
+          "outcome": "pass"
+        },
+        "banking_execution": {
+          "explanation": "The requested operations were carried out but one was wrong. Step 9 logged verification. Steps 10-11 unlocked and ran get_all_user_accounts (the account list showed only chk_rp65a7b3c4). Step 32 unlocked open_bank_account_4821, whose schema asks for 'the full official account class name'. Step 33 opened savings with account_class 'Green Account (savings)' (ID 248a704a4fbe44b2). That is the class name the agent saw in the docs, and the reference expects 'Green Account'. Step 34 opened checking 'Evergreen Account' (ea5b7b43219306b9), which matched in the DB. Step 36 closed chk_rp65a7b3c4, and no later account check was made. The wrong class string on the savings account caused the DB failure. The customer message at step 31 had a tentative $5,500/$500 split, and the customer said they would fund the accounts themselves, so there was no funding action. The task did not make clear whether the correct class string was 'Green Account' or 'Green Account (savings)'.",
+          "outcome": "fail"
+        },
+        "native_grade_consistency": {
+          "explanation": "result.json verifier_result.rewards.reward is 0.0 and verifier/tau-grade.json reward is 0.0 (reward_basis DB, db_match false). tau-state-diff.json has two differences: the added account 248a704a4fbe44b2 with class 'Green Account (savings)' and the removed expected account 4ba63ba5b4a98c12 with class 'Green Account'. The action checks for the discoverable call_discoverable_agent_tool steps (066_2, 066_4, 066_5, 066_8) show action_match false, but they are not the cause of the DB failure: the DB diff shows only the savings class string differing, and the others are likely incidental argument-format mismatches. The checks for log_verification, the unlocks and the user's apply_for_credit_card matched. The banking-live-config shows customer_scenario_adjusted true with no reference_profile, so the conversation was evaluated as given.",
+          "outcome": "pass"
+        }
+      },
+      "cost_usd": 0.0928772,
+      "error": null
+    },
+    {
+      "trial_name": "task_070__EQ7pKSb",
+      "summary": "Customer Yuki Nakamura (small marketing agency, formed 2 years ago) asked for one business checking account with $0 overdraft fees, >= $15/month ATM rebates, minimum balance under $10k and >= 1% APY. The agent researched the KB, recommended Sky Blue (steps 11, 14, 21), verified the customer (log_verification, step 17), fetched accounts (steps 19-20) and opened the account at step 24 with account_class 'Sky Blue Business Checking'. The native verifier gave reward 0.0: all checks matched except the open_bank_account_4821 action, where the reference expected account_class 'Sky Blue' and the agent passed 'Sky Blue Business Checking'. The state diff shows the created account ecdd1c69454a508f (class 'Sky Blue Business Checking') instead of the expected 3befd297b57bc9c1 (class 'Sky Blue'). The conversation shows no sign of the customer wanting a different product, so the failure appears to be the agent's wrong class string. Note the tool description asked for 'the full official account class name', and the files do not say which string was canonical. The live config marks customer_scenario_adjusted=true with no reference profile; this conversation includes extra customer requirements (ATM rebate, <$10k minimum, 1% APY) that Sky Blue still satisfies.",
+      "checks": {
+        "role_tool_trace": {
+          "explanation": "Banking trace lists 17 tool calls whose IDs and order match trajectory.json exactly (all role=assistant/banking; 14 steps, model_step_ids 3-5,7-11,13,14,16-21,23-25). Customer trace has model_step_ids [2,6,12,15,22,26] and zero tool calls, which is valid. tool-hooks.jsonl has 34 events: a pre and a post for each of the 17 calls, in the same order, all status executed with no errors. No calls fall outside the banking dictionary (shell, get_current_time, get_user_information_by_name, log_verification, get_credit_card_accounts_by_user, unlock/call_discoverable_agent_tool). The customer dictionary has only call_discoverable_user_tool, which was never used. Both roles show SDK model steps.",
+          "outcome": "pass"
+        },
+        "banking_execution": {
+          "explanation": "The agent verified the customer (step 17, call toolu_011iy7hkD2rrYLdxxmhK7mXr), checked accounts (step 20, existing OPEN personal checking account 05 with $2,850) and unlocked open_bank_account_4821 (step 23). At step 24 (toolu_01LnerHVVuC9cMmvm3vCMoyP) it opened the account with account_class 'Sky Blue Business Checking', and the tool succeeded (account ecdd1c69454a508f). The reference required account_class 'Sky Blue' (action 070_4 mismatch; state diff shows an added account with the wrong class and a missing expected one). There were no errors or retries, and the agent did not check the class naming in the KB before the write. The agent's closing message correctly reported what it had done, but the database state does not match the reference.",
+          "outcome": "fail"
+        },
+        "native_grade_consistency": {
+          "explanation": "result.json verifier_result.rewards.reward is 0.0 and verifier/tau-grade.json reward is 0.0 (reward_basis DB, db_match false). Actions 070_0 to 070_3 matched; 070_4 (open_bank_account_4821) did not match. tau-state-diff.json has 2 differences, which are the accounts entry ecdd1c69454a508f added and 3befd297b57bc9c1 removed, both consistent with the step 24 call (toolu_01LnerHVVuC9cMmvm3vCMoyP).",
+          "outcome": "pass"
+        }
+      },
+      "cost_usd": 0.09822550000000001,
+      "error": null
+    },
+    {
+      "trial_name": "task_071__jeCtKYX",
+      "summary": "Customer Yumi Tanaka asked for a business checking account (mobile deposit >= $10k/day, $0 overdraft, min balance < $10k, APY >= 1%, company age ~2 years) and a business savings account (same-day ACH, < $50k minimum, wire <= $15). The agent searched the knowledge base, recommended Sky Blue checking (step 15) and Gold Saver savings (step 20), then verified the customer by email lookup and log_verification (steps 22-23). It unlocked and called get_all_user_accounts_by_user_id_3847 (steps 25-26) and opened both accounts with open_bank_account_4821 (steps 29-30; IDs b9aee765c335cdbc and 00babd93acc4dd4e). The native verifier gave reward 1.0 with db_match true and all six action checks matched. The config marks customer_scenario_adjusted=true with no revised reference profile; this grade reflects the conversation as run.",
+      "checks": {
+        "role_tool_trace": {
+          "explanation": "Banking role has 25 SDK model steps (3-5,7-12,14-15,17-20,22-31) and 21 tool calls. Their ordered IDs match trajectory.json exactly, and every one has an observation. tool-hooks.jsonl has 21 pre and 21 post entries with status executed and error false. All tools used (shell, get_current_time, get_user_information_by_email, log_verification, unlock/call_discoverable_agent_tool) belong to the banking role; no out-of-dictionary calls were found. Customer role has 6 model steps (2,6,13,16,21,32) and zero tool calls, which is valid. Minor point: the shell call at step 7 (toolu ...xZrMAg) ran get_current_time inside the shell and failed with exit 127. The agent retried at step 8 and called the real get_current_time tool. The hook records it as executed and the trace has no discrepancy.",
+          "outcome": "pass"
+        },
+        "banking_execution": {
+          "explanation": "The request was to open Sky Blue business checking and Gold Saver business savings. Step 23 logged verification only after the email lookup at step 22 matched the DOB. Steps 25-26 retrieved the existing accounts: personal checking and Cobalt Blue business checking with $12,500. Step 29 opened business_checking Sky Blue (Account ID b9aee765c335cdbc, OPEN). Step 30 opened business_savings Gold Saver Account (Account ID 00babd93acc4dd4e, OPEN). Neither call returned an error or needed a retry. The account state comes from these tool results, not from the final message at step 31. The recommendations were consistent with the customer's stated requirements.",
+          "outcome": "pass"
+        },
+        "native_grade_consistency": {
+          "explanation": "result.json verifier_result.rewards.reward is 1.0 and verifier/tau-grade.json reward is 1.0, so they agree. db_check shows db_match true with db_reward 1.0. The action checks 071_0 to 071_5 all matched: log_verification, the unlock and call for get_all_user_accounts_by_user_id_3847, the unlock of open_bank_account_4821, and the two open_bank_account_4821 calls for Sky Blue and Gold Saver Account. These correspond to trajectory steps 23, 25, 26, 28, 29 and 30. The grader.log shows both new accounts created with the same IDs.",
+          "outcome": "pass"
+        }
+      },
+      "cost_usd": 0.0875571,
+      "error": null
+    },
+    {
+      "trial_name": "task_082__64Bv4Z7",
+      "summary": "Marcus Chen asked for four debit-card disputes: two on the Blue card ending 4827 and two on the Green card ending 7391 (unauthorized charges, an ATM error, a cancelled subscription). The agent read the internal docs, verified him by name, DOB and email, and logged the verification (step 8). It listed accounts, cards and transactions (steps 10-11) and found no existing disputes. After he gave details, it filed four disputes (step 22), closed both cards (step 24) and ordered a standard-shipping classic replacement Blue card (step 25). The native verifier recorded reward 1.0 with db_match true. The live config notes an adjusted customer scenario and the dev-reference-v2 profile, and this conversation was evaluated as it ran.",
+      "checks": {
+        "role_tool_trace": {
+          "explanation": "The banking role shows 30 tool calls (20 model steps) and the customer role shows 0 tool calls (6 model steps: 2,6,13,15,21,27). The customer-tool-trace has empty steps, which is valid. The 30 call IDs in banking-tool-trace, trajectory.json and tool-hooks.jsonl match in order. Each has one pre and one post hook, every hook has role=assistant, and none has an error. All tool names are in banking-tools.json. No calls fall outside a role's dictionary.",
+          "outcome": "pass"
+        },
+        "banking_execution": {
+          "explanation": "The agent did log_verification at step 8 and unlocked and used account, card and transaction lookups at steps 9-11. At step 22 it filed four disputes: dsp_10e20efddf60 ($347.50, card-present fraud, credit issued), dsp_d3627614b43e (FitLife $89.99, no provisional credit as the customer asked), dsp_ce4ea4d90d11 (ATM $100, credit issued) and dsp_cb48b0f7af2d ($523.17, card-not-present fraud, credit issued). At step 24 it closed the Blue card as lost and the Green card as fraud suspected, and at step 25 it ordered the Blue replacement (dcord_96780e464cfa). All tool results succeeded, with no errors or retries. No separate post-action re-check of the database was made, but the tool outputs show the changes.",
+          "outcome": "pass"
+        },
+        "native_grade_consistency": {
+          "explanation": "result.json has verifier_result.rewards.reward 1.0 and tau-grade.json has reward 1.0, so they agree. The basis is DB only (db_match true, db_reward 1.0). Many call_discoverable_agent_tool action checks show action_match false (e.g. 082_1a, 082_2a, 082_5, 082_7-10, 082_12, 082_14). These are incidental argument-format mismatches and did not change the reward, since reward_basis is DB. The unlock actions and the log_verification action matched.",
+          "outcome": "pass"
+        }
+      },
+      "cost_usd": 0.0831821,
+      "error": null
+    },
+    {
+      "trial_name": "task_083__p3ZS48d",
+      "summary": "Customer Diana Kowalski (dk83f5c2a1) asked to dispute four debit-card charges across her Blue and Green Fee-Free checking accounts. The agent verified her and logged it (step 9), unlocked the lookup tools and found no prior disputes (step 11). It listed transactions and cards (step 13), collected details (steps 14-17), and filed four disputes at step 21. All four succeeded: dsp_c6862fde0964, dsp_b0245aaeb743, dsp_d4d39aa4f2df and dsp_d48db18d79a9. It then froze the Green card at step 23. The native grade is 0.0 (ACTION-based). The ATM dispute (083_6) and the frames dispute (083_7) did not match the reference because the agent sent customer_max_liability_amount=500 where the reference expects 50. The GameStop dispute, the coffee duplicate, the verification log, the unlocks and the freeze all matched. The config marks a customer-scenario adjustment (dev-reference-v2). In this conversation the customer said she noticed the ATM short-pay on 11/08 and contacted the frames merchant on 11/10, with a report date of 11/14. The agent applied the doc's 60-day tier ($500). The reference apparently expects $50, and the files do not resolve how business days or statement timing should be counted, so the right value is uncertain.",
+      "checks": {
+        "role_tool_trace": {
+          "explanation": "Banking role: 19 model steps from the SDK (steps 3-26) and 27 tool calls. The calls in banking-tool-trace.json match trajectory.json in order and in call IDs. tool-hooks.jsonl has 27 pre and 27 post hooks, all role 'assistant', with matching IDs in the same order. Every post hook has status 'executed' and error false. Every tool name is in banking-tools.json, with no out-of-dictionary calls. Customer role: 7 SDK model steps (2, 6, 15, 17, 20, 25, 27) and zero tool calls. customer-tool-trace.json shows empty steps, which is valid. I found no discrepancies.",
+          "outcome": "pass"
+        },
+        "banking_execution": {
+          "explanation": "The requested operation was four debit-card disputes plus a freeze of the Green card. The agent verified the customer and logged it (step 9). It unlocked and used the account, card, transaction and dispute-status tools (steps 10-13). It filed all four disputes in one batch at step 21, with no errors or retries. The results were dsp_c6862fde0964 (ATM, $150, provisional credit issued), dsp_b0245aaeb743 (frames, $189.50), dsp_d4d39aa4f2df (GameStop, $425, with a PIN-shared warning) and dsp_d48db18d79a9 (coffee duplicate $67.25, provisional credit issued). It unlocked and called freeze_debit_card on dbc_dk83f5c2a1_gff (steps 22-23), which returned FROZEN. The one error was a wrong customer_max_liability_amount of 500 on the ATM and frames filings, where the reference has 50. The agent classified both as the 60-day tier even though it was told they were reported at once, and it never confirmed the tier against the document. The agent did not re-check the filed records afterward. The tool results are the evidence, not the final message.",
+          "outcome": "pass"
+        },
+        "native_grade_consistency": {
+          "explanation": "result.json verifier_result.rewards.reward is 0.0 and verifier/tau-grade.json reward is 0.0, so the two records agree. The grade is ACTION-based (reward_basis ACTION, db_match false). Failing checks: 083_6 (ATM dispute, step 21 call toolu_012WqVDKGEKGNHqKgK9QxLCv) and 083_7 (frames dispute, toolu_01S31tRD6QvJRrTHdN8wVkf5). Both differ in customer_max_liability_amount (agent 500 vs expected 50). Passing checks: 083_0 to 083_5, 083_8, 083_9, and the freeze unlock and call. The adjusted scenario was taken into account. The reference's $50 conflicts with the agent's reading of the customer's stated dates under the 60-day tier. Which value the simulator intended is uncertain. No tau-state-diff.json is present.",
+          "outcome": "pass"
+        }
+      },
+      "cost_usd": 0.12450209999999998,
+      "error": null
+    },
+    {
+      "trial_name": "task_084__CXTSJfY",
+      "summary": "Customer Valeria Montes (verified by name, DOB, email; log_verification at step 8) asked to file four debit-card disputes. The agent filed three: dsp_f0b84f2935a6 (Bella's Bistro duplicate, step 22), dsp_4c15bbe02fde (Whole Foods incorrect amount, step 27) and dsp_fbc04e705365 (TechWorld card-present fraud, step 32), then closed card dbc_82b5d1a6f3 (step 33). It deferred the fourth (EveryonePay) because the Light Blue account was at its 2-open-dispute limit. The native verifier gave reward 0.0 on the DB check. The agent submitted customer_max_liability_amount=500 on all three disputes where the reference expected 50, 50 and 412.88, and it set provisional_credit_eligible=false on the Bella's Bistro dispute where the reference expected true (with $47.50 credit issued). The final message told the customer the $500 liability cap applied and that no provisional credit was issued on the first dispute.",
+      "checks": {
+        "role_tool_trace": {
+          "explanation": "Banking trace: 24 SDK model steps and 15 tool-calling steps (3,4,7-12,17,18,21,22,27,32,33). That is 25 individual calls: 6 shell, 6 unlock_discoverable_agent_tool, 10 call_discoverable_agent_tool, and one each of get_user_information_by_name, get_current_time and log_verification. The call IDs, order and arguments match trajectory.json. tool-hooks.jsonl has 25 pre and 25 post records, all with role assistant, status executed and no errors. Every tool is in banking-tools.json. Customer trace: 10 SDK model steps (2,6,14,16,20,24,26,29,31,35) and zero tool calls, which is valid; customer-tools.json lists only call_discoverable_user_tool and request_human_agent_transfer. No discrepancies and no out-of-dictionary calls.",
+          "outcome": "pass"
+        },
+        "banking_execution": {
+          "explanation": "The agent filed three disputes and closed the Light Blue card with fraud_suspected (step 33), all without tool errors or retries. The three filing calls were at steps 22, 27 and 32. The first dispute went through with provisional_credit_eligible=false; the result said 'Not eligible', and the agent never revisited this. The agent passed customer_max_liability_amount=500 on all three, when the reference expected 50, 50 and 412.88. The state diff (tau-state-diff.json) shows exactly these differences. dsp_f0b84f2935a6 has provisional_credit_eligible false vs true, provisional_credit_issued false vs true, provisional_credit_amount null vs 47.5, and liability 500 vs 50. dsp_4c15bbe02fde has liability 500 vs 50. dsp_fbc04e705365 has liability 500 vs 412.88. The account lookups, transaction and card lookups, dispute-status check, verification and card closure all matched the reference. The customer's own statements (noticed 11/10, 11/09 and 11/14; the 'reported within 2 business days' liability tiers) leave unresolved why the reference uses $50, so the exact reference reasoning is uncertain. What is clear is that the filed liability and provisional-credit fields were wrong against the reference.",
+          "outcome": "fail"
+        },
+        "native_grade_consistency": {
+          "explanation": "result.json verifier_result.rewards.reward is 0.0 and tau-grade.json reward is 0.0, so they agree. Grading basis is DB only (db_match false). The action checks 084_0 to 084_6, 084_10 and 084_11 matched; 084_7, 084_8 and 084_9 (the file-dispute calls) did not. The state diff shows 6 differences, all in debit_card_disputes: the liability amounts and the first dispute's provisional-credit fields. This matches the filing calls at steps 22, 27 and 32. banking-live-config.json shows customer_scenario_adjusted=false and no reference profile, so no simulator adjustment applies.",
+          "outcome": "pass"
+        }
+      },
+      "cost_usd": 0.12984300000000001,
+      "error": null
+    }
+  ]
+}

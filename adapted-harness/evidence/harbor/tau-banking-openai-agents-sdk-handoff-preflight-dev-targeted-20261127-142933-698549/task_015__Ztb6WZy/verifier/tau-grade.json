@@ -1,0 +1,49 @@
+{
+  "reward": 1.0,
+  "db_check": {
+    "db_match": true,
+    "db_reward": 1.0
+  },
+  "env_assertions": [],
+  "action_checks": [
+    {
+      "action": {
+        "action_id": "015_0",
+        "requestor": "assistant",
+        "name": "give_discoverable_user_tool",
+        "arguments": {
+          "discoverable_tool_name": "get_referral_link"
+        }
+      },
+      "action_match": false,
+      "action_reward": 0.0,
+      "tool_type": "generic"
+    },
+    {
+      "action": {
+        "action_id": "015_1",
+        "requestor": "user",
+        "name": "call_discoverable_user_tool",
+        "arguments": {
+          "discoverable_tool_name": "get_referral_link",
+          "arguments": "{\"user_id\": \"890389b165\", \"card_name\": \"Platinum Rewards Card\"}"
+        }
+      },
+      "action_match": true,
+      "action_reward": 1.0,
+      "tool_type": "write"
+    }
+  ],
+  "reward_basis": [
+    "DB"
+  ],
+  "reward_breakdown": {
+    "DB": 1.0
+  },
+  "info": {
+    "env": null,
+    "nl": null,
+    "communicate": null,
+    "action": null
+  }
+}

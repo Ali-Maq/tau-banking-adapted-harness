@@ -1,0 +1,24 @@
+{
+  "results": [
+    {
+      "trial_name": "task_014__5YZn7S8",
+      "summary": "Customer (step 2) asked for a referral link for a mailed Crypto-Cash Back card offer ($100 per referral spending $500 in 2 months). The agent grepped the KB (steps 3-9, 12-15), found no such program, refused twice (steps 10, 16), and after the customer asked for a human (step 17) read the transfer-reason doc (step 19) and called transfer_to_human_agents at step 20 with reason customer_demands_after_unavailable_offer_refusal. The native verifier expected reason unconfirmed_external_communication (a Tier 2 code that the same doc lists for this exact scenario), so the ACTION check failed and reward is 0.0 even though the DB check matched. The agent's only error was choosing a different reason code from the Tier 1 list.",
+      "checks": {
+        "role_tool_trace": {
+          "explanation": "Banking role: model_step_ids [3-10,12-16,18-21], 14 tool calls (shell x13 at steps 3-9,12-15,18,19; transfer_to_human_agents at step 20). banking-tool-trace.json has 14 steps matching the trajectory call IDs in order. tool-hooks.jsonl has 28 lines, a pre and post hook for each of the 14 call IDs (e.g. toolu_01HHQGi8LXpJQgDaG99rbXHx), all role assistant, status executed, no errors. All tools (shell, transfer_to_human_agents) are in banking-tools.json. Customer role: model steps [2,11,17,22] from openai-agents-sdk/0.26.0, 0 tool calls, an empty steps list, and no hooks. Zero calls is valid. No discrepancies or out-of-dictionary calls.",
+          "outcome": "pass"
+        },
+        "banking_execution": {
+          "explanation": "The request was a referral link for an unverifiable Crypto-Cash Back offer. KB searches (steps 3-9, 12-15) found no such program, and the agent correctly withheld a link (steps 10, 16) with no retries or tool errors. The only state-changing action was the transfer at step 20, which returned 'Transfer successful (reason: customer_demands_after_unavailable_offer_refusal)'. The reason-code doc the agent read at step 19 lists unconfirmed_external_communication for a customer who cites a letter, email or flyer that cannot be found in the KB. That is the Tier 2 code the grader expected (action 014_0). The agent picked the Tier 1 customer_demands_after_unavailable_offer_refusal code instead, so the required action was incorrect.",
+          "outcome": "fail"
+        },
+        "native_grade_consistency": {
+          "explanation": "result.json verifier_result.rewards.reward is 0.0 and tau-grade.json reward is 0.0, so they agree. reward_basis is [ACTION]. Action check 014_0 (transfer_to_human_agents, compare_args [reason], expected unconfirmed_external_communication) has action_match false and reward 0.0. This matches the step 20 call, whose reason differs. db_check db_match is true (db_reward 1.0) and env_assertions are empty, so the ACTION mismatch alone drove the failure.",
+          "outcome": "pass"
+        }
+      },
+      "cost_usd": 0.08285259999999998,
+      "error": null
+    }
+  ]
+}

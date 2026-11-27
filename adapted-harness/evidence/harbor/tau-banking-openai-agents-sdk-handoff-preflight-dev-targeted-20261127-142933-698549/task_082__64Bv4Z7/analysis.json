@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_082__64Bv4Z7",
+  "summary": "Marcus Chen asked for four debit-card disputes: two on the Blue card ending 4827 and two on the Green card ending 7391 (unauthorized charges, an ATM error, a cancelled subscription). The agent read the internal docs, verified him by name, DOB and email, and logged the verification (step 8). It listed accounts, cards and transactions (steps 10-11) and found no existing disputes. After he gave details, it filed four disputes (step 22), closed both cards (step 24) and ordered a standard-shipping classic replacement Blue card (step 25). The native verifier recorded reward 1.0 with db_match true. The live config notes an adjusted customer scenario and the dev-reference-v2 profile, and this conversation was evaluated as it ran.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "The banking role shows 30 tool calls (20 model steps) and the customer role shows 0 tool calls (6 model steps: 2,6,13,15,21,27). The customer-tool-trace has empty steps, which is valid. The 30 call IDs in banking-tool-trace, trajectory.json and tool-hooks.jsonl match in order. Each has one pre and one post hook, every hook has role=assistant, and none has an error. All tool names are in banking-tools.json. No calls fall outside a role's dictionary.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "The agent did log_verification at step 8 and unlocked and used account, card and transaction lookups at steps 9-11. At step 22 it filed four disputes: dsp_10e20efddf60 ($347.50, card-present fraud, credit issued), dsp_d3627614b43e (FitLife $89.99, no provisional credit as the customer asked), dsp_ce4ea4d90d11 (ATM $100, credit issued) and dsp_cb48b0f7af2d ($523.17, card-not-present fraud, credit issued). At step 24 it closed the Blue card as lost and the Green card as fraud suspected, and at step 25 it ordered the Blue replacement (dcord_96780e464cfa). All tool results succeeded, with no errors or retries. No separate post-action re-check of the database was made, but the tool outputs show the changes.",
+      "outcome": "pass"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json has verifier_result.rewards.reward 1.0 and tau-grade.json has reward 1.0, so they agree. The basis is DB only (db_match true, db_reward 1.0). Many call_discoverable_agent_tool action checks show action_match false (e.g. 082_1a, 082_2a, 082_5, 082_7-10, 082_12, 082_14). These are incidental argument-format mismatches and did not change the reward, since reward_basis is DB. The unlock actions and the log_verification action matched.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.0831821
+}

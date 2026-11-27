@@ -1,0 +1,56 @@
+{
+  "reward_basis": [
+    "DB"
+  ],
+  "banking_db_match": false,
+  "customer_db_match": false,
+  "difference_count": 4,
+  "differences": [
+    {
+      "change": "dictionary_item_removed",
+      "path": [
+        "cash_back_disputes",
+        "data",
+        "dsp_f7619ed9476f"
+      ],
+      "expected": {
+        "status": "RESOLVED",
+        "transaction_id": "txn_b7e2d4c5f506"
+      }
+    },
+    {
+      "change": "dictionary_item_removed",
+      "path": [
+        "user_discoverable_tool_calls",
+        "data",
+        "cca92476fb61d9e8"
+      ],
+      "expected": {
+        "status": "CALLED",
+        "tool_name": "submit_cash_back_dispute_0589"
+      }
+    },
+    {
+      "change": "values_changed",
+      "path": [
+        "credit_card_transaction_history",
+        "data",
+        "txn_a8f1c2d3e411",
+        "rewards_earned"
+      ],
+      "expected": "1500 points",
+      "actual": "1499 points"
+    },
+    {
+      "change": "values_changed",
+      "path": [
+        "credit_card_transaction_history",
+        "data",
+        "txn_b7e2d4c5f506",
+        "rewards_earned"
+      ],
+      "expected": "1020 points",
+      "actual": "2550 points"
+    }
+  ]
+}

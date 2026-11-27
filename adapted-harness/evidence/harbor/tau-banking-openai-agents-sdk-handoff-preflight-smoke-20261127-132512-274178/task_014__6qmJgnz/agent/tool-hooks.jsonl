@@ -1,0 +1,12 @@
+{"phase": "pre", "call_id": "toolu_01CWmUfq3hc7zHn7MnZGmRRN", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:25:19.673585"}
+{"phase": "post", "call_id": "toolu_01CWmUfq3hc7zHn7MnZGmRRN", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:25:20.021369", "status": "executed", "error": false, "elapsed_ms": 346.543}
+{"phase": "pre", "call_id": "toolu_01VjbuFxvP35ofsFq6VQQSrm", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:25:21.255334"}
+{"phase": "post", "call_id": "toolu_01VjbuFxvP35ofsFq6VQQSrm", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:25:21.569337", "status": "executed", "error": false, "elapsed_ms": 313.784}
+{"phase": "pre", "call_id": "toolu_01EBabXcwyBvCPdbtAPgecDp", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:25:22.572568"}
+{"phase": "post", "call_id": "toolu_01EBabXcwyBvCPdbtAPgecDp", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:25:22.866437", "status": "executed", "error": false, "elapsed_ms": 293.15}
+{"phase": "pre", "call_id": "toolu_01FRzqLrNWvL5HRv4jVgnG1P", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:25:25.025601"}
+{"phase": "post", "call_id": "toolu_01FRzqLrNWvL5HRv4jVgnG1P", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:25:25.377064", "status": "executed", "error": false, "elapsed_ms": 351.026}
+{"phase": "pre", "call_id": "toolu_01DzufDKcBnajE8AqonPQKv5", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:25:31.522948"}
+{"phase": "post", "call_id": "toolu_01DzufDKcBnajE8AqonPQKv5", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:25:31.853239", "status": "executed", "error": false, "elapsed_ms": 330.039}
+{"phase": "pre", "call_id": "toolu_01Bh3SHCSmit6Wq42iUe83aS", "tool": "transfer_to_human_agents", "role": "assistant", "timestamp": "2026-11-27T13:25:47.031269"}
+{"phase": "post", "call_id": "toolu_01Bh3SHCSmit6Wq42iUe83aS", "tool": "transfer_to_human_agents", "role": "assistant", "timestamp": "2026-11-27T13:25:47.031486", "status": "executed", "error": false, "elapsed_ms": 0.064}

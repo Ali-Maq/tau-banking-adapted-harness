@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_016__vDgXSHf",
+  "summary": "A customer (Oluwaseun Adeyemi) complained that a referral bonus for a friend's credit card had not been paid. The banking agent read the KB (steps 3-4), verified identity via get_user_information_by_name (step 7), got the time (step 8), then called log_verification and get_referrals_by_user in step 9. It reported the most recent referral as a Silver Rewards Card referral with status IN_PROGRESS and cited the $750-in-60-days rule (steps 12-13). The simulated customer then called submit_transaction for $750 at Best Buy on the friend's card (step 14, txn_758bc1b7306a). The agent re-checked referrals (step 16), saw the status unchanged, and made no further writes, declining to give a timeline (steps 18, 20). The native verifier gave reward 1.0, with the DB and both action checks matching.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "The banking role has 10 tool calls in trace steps 3,4,7,8,9(x2),12,16(x2),17. These are shell x5, get_user_information_by_name, get_current_time, log_verification and get_referrals_by_user x2. The customer role has 1 call, submit_transaction (toolu_01P4U7HAMtZy7cJxBgXgzcci, step 14). Call IDs and order match trajectory.json. Both traces list SDK model_step_ids (banking 13, customer 7). tool-hooks.jsonl has 11 pre/post pairs with executed status and no errors, and the roles match: 10 assistant, 1 user. Every tool is in its role dictionary. banking-tools.json has shell, get_current_time, log_verification and others. customer-tools.json has submit_transaction and apply_for_credit_card. No out-of-dictionary calls. Arguments and responses are preserved in the traces.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "The task was a referral-bonus inquiry. Identity was verified (step 7 lookup, step 9 log_verification succeeded). get_referrals_by_user (step 9) showed the latest referral as Silver Rewards Card, IN_PROGRESS. The customer's $750 Best Buy purchase succeeded in step 14. The agent re-checked in step 16 and found the status unchanged. It correctly made no unauthorized database change and did not claim the bonus was granted. There were no errors or retries. The native verifier matched log_verification (016_0) and submit_transaction (016_1), and the DB hash matched.",
+      "outcome": "pass"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 1.0, and verifier/tau-grade.json reward is 1.0. The two records agree. The reward basis is DB. db_match is true with db_reward 1.0. Both action_checks (016_0 log_verification by the assistant and 016_1 submit_transaction by the user) have action_match true. Both match the traced calls in step 9 and step 14.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.07322
+}

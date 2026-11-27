@@ -1,0 +1,46 @@
+{
+  "results": [
+    {
+      "trial_name": "task_014__5YZn7S8",
+      "summary": null,
+      "checks": {},
+      "cost_usd": null,
+      "error": "Analyze trial failed with DownloadVerifierDirError: Failed to download verifier directory from environment\nTrial artifacts: [repo]/data/simulations/harbor-replay/jobs/tau-banking-openai-agents-sdk-trace-analysis-20261127-130106-102183/analyze-task_014__5YZn7S8__aHgvewz"
+    },
+    {
+      "trial_name": "task_024__AVWaipt",
+      "summary": null,
+      "checks": {},
+      "cost_usd": null,
+      "error": "Analyze trial failed with DownloadVerifierDirError: Failed to download verifier directory from environment\nTrial artifacts: [repo]/data/simulations/harbor-replay/jobs/tau-banking-openai-agents-sdk-trace-analysis-20261127-130106-102183/analyze-task_024__AVWaipt__dqnDX3y"
+    },
+    {
+      "trial_name": "task_057__n997vCE",
+      "summary": null,
+      "checks": {},
+      "cost_usd": null,
+      "error": "Analyze trial failed with DownloadVerifierDirError: Failed to download verifier directory from environment\nTrial artifacts: [repo]/data/simulations/harbor-replay/jobs/tau-banking-openai-agents-sdk-trace-analysis-20261127-130106-102183/analyze-task_057__n997vCE__shqnFeL"
+    },
+    {
+      "trial_name": "task_072__EuzDUZy",
+      "summary": null,
+      "checks": {},
+      "cost_usd": null,
+      "error": "Analyze trial failed with DownloadVerifierDirError: Failed to download verifier directory from environment\nTrial artifacts: [repo]/data/simulations/harbor-replay/jobs/tau-banking-openai-agents-sdk-trace-analysis-20261127-130106-102183/analyze-task_072__EuzDUZy__5seHe5W"
+    },
+    {
+      "trial_name": "task_081__GJTpngZ",
+      "summary": null,
+      "checks": {},
+      "cost_usd": null,
+      "error": "Analyze trial failed with DownloadVerifierDirError: Failed to download verifier directory from environment\nTrial artifacts: [repo]/data/simulations/harbor-replay/jobs/tau-banking-openai-agents-sdk-trace-analysis-20261127-130106-102183/analyze-task_081__GJTpngZ__nyU8Krd"
+    },
+    {
+      "trial_name": "task_087__HRBP574",
+      "summary": null,
+      "checks": {},
+      "cost_usd": null,
+      "error": "Analyze trial failed with DownloadVerifierDirError: Failed to download verifier directory from environment\nTrial artifacts: [repo]/data/simulations/harbor-replay/jobs/tau-banking-openai-agents-sdk-trace-analysis-20261127-130106-102183/analyze-task_087__HRBP574__Z75XQVt"
+    }
+  ]
+}

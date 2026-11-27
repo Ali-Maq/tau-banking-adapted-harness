@@ -10,7 +10,7 @@ The exercise in [PACK.md](PACK.md) asks whether an agent can find the right bank
 | First full Harbor Dev run | 12/24 | OpenAI Agents SDK with Sonnet 5.5 and the handoff preflight policy |
 | First targeted Harbor rerun | 4/12 | Rerun of the 12 failures, with a separate verifier replay to recover one grading error |
 | Remaining eight Dev cases | 8/8 | Latest passing attempts across three targeted jobs after scenario, prompt, and reference corrections |
-| Tool dispatch follow-up for `066` | 1/1 | 36 calls with no tool errors after the prompt made the unlock and dispatch sequence explicit |
+| Tool dispatch follow-up for `066` | 1/1 | 36 calls with no tool errors. The native role and tool trace audit passed. |
 
 The 8/8 is a repair check on cases selected from observed failures. It combines attempts from three revisions. A clean 24-task run on the final branch is pending. The saved baseline uses the original fixtures. The historical frozen TEST run scored 20/37 on an earlier configuration.
 

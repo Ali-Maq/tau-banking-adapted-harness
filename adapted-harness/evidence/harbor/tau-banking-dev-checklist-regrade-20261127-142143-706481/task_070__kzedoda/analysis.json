@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_070__kzedoda",
+  "summary": "A digital-marketing-agency owner (Yuki Nakamura) asked for a single business checking account with $0 overdraft fees, at least $15/month ATM rebates, minimum balance under $10k and APY of at least 1%. The agent narrowed it to Sky Blue and Lime Green. Sky Blue needs the company to be within 4 years of formation. The customer repeatedly said they didn't know the formation date (steps 12, 16), so the agent recommended Lime Green (step 18). After verification (log_verification, step 21) and account lookup (steps 22-23), the agent opened business_checking / 'Lime Green Account' (call toolu_01FHNv23b45ZZoFEZgSTKDWh, step 27), creating account 6c3fa36f3b7b4a75. The native verifier gave reward 0.0 because the reference expected a 'Sky Blue' account. The customer's visible statements never confirmed Sky Blue eligibility, so the agent's choice conflicts with the reference outcome. Whether the reference's Sky Blue choice is justified by hidden customer facts is unresolved in the files.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "Banking role: 19 tool calls (shell, get_current_time, get_user_information_by_name, log_verification, unlock/call_discoverable_agent_tool), all in banking-tools.json. banking-tool-trace.json has 22 SDK model steps and its 19 call IDs match trajectory.json in order. tool-hooks.jsonl has 38 records, a pre and a post (status executed, no errors) for each of the 19 calls, and post order matches the trajectory. Customer role: 0 tool calls (customer-tool-trace.json steps empty, valid), with 6 SDK model steps (2,6,12,16,19,29) matching the user turns. No out-of-dictionary calls found.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "Requested operation: open one business checking account matching the customer's criteria. The agent verified the user (step 20 lookup, step 21 log_verification, matching action checks 070_0 to 070_3). It unlocked and called get_all_user_accounts (steps 22-23), which showed one open personal checking account. It then unlocked open_bank_account_4821 (step 25) and called it with account_class 'Lime Green Account' (step 27). That succeeded with no error or retry, creating account 6c3fa36f3b7b4a75. The agent ran no post-open check. The reference expected account_class 'Sky Blue' (action 070_4 mismatch). Sky Blue was the other account that fit the stated criteria, but it requires the company to be within 4 years of formation, which the customer never confirmed. The agent opened the wrong account class relative to the reference. Whether the customer's hidden facts support Sky Blue is not shown in the files.",
+      "outcome": "fail"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 0.0 and verifier/tau-grade.json reward is 0.0, so they agree. The grade is DB-based (reward_basis DB, db_match false). tau-state-diff.json shows two differences: an added account 6c3fa36f3b7b4a75 (Lime Green Account, business_checking, OPEN) and the expected 3befd297b57bc9c1 (Sky Blue, business_checking, OPEN) missing. Action checks 070_0 to 070_3 matched and only 070_4 (account_class) failed. banking-live-config.json shows customer_scenario_adjusted false, so no simulator adjustment applies.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.0960471
+}

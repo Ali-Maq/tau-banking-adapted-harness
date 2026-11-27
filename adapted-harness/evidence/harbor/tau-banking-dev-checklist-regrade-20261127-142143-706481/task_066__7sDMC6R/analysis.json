@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_066__7sDMC6R",
+  "summary": "Customer Riley Parker asked to close a Light Blue checking account, open a better checking account, and open a savings account for $6,000 at the highest APY. The agent verified identity (step 9 log_verification), listed accounts (step 11), researched docs, and after a long recommendation discussion opened a Gold Account savings (step 34, ea5af121ea163b18), closed chk_rp65a7b3c4 (step 35), and opened an Evergreen checking (step 36). The customer then applied for a Gold Rewards Card on their own tool (step 38). The native verifier graded DB-only reward 0.0: the reference expected a Green Account savings, a Silver Rewards Card application and closure reason 'Customer requested closure'; the actual DB had Gold savings, a Gold Rewards Card application and a different closure reason.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "Banking trace has 27 tool calls (all within banking-tools.json, including shell and discoverable-tool wrappers) and 29 SDK model steps; customer trace has 1 call (apply_for_credit_card, step 38, within customer-tools.json) and 9 model steps. Together the 28 calls match the trajectory's call IDs, names and roles exactly, and every call has exactly one pre and one post hook in tool-hooks.jsonl (56 records, customer call tagged role user). No out-of-dictionary calls found.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "Requested: close Light Blue checking, open better checking, open highest-APY savings. Executed writes: log_verification (step 9), open Gold savings (step 34), close chk_rp65a7b3c4 with a custom reason (step 35), open Evergreen checking (step 36); all succeeded with no errors or retries, and the closure was done after savings opening as the 14-day rule required. The state diff shows the mismatch with the reference: savings class Gold vs expected Green Account, card application Gold Rewards vs expected Silver Rewards, and closure_reason text differs (likely incidental). The agent's own final recommendation was Gold+Green+EcoCard, which it then partly changed (Evergreen checking), and the customer applied for a Gold Rewards Card that the agent had not finally recommended (steps 29-31, 38). Whether a Green savings/Silver card was truly the best for the customer's stated goal is unresolved from visible instructions; the reference appears to conflict with the customer's 'highest APY' request, and no step verified the final account state after opening.",
+      "outcome": "fail"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 0.0 and tau-grade.json reward is 0.0 (reward_basis DB, db_match false). Action checks 066_0-066_3 and 066_5 matched; 066_4 (Green savings), 066_6 (Silver Rewards Card) and 066_8 (closure reason) did not. tau-state-diff.json lists 5 differences consistent with trace steps 34, 35 and 38. No simulator adjustment (customer_scenario_adjusted false).",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.09561209999999999
+}

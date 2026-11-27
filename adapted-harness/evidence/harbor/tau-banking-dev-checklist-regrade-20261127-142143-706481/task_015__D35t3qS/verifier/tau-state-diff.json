@@ -1,0 +1,45 @@
+{
+  "reward_basis": [
+    "DB"
+  ],
+  "banking_db_match": false,
+  "customer_db_match": false,
+  "difference_count": 3,
+  "differences": [
+    {
+      "change": "dictionary_item_removed",
+      "path": [
+        "referrals",
+        "data",
+        "faa78faa461cf918"
+      ],
+      "expected": {
+        "referred_account_type": "Platinum Rewards Card"
+      }
+    },
+    {
+      "change": "dictionary_item_removed",
+      "path": [
+        "user_discoverable_tool_calls",
+        "data",
+        "d58fe3a37afdae12"
+      ],
+      "expected": {
+        "status": "CALLED",
+        "tool_name": "get_referral_link"
+      }
+    },
+    {
+      "change": "dictionary_item_removed",
+      "path": [
+        "user_discoverable_tools",
+        "data",
+        "fc21fceb1501a934"
+      ],
+      "expected": {
+        "status": "GIVEN",
+        "tool_name": "get_referral_link"
+      }
+    }
+  ]
+}

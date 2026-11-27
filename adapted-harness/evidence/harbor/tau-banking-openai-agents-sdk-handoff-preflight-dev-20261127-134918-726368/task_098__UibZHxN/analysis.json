@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_098__UibZHxN",
+  "summary": "Customer Park Joon-ho (pj94k7x3m2) asked which account to refer a roommate to for the best combined referral bonus (about $600 first deposit). The banking agent searched the KB, verified identity via get_user_information_by_name (step 7), fetched time and referrals (step 8), and called log_verification (step 9, call toolu_01DnSFJ4...). It unlocked and called get_all_user_accounts_by_user_id_3847 (steps 10-11), then checked eligibility and the address and new-customer conditions with the customer (steps 15-16). It recommended the Blue Account at $65 combined (step 18). The customer then called submit_referral for Blue Account (step 19), which returned referral 5f230becda28c604. The native grader matched all three expected actions and the DB, with reward 1.0.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "Banking role: 14 tool calls across steps 3,4(x2),7,8(x2),9(x2),10,11,12,13,14,17. Customer role: 1 call (submit_referral, step 19, toolu_01LXJfeXnRjBHAs5CnR3Rxdk). The IDs and names match trajectory.json. Both roles list SDK model steps (banking 3-5,7-15,17-18; customer 2,6,16,19,20). tool-hooks.jsonl has 15 pre/post pairs: 14 assistant and 1 user, all status executed and error false, in the same order. All banking tools (shell, get_user_information_by_name, get_current_time, get_referrals_by_user, log_verification, unlock/call_discoverable_agent_tool) are in banking-tools.json. submit_referral is in customer-tools.json. I found no out-of-dictionary calls. The traces keep the original arguments and responses.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "The request was to pick the best-combined-bonus account and submit the referral. The agent verified the customer using the name lookup (step 7) and logged it with log_verification (step 9). It read the referral history with get_referrals_by_user (step 8) and the accounts at steps 10-11. It confirmed the different-address and new-customer conditions at step 16. It read the KB docs for the checking accounts and recommended the Blue Account at $65 combined. The customer's submit_referral (step 19) executed without error or retry and returned a new NO_PROGRESS referral for Blue Account. The verifier's action checks 098_0, 098_1 and 098_2 all matched and db_match was true. This relies on the verifier's DB match, not on the final message.",
+      "outcome": "pass"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 1.0 and verifier/tau-grade.json reward is 1.0. The two agree. The reward basis is DB only. db_check has db_match true and db_reward 1.0. Action checks 098_0 (log_verification), 098_1 (get_referrals_by_user) and 098_2 (submit_referral, Blue Account) all matched. The trace shows each of them at steps 9, 8 and 19. There are no env assertions.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.0768628
+}

@@ -1,0 +1,54 @@
+{
+  "reward_basis": [
+    "DB"
+  ],
+  "banking_db_match": false,
+  "customer_db_match": false,
+  "difference_count": 2,
+  "differences": [
+    {
+      "change": "dictionary_item_added",
+      "path": [
+        "debit_card_disputes",
+        "data",
+        "dsp_1520c35c05b8"
+      ],
+      "actual": {
+        "card_action": "keep_active",
+        "card_in_possession": true,
+        "customer_max_liability_amount": 47.5,
+        "dispute_category": "duplicate_charge",
+        "disputed_amount": 47.5,
+        "pin_compromised": "no",
+        "provisional_credit_amount": null,
+        "provisional_credit_eligible": false,
+        "provisional_credit_issued": false,
+        "status": "OPEN",
+        "transaction_id": "btxn_d7f2a98c1b34",
+        "transaction_type": "pin_purchase"
+      }
+    },
+    {
+      "change": "dictionary_item_removed",
+      "path": [
+        "debit_card_disputes",
+        "data",
+        "dsp_f0b84f2935a6"
+      ],
+      "expected": {
+        "card_action": "keep_active",
+        "card_in_possession": true,
+        "customer_max_liability_amount": 50.0,
+        "dispute_category": "duplicate_charge",
+        "disputed_amount": 47.5,
+        "pin_compromised": "no",
+        "provisional_credit_amount": 47.5,
+        "provisional_credit_eligible": true,
+        "provisional_credit_issued": true,
+        "status": "OPEN",
+        "transaction_id": "btxn_e8c3b09d2c45",
+        "transaction_type": "pin_purchase"
+      }
+    }
+  ]
+}

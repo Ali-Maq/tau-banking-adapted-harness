@@ -1,0 +1,36 @@
+{
+  "reward_basis": [
+    "DB"
+  ],
+  "banking_db_match": false,
+  "customer_db_match": false,
+  "difference_count": 2,
+  "differences": [
+    {
+      "change": "dictionary_item_added",
+      "path": [
+        "accounts",
+        "data",
+        "6c3fa36f3b7b4a75"
+      ],
+      "actual": {
+        "account_class": "Lime Green Account",
+        "account_type": "business_checking",
+        "status": "OPEN"
+      }
+    },
+    {
+      "change": "dictionary_item_removed",
+      "path": [
+        "accounts",
+        "data",
+        "3befd297b57bc9c1"
+      ],
+      "expected": {
+        "account_class": "Sky Blue",
+        "account_type": "business_checking",
+        "status": "OPEN"
+      }
+    }
+  ]
+}

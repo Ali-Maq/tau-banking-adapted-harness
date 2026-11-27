@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_026__hciaPvF",
+  "summary": "Customer Amara Okonkwo (verified by name+DOB+phone, step 4-7) reported cash back discrepancies. The agent logged verification, reviewed 26 transactions and docs, and found three Business Silver shortfalls (e403 JetBlue, e410 Southwest, e411 Zoom). After the customer agreed (step 12) the three disputes were submitted (step 15, all RESOLVED) and the agent updated rewards to 6300/3800/1499 points (step 18). The native verifier gave reward 0.0 (DB mismatch): the reference also expected a dispute and update for Silver-card txn_b7e2d4c5f506 (GitHub Enterprise, $255 Software, posted 2550 points, expected 1020, i.e. an over-credit the agent never flagged), and Zoom e411 expected 1500 points rather than the agent's 1499 (rounding).",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "Banking role: 18 tool calls across steps 5,6,7,8,9,10,13,17,18,19 (get_user_information_by_name, get_current_time, log_verification, account/transaction lookups, shell, give/unlock/call discoverable agent tools); customer role: 3 call_discoverable_user_tool calls at step 15. Both traces list SDK model steps (banking 14 model steps, customer 6). tool-hooks.jsonl has 42 records = 21 calls, each with pre and post hook (36 assistant-role, 6 user-role), all status executed, no errors. Call IDs and names match trajectory.json, all calls fall within the respective tool dictionaries, and no discrepancies were found.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "Executed: log_verification (step 7, matches reference), give_discoverable_user_tool for the dispute tool (step 13), customer disputes for e403, e410, e411 (step 15, all approved), unlock update tool (step 17), updates 6300/3800/1499 points (step 18), and a re-read (step 19) showing changes. No errors or retries. Missing/incorrect: the agent told the customer there were no Silver-card shortfalls (step 11) and ignored txn_b7e2d4c5f506 (GitHub Enterprise Software $255, 2550 points posted vs 1020 expected per reference), so no dispute or update for it; and it set Zoom e411 to 1499 where the reference expects 1500 points. Whether the 4% Silver software rate is the correct basis, or a stricter rounding rule, is only inferred from the reference, not stated explicitly in visible files.",
+      "outcome": "fail"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward = 0.0 and verifier/tau-grade.json reward = 0.0 (reward_basis DB, db_match false). tau-state-diff.json lists 4 differences: missing dispute dsp for txn_b7e2d4c5f506 and its user_discoverable_tool_calls entry, e411 rewards_earned expected 1500 vs actual 1499, and f506 rewards_earned expected 1020 vs actual 2550. Action checks failed for 026_3 (dispute f506), 026_8 (update f506 to 1020), 026_10 (e411 1500), plus 026_1, whose mismatch looks incidental (argument shape of give_discoverable_user_tool). banking-live-config shows no simulator adjustment or revised reference profile.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.0951777
+}

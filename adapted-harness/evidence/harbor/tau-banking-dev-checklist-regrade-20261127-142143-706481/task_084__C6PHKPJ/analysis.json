@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_084__C6PHKPJ",
+  "summary": "Customer Valeria Montes (verified, step 7-8) asked to file several debit-card disputes. The agent filed Bella's Bistro duplicate (step 20, dsp_1520c35c05b8), Whole Foods incorrect amount (step 20, dsp_4c15bbe02fde), TechWorld card-present fraud with provisional credit (step 24, dsp_fbc04e705365), and closed the Light Blue card (step 28). Native reward is 0.0 (DB-graded, db_match false). The state diff shows two differences: the agent disputed btxn_d7f2a98c1b34 (the first-listed of two identical 11/06 $47.50 charges) with provisional_credit_eligible=false and max liability 47.5, while the reference disputed btxn_e8c3b09d2c45 (the later-listed, i.e. earlier) with provisional credit eligible/issued ($47.50) and max liability 50. The TechWorld dispute, card closure and Whole Foods dispute did not appear as differences.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "Banking role: 25 tool calls in banking-tool-trace.json, same ordered call IDs as agent/trajectory.json (shell 6, unlock 6, call_discoverable 10, get_user_information_by_name 1, get_current_time 1, log_verification 1), all in the banking tool dictionary; 21 SDK model steps recorded. Customer role: 0 tool calls (valid), 8 SDK model steps (2,6,14,16,19,22,26,30), empty customer-tool-trace. tool-hooks.jsonl has 25 pre and 25 post records, one pair per call ID, all role 'assistant', status executed, no errors. No discrepancies or out-of-dictionary calls found.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "Actions executed without errors, but the Bella's Bistro dispute was wrong. Step 11 transactions listed btxn_d7f2a98c1b34 first and btxn_e8c3b09d2c45 second (same date/amount); the agent said it would dispute 'the earlier' charge (step 18) but filed d7f2 (step 20, call toolu_01QKgrs5ZYtSA7iX16t3hw7T), the first-listed (more recent in reverse-chronological order) one. It also set provisional_credit_eligible=false, citing 'merchant not contacted'; the provisional-credit guideline the agent read (doc 032) lists duplicate_charge as a REQUIRED category with timely report, written statement and open account, so the reference expects eligible=true, credit issued, and liability 50. The agent's reading of 'not contacted merchant' as a bar conflicts with the reference. Customer-facing wording is otherwise consistent; the customer's instructions do not specify which of the two identical charges, so that part is ambiguous, but the provisional-credit outcome is not. No post-filing verification call was made.",
+      "outcome": "fail"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward = 0.0 and verifier/tau-grade.json reward = 0.0 (reward_basis DB, db_match false). Action checks showed many incidental argument-format mismatches for read calls, but tau-state-diff.json shows the grade driver: added dsp_1520c35c05b8 (btxn_d7f2a98c1b34, provisional_credit_eligible false, liability 47.5) and missing expected dsp_f0b84f2935a6 (btxn_e8c3b09d2c45, eligible/issued true, credit 47.5, liability 50). banking-live-config shows no simulator adjustment (customer_scenario_adjusted false).",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.13272130000000001
+}

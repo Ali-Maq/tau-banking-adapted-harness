@@ -1,0 +1,388 @@
+{
+  "id": "82cc6fa3-648f-4872-b032-5f48c9ea4dda",
+  "task_id": "task_014",
+  "start_time": "2026-11-27T11:59:59.474244",
+  "end_time": "2026-11-27T12:00:35.668701",
+  "duration": 36.18452370900195,
+  "termination_reason": "user_stop",
+  "language_context": {
+    "language": "en",
+    "mode": "text",
+    "cross_lingual": false,
+    "pack_revision": "voice-v2-entity-order-v5-schema3-textneutral-voiceclauses",
+    "pack_sha256": "6453ef2c2f06ca34fb0a4f90841780913a2f7af28b680a08be402190876e6435",
+    "domain_revision": "registry-v1",
+    "tasks_sha256": "de4e59f43c14774c1f8abfc02ab8c72d1ce5bc6d7f3ce8fbd1db13f650ac9a4c",
+    "metadata_sha256": "ac339cd3fdf93280c5a6cceacef29f6024cadbb5c45bca9e0cda792bf8d1ba56",
+    "scenario_mode": "pack",
+    "scenario_sha256": null,
+    "localization_map_sha256": null,
+    "localization_revision": null,
+    "runtime_rules_version": null,
+    "runtime_rules_sha256": null,
+    "task_selection": {
+      "task_set_name": null,
+      "task_split_name": "base",
+      "task_kwargs": {}
+    },
+    "task_sha256": "aa3e607b06e190ecf59cb3a3d05b4990e5be6e1dfa0ec16d59c72c8c7761f2c7",
+    "canonical_task_id": "task_014",
+    "agent_greeting": "Hi! How can I help you today?",
+    "agent_language_clause": "Respond in English using Latin script; keep all tool calls, arguments, and structured outputs in English exactly as specified.",
+    "speech_insert_events_per_minute": null,
+    "backchannel_level": null,
+    "backchannel_prompt_version": null,
+    "caller_gender": null,
+    "persona": {
+      "verbosity": "standard",
+      "interrupt_tendency": null,
+      "persona_id": "priya_patil",
+      "mode": "text",
+      "gender": "female",
+      "locale": "Maharashtra, India",
+      "variety": "English",
+      "language": "en",
+      "display_language": "English",
+      "gender_guidance": "You are a female customer (she/her).",
+      "pragmatics_clauses": [
+        "Short punchy sentences are natural to this variety. You often repeat what you already said to make sure it lands — 'Like I said, the order's been wrong twice now'.",
+        "When you open and get right to it, natural forms are 'Yeah, hi, so here's the problem', 'Okay, I've been waiting forever, I need this fixed today'. In this register you can skip small talk and state the issue immediately.",
+        "When you're not getting somewhere fast, asking for a supervisor or a timeline early is characteristic.",
+        "When you decline or push back, natural realizations are direct — 'No, that doesn't work for me', 'Nope, not doing that', 'That's not what I asked'. In this style the refusal is not softened.",
+        "When frustration builds, you become more insistent — 'Okay, like I literally just told you'. Then a direct ask — 'Can I just talk to someone who can actually fix this'. Even when annoyed your language stays coherent."
+      ],
+      "user_guidelines": "",
+      "mode_guidelines": "",
+      "agent_background_clause": "",
+      "language_directive": null,
+      "spellout_section": "",
+      "voice": null
+    },
+    "spelling_normalization_version": null,
+    "prompt_version": "language-runtime-v8",
+    "guideline_template_version": "language-guidelines-v4",
+    "assignment_version": "canonical-id-sha256-v1"
+  },
+  "mode": "half_duplex",
+  "trial": 0,
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?",
+      "timestamp": "2026-11-27T11:59:59.474343",
+      "turn_idx": 0,
+      "tool_calls": null
+    },
+    {
+      "role": "user",
+      "content": "Yeah, hi, so here's the problem. I got a letter in the mail about a referral program for the Crypto-Cash Back card. It says I get $100 for every person I refer who spends $500 in their first 2 months. How do I get a referral link so I can share it with friends?",
+      "timestamp": "2026-11-27T12:00:00.561344",
+      "turn_idx": 1,
+      "tool_calls": null
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "timestamp": "2026-11-27T12:00:01.330123",
+      "turn_idx": 2,
+      "tool_calls": [
+        {
+          "id": "toolu_013LaQzzZDfP2aTWQ2DEZk8s",
+          "name": "shell",
+          "arguments": {
+            "command": "grep -ril \"referral\" . | head -50; cat INDEX.md | head -100"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "id": "toolu_013LaQzzZDfP2aTWQ2DEZk8s",
+      "content": "./doc_business_credit_cards_silver_zoom_card_011.md\n./doc_business_checking_accounts_beige_012.md\n./doc_business_checking_accounts_navy_blue_001.md\n./doc_business_checking_accounts_lime_green_003.md\n./doc_checking_accounts_light_green_account_002.md\n./doc_checking_accounts_light_blue_account_007.md\n./doc_bank_accounts_bank_accounts__general__047.md\n./doc_checking_accounts_purple_account_011.md\n./doc_checking_accounts_evergreen_account_001.md\n./doc_credit_cards_credit_cards__general__002.md\n./doc_business_credit_cards_business_gold_rewards_card_010.md\n./doc_business_checking_accounts_true_blue_002.md\n./doc_credit_cards_credit_cards__general__009.md\n./doc_bank_accounts_bank_accounts__general__048.md\n./doc_credit_cards_platinum_rewards_card_008.md\n./doc_business_checking_accounts_world_blue_007.md\n./doc_checking_accounts_green_account__checking__001.md\n./doc_checking_accounts_dark_green_account_010.md\n./doc_business_credit_cards_business_bronze_rewards_card_011.md\n./doc_credit_cards_ecocard_011.md\n./doc_checking_accounts_blue_account_010.md\n./doc_business_checking_accounts_sky_blue_001.md\n./doc_checking_accounts_gold_years_account_010.md\n./doc_business_credit_cards_business_platinum_rewards_card_012.md\n./doc_business_credit_cards_green_rewards_card_010.md\n./doc_checking_accounts_green_fee-free_account_007.md\n./doc_credit_cards_silver_rewards_card_011.md\n./doc_business_credit_cards_business_silver_rewards_card_013.md\n./doc_business_checking_accounts_sky_blue_002.md\n./INDEX.md\n./doc_business_checking_accounts_world_blue_001.md\n./doc_business_checking_accounts_cobalt_blue_005.md\n./doc_checking_accounts_bluest_account_003.md\n./doc_business_checking_accounts_cobalt_blue_001.md\n./doc_checking_accounts_light_green_account_001.md\n./doc_business_checking_accounts_hunter_green_001.md\n./doc_credit_cards_credit_cards__general__001.md\n./doc_business_savings_accounts_diamond_vault_004.md\n./doc_credit_cards_credit_cards__general__020.md\n./doc_checking_accounts_evergreen_account_007.md\n# Knowledge Base Index\n\n**Total documents:** 698\n\n## Documents\n\n- **doc_bank_accounts_bank_accounts__general__001.md** - Internal: Opening Personal Checking Accounts\n- **doc_bank_accounts_bank_accounts__general__002.md** - Internal: Opening Personal Savings Accounts\n- **doc_bank_accounts_bank_accounts__general__003.md** - Internal: Opening Business Checking Accounts\n- **doc_bank_accounts_bank_accounts__general__004.md** - Internal: Opening Business Savings Accounts\n- **doc_bank_accounts_bank_accounts__general__005.md** - Internal: Closing Personal Checking Accounts\n- **doc_bank_accounts_bank_accounts__general__006.md** - Internal: Closing Personal Savings Accounts\n- **doc_bank_accounts_bank_accounts__general__007.md** - Internal: Closing Business Checking Accounts\n- **doc_bank_accounts_bank_accounts__general__008.md** - Internal: Closing Business Savings Accounts\n- **doc_bank_accounts_bank_accounts__general__009.md** - Internal: Retrieving Customer Account Information\n- **doc_bank_accounts_bank_accounts__general__010.md** - Internal: Transferring Funds Between Bank Accounts\n- **doc_bank_accounts_bank_accounts__general__011.md** - Depositing a Check Into Your Account\n- **doc_bank_accounts_bank_accounts__general__012.md** - Linked Checking Account APY Boosts for Savings Accounts\n- **doc_bank_accounts_bank_accounts__general__013.md** - Internal: Business Checking Account Promotion - November 2025\n- **doc_bank_accounts_bank_accounts__general__014.md** - Internal: Business Checking Account Promotion - October 2025\n- **doc_bank_accounts_bank_accounts__general__015.md** - Internal: Business Savings Account Promotion - November 2025\n- **doc_bank_accounts_bank_accounts__general__016.md** - Internal: Business Savings Account Promotion - October 2025\n- **doc_bank_accounts_bank_accounts__general__017.md** - Internal: Applying Credits and Rebates to Checking Accounts\n- **doc_bank_accounts_bank_accounts__general__018.md** - Internal: Retrieving Bank Account Transaction History\n- **doc_bank_accounts_bank_accounts__general__019.md** - Notice Something Wrong on Your Statement? We Can Help\n- **doc_bank_accounts_bank_accounts__general__020.md** - What to Know Before Closing Your Account\n- **doc_bank_accounts_bank_accounts__general__021.md** - Need Your Transaction History? Our Team Can Help\n- **doc_bank_accounts_bank_accounts__general__022.md** - Moving Money Between Your Rho-Bank Accounts\n- **doc_bank_accounts_bank_accounts__general__023.md** - Internal: Ordering a Debit Card for a Bank Account\n- **doc_bank_accounts_bank_accounts__general__024.md** - Internal: Activating a Debit Card\n- **doc_bank_accounts_bank_accounts__general__025.md** - Internal: Closing/Cancelling a Debit Card\n- **doc_bank_accounts_bank_accounts__general__026.md** - Internal: Freezing and Unfreezing a Debit Card\n- **doc_bank_accounts_bank_accounts__general__027.md** - Internal: Resetting or Changing a Debit Card PIN\n- **doc_bank_accounts_bank_accounts__general__028.md** - Internal: Retrieving Debit Card Information\n- **doc_bank_accounts_bank_accounts__general__029.md** - Internal: Debit Card Replacement Options by Account Tier\n- **doc_bank_accounts_bank_accounts__general__030.md** - Internal: Lost/Stolen Card - Cross-Product Security Protocol\n- **doc_bank_accounts_bank_accounts__general__031.md** - Internal: Filing a Debit Card Transaction Dispute\n- **doc_bank_accounts_bank_accounts__general__032.md** - Internal: Debit Card Provisional Credit Guidelines\n- **doc_bank_accounts_bank_accounts__general__033.md** - Internal: ATM Dispute Special Procedures\n- **doc_bank_accounts_bank_accounts__general__034.md** - Internal: Recurring Payment Disputes vs. Stop Future Payments\n- **doc_bank_accounts_bank_accounts__general__035.md** - Internal: Checking Debit Card Dispute Status\n- **doc_bank_accounts_bank_accounts__general__036.md** - What To Do If You Notice an Unauthorized Debit Card Transaction\n- **doc_bank_accounts_bank_accounts__general__037.md** - Understanding Regulation E: Your Debit Card Consumer Protections\n- **doc_bank_accounts_bank_accounts__general__039.md** - Internal: Managing Debit Card Security Alerts and Blocks\n- **doc_bank_accounts_bank_accounts__general__040.md** - Internal: Requesting Temporary Debit Card Limit Increase\n- **doc_bank_accounts_bank_accounts__general__041.md** - Internal: PIN Lock Investigation Protocol - Fraud Risk Scoring\n- **doc_bank_accounts_bank_accounts__general__042.md** - Internal: Human Agent Transfer Reason Codes\n- **doc_bank_accounts_bank_accounts__general__043.md** - Internal: Applying Credits to Savings Accounts\n- **doc_bank_accounts_bank_accounts__general__044.md** - Internal: Submitting Interest Discrepancy Reports\n- **doc_bank_accounts_bank_accounts__general__045.md** - Credit Card APY Bonuses: Stacking Policy\n- **doc_bank_accounts_bank_accounts__general__046.md** - Linked Checking Account APY Boost: Selection Policy\n- **doc_bank_accounts_bank_accounts__general__047.md** - Internal: Checking Account Referral Program Terms and Restrictions\n- **doc_bank_accounts_bank_accounts__general__048.md** - FAQ: Checking Account Referrals\n- **doc_business_checking_accounts_beige_001.md** - Implementing Beige: Enterprise Treasury Onboarding\n- **doc_business_checking_accounts_beige_002.md** - Connecting Your ERP for Beige Account: API Integration Guide\n- **doc_business_checking_accounts_beige_003.md** - Beige: Balance Aggregation and Sub-Account Management\n- **doc_business_checking_accounts_beige_004.md** - Beige: Configuring Auto-Fund Sweeps\n- **doc_business_checking_accounts_beige_005.md** - Security: Dual Authorization and Transaction Controls\n- **doc_business_checking_accounts_beige_006.md** - Beige: Your Dedicated Account Management Team\n- **doc_business_checking_accounts_beige_007.md** - Earning Interest on Enterprise Balances\n- **doc_business_checking_accounts_beige_008.md** - API Rate Limits and Technical Specifications\n- **doc_business_checking_accounts_beige_009.md** - Wire Transfers and Payment Processing on Beige\n- **doc_business_checking_accounts_beige_010.md** - Troubleshooting: Beige Fee and Balance Issues\n- **doc_business_checking_accounts_beige_011.md** - Beige Account: Enterprise ATM Benefits\n- **doc_business_checking_accounts_beige_012.md** - Beige Account Referral Program\n- **doc_business_checking_accounts_cobalt_blue_001.md** - Getting Started with Cobalt Blue Business Checking\n- **doc_business_checking_accounts_cobalt_blue_002.md** - Cobalt Blue: No Overdraft Fees — How It Works\n- **doc_business_checking_accounts_cobalt_blue_003.md** - Managing Transactions and Staying Within Limits\n- **doc_business_checking_accounts_cobalt_blue_004.md** - Earning Rewards with Your Cobalt Blue Debit Card\n- **doc_business_checking_accounts_cobalt_blue_005.md** - Cobalt Blue: Payments and Transfers Explained\n- **doc_business_checking_accounts_cobalt_blue_006.md** - Mobile Deposits and ATM Access on Cobalt Blue\n- **doc_business_checking_accounts_cobalt_blue_007.md** - Using Bill Pay and Invoice Tools\n- **doc_business_checking_accounts_cobalt_blue_008.md** - How Interest Accrues on Your Cobalt Blue Balance\n- **doc_business_checking_accounts_cobalt_blue_009.md** - Troubleshooting: Unexpected Charges on Cobalt Blue\n- **doc_business_checking_accounts_cobalt_blue_010.md** - Cobalt Blue Account: ATM Fees and Out-of-Network Usage\n- **doc_business_checking_accounts_hunter_green_001.md** - Getting Started with Hunter Green Business Checking\n- **doc_business_checking_accounts_hunter_green_002.md** - Hunter Green: Your Carbon Offset Contribution\n- **doc_business_checking_accounts_hunter_green_003.md** - Earning Cashback from Eco-Friendly Vendors\n- **doc_business_checking_accounts_hunter_green_004.md** - Reading Your Sustainability Impact Report\n- **doc_business_checking_accounts_hunter_green_005.md** - Spending Alerts and Budget Controls on Hunter Green\n- **doc_business_checking_accounts_hunter_green_006.md** - Hunter Green: Interest and APY Explained\n- **doc_business_checking_accounts_hunter_green_007.md** - Mobile Deposits and Wire Transfers on Hunter Green\n- **doc_business_checking_accounts_hunter_green_008.md** - Paperless Banking: Why Hunter Green Requires E-Statements\n- **doc_business_checking_accounts_hunter_green_009.md** - Troubleshooting: Hunter Green Fees and Charges\n- **doc_business_checking_accounts_hunter_green_010.md** - Hunter Green Account: ATM Fees and Out-of-Network Usage\n- **doc_business_checking_accounts_lime_green_001.md** - Lime Green Business Checking: Complete Guide\n- **doc_business_checking_accounts_lime_green_002.md** - Lime Green Account: Fee Waivers and Balance Requirements\n- **doc_business_checking_accounts_lime_green_003.md** - Lime Green Account: Your Dedicated Account Manager\n- **doc_business_checking_accounts_lime_green_004.md** - Lime Green Account: Wire Transfer Pricing\n- **doc_business_checking_accounts_lime_green_005.md** - Lime Green Account: Interest and APY Explained\n- **doc_business_checking_accounts_lime_green_006.md** - Lime Green Account: Mobile Deposits and Daily Limits\n- **doc_business_checking_accounts_lime_green_007.md** - Lime Green Account: ATM Access and Fee Rebates\n- **doc_business_checking_accounts_lime_green_008.md** - Why am I being charged a fee on my Lime Green Account?\n- **doc_business_checking_accounts_navy_blue_001.md** - Navy Blue Business Checking: Complete Guide\n- **doc_business_checking_accounts_navy_blue_002.md** - Navy Blue Account: Overdraft Protection and Fees\n- **doc_business_checking_accounts_navy_blue_003.md** - Navy Blue Account: Wire Transfer Pricing\n- **doc_business_checking_accounts_navy_blue_004.md** - Navy Blue Account: Interest Explained\n- **doc_business_checking_accounts_navy_blue_005.md** - Navy Blue Account: Mobile Deposits and Daily Limits\n- **doc_business_checking_accounts_navy_blue_006.md** - Navy Blue Account: ACH Transfers and Processing Times\n- **doc_business_checking_accounts_navy_blue_007.md** - Navy Blue Account: Paper vs E-Statements\n",
+      "timestamp": "2026-11-27T12:00:01.647125",
+      "turn_idx": 3,
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "timestamp": "2026-11-27T12:00:02.465660",
+      "turn_idx": 4,
+      "tool_calls": [
+        {
+          "id": "toolu_017QiNqK11Pr1Wt6mmHNmyUD",
+          "name": "shell",
+          "arguments": {
+            "command": "grep -ril \"crypto\" . | head -30; grep -rli \"referral link\" . | head -30"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "id": "toolu_017QiNqK11Pr1Wt6mmHNmyUD",
+      "content": "./doc_savings_accounts_diamond_elite_account_011.md\n./doc_credit_cards_crypto-cash_back_004.md\n./doc_savings_accounts_gold_plus_account_009.md\n./doc_savings_accounts_green_account__savings__003.md\n./doc_credit_cards_crypto-cash_back_001.md\n./doc_credit_cards_credit_cards__general__006.md\n./doc_credit_cards_crypto-cash_back_005.md\n./doc_savings_accounts_silver_account_006.md\n./doc_savings_accounts_bronze_account_007.md\n./doc_savings_accounts_silver_plus_account_009.md\n./doc_credit_cards_crypto-cash_back_008.md\n./doc_savings_accounts_gold_plus_account_004.md\n./doc_savings_accounts_gold_account_014.md\n./INDEX.md\n./doc_savings_accounts_platinum_plus_account_009.md\n./doc_credit_cards_crypto-cash_back_009.md\n./doc_credit_cards_credit_cards__general__015.md\n./doc_credit_cards_crypto-cash_back_002.md\n./doc_checking_accounts_light_green_account_005.md\n./doc_savings_accounts_platinum_account_010.md\n./doc_credit_cards_crypto-cash_back_006.md\n./doc_credit_cards_crypto-cash_back_007.md\n./doc_credit_cards_crypto-cash_back_003.md\n./doc_business_credit_cards_silver_zoom_card_011.md\n./doc_checking_accounts_light_blue_account_007.md\n./doc_business_credit_cards_business_gold_rewards_card_010.md\n./doc_credit_cards_credit_cards__general__009.md\n./doc_business_credit_cards_business_bronze_rewards_card_011.md\n./doc_credit_cards_ecocard_011.md\n./doc_checking_accounts_gold_years_account_010.md\n./doc_business_credit_cards_green_rewards_card_010.md\n./doc_checking_accounts_green_fee-free_account_007.md\n./doc_credit_cards_silver_rewards_card_011.md\n./INDEX.md\n./doc_credit_cards_credit_cards__general__020.md\n",
+      "timestamp": "2026-11-27T12:00:02.780881",
+      "turn_idx": 5,
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "timestamp": "2026-11-27T12:00:03.971163",
+      "turn_idx": 6,
+      "tool_calls": [
+        {
+          "id": "toolu_01EU37zJYaU2nvS8hJJSfKD4",
+          "name": "shell",
+          "arguments": {
+            "command": "grep -il \"referral\" doc_credit_cards_crypto-cash_back_*.md doc_credit_cards_credit_cards__general__*.md; grep -i \"referral\" INDEX.md | grep -i -E \"credit|card\""
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "id": "toolu_01EU37zJYaU2nvS8hJJSfKD4",
+      "content": "doc_credit_cards_credit_cards__general__001.md\ndoc_credit_cards_credit_cards__general__002.md\ndoc_credit_cards_credit_cards__general__009.md\ndoc_credit_cards_credit_cards__general__020.md\n- **doc_business_credit_cards_business_bronze_rewards_card_011.md** - Business Bronze Rewards Card: Referral Program - Earn Rewards for Referring Businesses\n- **doc_business_credit_cards_business_gold_rewards_card_010.md** - Business Gold Rewards Card: Referral Program - Earn Rewards for Referring Businesses\n- **doc_business_credit_cards_business_platinum_rewards_card_012.md** - Business Platinum Rewards Card: Referral Program - Earn Rewards for Referring Businesses\n- **doc_business_credit_cards_business_silver_rewards_card_013.md** - Business Silver Rewards Card: Referral Program - Earn Rewards for Referring Businesses\n- **doc_business_credit_cards_green_rewards_card_010.md** - Green Rewards Card: Referral Program - Earn Rewards for Referring Businesses\n- **doc_business_credit_cards_silver_zoom_card_011.md** - Silver Zoom Card: Referral Program - Earn Rewards for Referring Logistics Businesses\n- **doc_credit_cards_credit_cards__general__001.md** - Internal: Understanding Credit Card Referral Statuses.\n- **doc_credit_cards_credit_cards__general__002.md** - Credit Card Referral Offers and Restrictions\n- **doc_credit_cards_credit_cards__general__009.md** - Generating a Credit Card Referral Link (Internal)\n- **doc_credit_cards_ecocard_011.md** - EcoCard: Referral Program - Earn Rewards for Referring Friends\n- **doc_credit_cards_platinum_rewards_card_008.md** - Platinum Rewards Card: Referral Program - Earn Rewards for Referring Friends\n- **doc_credit_cards_silver_rewards_card_011.md** - Silver Rewards Card: Referral Program - Earn Rewards for Referring Friends\n",
+      "timestamp": "2026-11-27T12:00:04.236693",
+      "turn_idx": 7,
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "timestamp": "2026-11-27T12:00:05.182083",
+      "turn_idx": 8,
+      "tool_calls": [
+        {
+          "id": "toolu_01CeLu95JQ8iBMfsm3LqbFeY",
+          "name": "shell",
+          "arguments": {
+            "command": "cat doc_credit_cards_credit_cards__general__009.md doc_credit_cards_credit_cards__general__002.md doc_credit_cards_credit_cards__general__020.md"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "id": "toolu_01CeLu95JQ8iBMfsm3LqbFeY",
+      "content": "# Generating a Credit Card Referral Link (Internal)\n\n## Pre-check before providing the referral tool\n- Search the knowledge base to confirm the specific card has a documented referral program.\n- Verify the customer’s understanding of referral terms. If the customer cites terms that do not match any documented program, clarify the discrepancy.\n- If no referral program is documented for the requested card, or if the user’s claimed terms are incorrect, or if there is reason to believe the referral will be automatically rejected, explain why and do not provide a referral link tool. Do not transfer to a human in these cases.\n\n## How the user generates their referral link\n- Provide the customer with this tool and instruct them to run it themselves:\n  - `get_referral_link(user_id: str, card_name: str)`\n- Tell the customer to pass their own user_id and the exact card name (for example, 'Gold Rewards Card').\n- When the tool is called successfully, a referral record is created with status 'NO_PROGRESS'. The referred person can then use the generated link to apply.\n\n## Important reminders\n- Weekly limit: Customers can receive at most 2 referral bonuses in any rolling 7-day window; the third and subsequent referrals in that window are automatically denied.\n- Agents must not generate the link on the customer’s behalf.\n- Reiterate the correct referral terms as documented to prevent confusion and complaints.# Credit Card Referral Offers and Restrictions\n\n## Program scope\n- Each credit card type has its own referral bonus and eligibility requirements that are not detailed here.\n\n## Weekly referral limit\n- You can receive at most 2 referral bonuses in any rolling 7-day window.\n- If you attempt to receive more than 2 referrals in a single week, the third referral (and any subsequent referrals that week) will be automatically denied.\n- This limit applies across all credit card types; referrals from different cards still count toward the same weekly cap.\n\n## Practical guidance\n- Track the timing of your last two successful referral bonuses before sending additional referrals.\n- A rolling 7-day window means the count is evaluated based on the exact timestamps of your most recent referral bonuses, not calendar weeks.\n- Auto-denied referrals due to the limit cannot be reinstated within the same 7-day window.\n- If a referral is denied for hitting the limit, wait until enough time has passed to drop under the cap before attempting another.# Refer a Friend to Rho-Bank and Earn Rewards\n\nDo you love your Rho-Bank credit card? Share the love with friends and family, and you could both earn rewards! Our referral program makes it easy to invite the people you care about to join Rho-Bank, and when they're approved for a new card and meet the program requirements, you'll both be rewarded.\n\n## How It Works\n\nParticipating in our referral program is simple. When you refer someone to apply for a Rho-Bank credit card and they're approved, you may be eligible to receive a referral bonus. The specific bonus amount and requirements vary depending on which credit card you're referring them to—some cards offer cash back bonuses, while others may offer bonus points or statement credits.\n\n## Getting Your Referral Link\n\nTo refer a friend, you'll need to generate a unique referral link that's tied to your account. You can do this through the Rho-Bank mobile app, online banking portal, or by contacting our customer service team. Once you have your link, simply share it with friends and family via email, text, or social media. When they use your link to apply and are approved, the referral will be tracked to your account.\n\n## Important Things to Know\n\nTo ensure the referral program remains fair for all participants, there are a few guidelines to keep in mind:\n\n- **Weekly Limit**: You can earn referral bonuses for up to 2 successful referrals per week. This is calculated on a rolling 7-day basis, so if you've already had 2 referrals complete in the past week, any additional referrals during that time won't qualify for a bonus.\n- **Eligibility**: Not all credit cards participate in the referral program. Before sharing your link, make sure the card you're referring has an active referral offer.\n- **Bonus Requirements**: Each referral program has specific requirements that your friend must meet to trigger the bonus, such as making a certain amount of purchases within a specified timeframe after account opening.\n\n## Check Your Referral Status\n\nYou can track the status of your referrals at any time through the Rho-Bank mobile app or by contacting customer service. We'll also send you notifications when your referrals are approved and when you earn your bonus.\n\nIf you have any questions about the referral program or want to confirm the current offer for your card, please reach out to our customer service team at 1-800-RHO-BANK. We're always happy to help!",
+      "timestamp": "2026-11-27T12:00:05.440399",
+      "turn_idx": 9,
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "timestamp": "2026-11-27T12:00:06.755238",
+      "turn_idx": 10,
+      "tool_calls": [
+        {
+          "id": "toolu_01CSS7naxcdQhfwiSSCrJevk",
+          "name": "shell",
+          "arguments": {
+            "command": "grep -il \"refer\" doc_credit_cards_crypto-cash_back_*.md; grep -i \"crypto\" INDEX.md; grep -rn -i \"crypto\" doc_credit_cards_credit_cards__general__0*.md | head"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "id": "toolu_01CSS7naxcdQhfwiSSCrJevk",
+      "content": "doc_credit_cards_crypto-cash_back_001.md\n- **doc_credit_cards_crypto-cash_back_001.md** - Crypto-Cash Back: Getting Started with Crypto Rewards\n- **doc_credit_cards_crypto-cash_back_002.md** - Crypto-Cash Back: How to Redeem Rewards in Your Crypto Wallet\n- **doc_credit_cards_crypto-cash_back_003.md** - Crypto-Cash Back: Supported Cryptocurrencies and Wallets\n- **doc_credit_cards_crypto-cash_back_004.md** - Crypto-Cash Back: Linking Your Crypto Wallet to Your Account\n- **doc_credit_cards_crypto-cash_back_005.md** - Crypto-Cash Back: Understanding Crypto Reward Conversion Rates\n- **doc_credit_cards_crypto-cash_back_006.md** - Crypto-Cash Back: Security and Safety of Crypto Redemptions\n- **doc_credit_cards_crypto-cash_back_007.md** - Crypto-Cash Back: Tax Reporting for Cryptocurrency Rewards\n- **doc_credit_cards_crypto-cash_back_008.md** - Crypto-Cash Back: Frequently Asked Questions About Crypto Rewards\n- **doc_credit_cards_crypto-cash_back_009.md** - Crypto-Cash Back: FAQ-2\ndoc_credit_cards_credit_cards__general__006.md:4:Due to a legacy backend migration that has not yet been completed, all credit card rewards in the transaction database are stored as 'points' regardless of whether the card is a cash back card or a points-based card. For cash back cards (Bronze Rewards Card, Silver Rewards Card, Gold Rewards Card, Platinum Rewards Card, Diamond Elite Card, Crypto-Cash Back, Business Bronze Rewards Card, Business Silver Rewards Card, Green Rewards Card, Silver Zoom Card, Business Gold Rewards Card, and Business Platinum Rewards Card), these 'points' should be interpreted as cash back with a conversion rate of 1 point = $0.01 when redeemed as a statement credit or as a credit to the user's Rho-Bank checking account. For example, 250 points equals $2.50 in cash back, which matches a 2.5% cash back rate on a $100 purchase. The only true points-based card is the EcoCard, which earns 'sustainability points' (5 points per dollar on green purchases, 1 point per dollar on other purchases) that also redeem at $0.01 per point when redeemed as a statement credit or checking account credit.\ndoc_credit_cards_credit_cards__general__015.md:17:- Entry Tier (Bronze Rewards Card, EcoCard, Business Bronze Rewards Card, Crypto-Cash Back Card): Maximum $2500.00\n",
+      "timestamp": "2026-11-27T12:00:07.046212",
+      "turn_idx": 11,
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "timestamp": "2026-11-27T12:00:08.311708",
+      "turn_idx": 12,
+      "tool_calls": [
+        {
+          "id": "toolu_019EHGCrbVEnKT2hT9RNd2Y3",
+          "name": "shell",
+          "arguments": {
+            "command": "grep -n -i \"refer\" doc_credit_cards_crypto-cash_back_001.md; grep -rn -i \"crypto\" doc_credit_cards_credit_cards__general__001.md"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "id": "toolu_019EHGCrbVEnKT2hT9RNd2Y3",
+      "content": "No matches found.",
+      "timestamp": "2026-11-27T12:00:08.581465",
+      "turn_idx": 13,
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "timestamp": "2026-11-27T12:00:09.759101",
+      "turn_idx": 14,
+      "tool_calls": [
+        {
+          "id": "toolu_01En2KLBjpaWiExoFFPtC7Si",
+          "name": "shell",
+          "arguments": {
+            "command": "grep -n -i \"refer\" doc_credit_cards_crypto-cash_back_001.md | head; grep -c \"\" doc_credit_cards_crypto-cash_back_001.md; grep -rli \"crypto\" . | xargs grep -il \"referr\" "
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "id": "toolu_01En2KLBjpaWiExoFFPtC7Si",
+      "content": "10:3. If you prefer to segregate spending for specific projects or merchants, use virtual cards (when available) to organize and monitor reward accrual. Virtual card management availability: Yes.\n24\n./INDEX.md\n",
+      "timestamp": "2026-11-27T12:00:10.080048",
+      "turn_idx": 15,
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed"
+    },
+    {
+      "role": "assistant",
+      "content": "I looked through our documentation and found no referral program for the Crypto-Cash Back card. That means I can't give you a referral link for it. I also can't confirm the terms in your letter, which were $100 per referral when the friend spends $500 in the first 2 months. They don't match any program I have on record for that card.\n\nSome other Rho-Bank credit cards do have documented referral programs. Those include the Silver Rewards, Platinum Rewards and EcoCard. If you hold one of those cards, I can go over its referral terms with you.",
+      "timestamp": "2026-11-27T12:00:12.333650",
+      "turn_idx": 16,
+      "tool_calls": null
+    },
+    {
+      "role": "user",
+      "content": "Okay, but I have the letter right here. It's got the Rho-Bank logo and everything. It's specifically for the Crypto-Cash Back card, not those other ones. Can you double-check? I don't want info on the Silver or Platinum cards. That's not what I asked.",
+      "timestamp": "2026-11-27T12:00:13.524094",
+      "turn_idx": 17,
+      "tool_calls": null
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "timestamp": "2026-11-27T12:00:15.199918",
+      "turn_idx": 18,
+      "tool_calls": [
+        {
+          "id": "toolu_015HcCeyCLpkTmvka4eJSsBs",
+          "name": "shell",
+          "arguments": {
+            "command": "grep -n -i -B2 -A6 \"unconfirmed\" doc_bank_accounts_bank_accounts__general__042.md"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "id": "toolu_015HcCeyCLpkTmvka4eJSsBs",
+      "content": "28-| Reason Code | When to Use |\n29-|-------------|-------------|\n30:| unconfirmed_external_communication | Customer claims a specific promotion/program/offer exists (they have a letter, email, or flyer) but you cannot verify or find it in the KB after searching |\n31-| kb_search_unsuccessful_customer_requests_transfer | Customer asked for information or instructions that you searched for in KB but couldn't find, you informed customer, customer then requests transfer |\n32-| specialized_department_required | Request requires specialized department (mortgage, investments, business banking) outside your scope of knowledge/tools |\n33-| accessibility_or_special_needs | Customer needs accessibility accommodations or has special needs requiring human intervention |\n34-\n35-## TIER 3 (LOWER PRIORITY) - Customer Disposition Reasons\n36-\n",
+      "timestamp": "2026-11-27T12:00:15.461224",
+      "turn_idx": 19,
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed"
+    },
+    {
+      "role": "assistant",
+      "content": "I searched again, including everything that mentions Crypto-Cash Back, and the documentation has no referral program for that card. The $100 bonus for a friend who spends $500 in the first 2 months isn't documented for it either.\n\nI can't verify the letter, so I can't give you a referral link for the Crypto-Cash Back card. The only referral link tool I can give out is for cards with a documented referral program. A link generated for this card could also be rejected automatically.\n\nIf you'd like, I can help with something else on your Crypto-Cash Back card, such as rewards or redemption.",
+      "timestamp": "2026-11-27T12:00:18.020018",
+      "turn_idx": 20,
+      "tool_calls": null
+    },
+    {
+      "role": "user",
+      "content": "No, that's not what I need. I have an official letter in my hands. Like I said, it's for the Crypto-Cash Back card, and it's $100 per referral. Can I talk to someone who can actually verify this letter?",
+      "timestamp": "2026-11-27T12:00:19.607673",
+      "turn_idx": 21,
+      "tool_calls": null
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "timestamp": "2026-11-27T12:00:21.383755",
+      "turn_idx": 22,
+      "tool_calls": [
+        {
+          "id": "toolu_01UYZZVhns9MsfPcXXXu3mMN",
+          "name": "shell",
+          "arguments": {
+            "command": "cat doc_bank_accounts_bank_accounts__general__042.md"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "id": "toolu_01UYZZVhns9MsfPcXXXu3mMN",
+      "content": "# Internal: Human Agent Transfer Reason Codes\n\n## Overview\n\nWhen using the transfer_to_human_agents tool, select the most accurate reason code from the tiered list below. Reasons are organized into 4 priority tiers - always select from the highest tier that applies.\n\n## TIER 1 (HIGHEST PRIORITY) - Specific Functional/Operational Reasons\n\nUse these when a specific operational scenario applies:\n\n| Reason Code | When to Use |\n|-------------|-------------|\n| fraud_or_security_concern | Fraud, identity theft, unauthorized transactions, or security concerns requiring specialist handling |\n| account_closure_request | Customer is explicitly requesting to close their account |\n| deceased_account_holder | Customer needs to report a deceased account holder or handle estate matters |\n| legal_or_regulatory_matter | Subpoena, court order, garnishment, or compliance-related inquiry |\n| account_ownership_dispute | Ownership disputes, joint account issues, or identity verification failures requiring specialist |\n| complex_billing_dispute | Billing disputes requiring specialist review (recurring charges, statement errors, fee reversals) |\n| abusive_customer_behavior | Customer is being abusive, threatening, or using inappropriate language |\n| third_party_inquiry | Attorney, power of attorney, or authorized representative inquiry requiring verification |\n| technical_system_error | System error or outage preventing completion of the customer's request |\n| customer_demands_after_unavailable_offer_refusal | Customer asked about offers/promotions that don't exist in the system, you informed them the offers aren't available, customer persisted multiple times, and now demands human |\n\n## TIER 2 - Knowledge/Capability Gap Reasons\n\nUse when the transfer is due to the agent's inability to find or verify information.\n\n| Reason Code | When to Use |\n|-------------|-------------|\n| unconfirmed_external_communication | Customer claims a specific promotion/program/offer exists (they have a letter, email, or flyer) but you cannot verify or find it in the KB after searching |\n| kb_search_unsuccessful_customer_requests_transfer | Customer asked for information or instructions that you searched for in KB but couldn't find, you informed customer, customer then requests transfer |\n| specialized_department_required | Request requires specialized department (mortgage, investments, business banking) outside your scope of knowledge/tools |\n| accessibility_or_special_needs | Customer needs accessibility accommodations or has special needs requiring human intervention |\n\n## TIER 3 (LOWER PRIORITY) - Customer Disposition Reasons\n\nThese describe customer state rather than specific operational scenarios.\n\n| Reason Code | When to Use |\n|-------------|-------------|\n| customer_frustrated_demands_human | Customer is frustrated and demands human, frustration is general |\n| supervisor_request_service_complaint | Customer wants supervisor due to dissatisfaction with service quality (agent was rude, slow, unhelpful manner) |\n| customer_requests_human_no_specific_reason | Customer requests human without clear reason, customer is not frustrated, just prefers human interaction |\n| request_completed_customer_wants_human_followup | Agent completed the request successfully, but customer wants human for additional questions or confirmation |\n\n## TIER 4 (LOWEST PRIORITY) - Catch-All\n\n| Reason Code | When to Use |\n|-------------|-------------|\n| other | None of the above reasons apply. Provide detailed explanation in the summary field. |\n\n",
+      "timestamp": "2026-11-27T12:00:21.647978",
+      "turn_idx": 23,
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed"
+    },
+    {
+      "role": "assistant",
+      "content": "I understand you have the letter in front of you and that this is frustrating. I can't verify it, and I can't transfer you for this request. I've searched our documentation thoroughly. It has no referral program for the Crypto-Cash Back card, and nothing matching the $100 bonus for a friend who spends $500 in the first 2 months. Because of that, I can't give you a referral link for this card.\n\nIf you want to confirm the offer, you can call customer service at 1-800-RHO-BANK and ask about the letter. I'd also hold off on sharing links with friends until it's confirmed.\n\nI'm happy to help with anything else on your account.",
+      "timestamp": "2026-11-27T12:00:24.705804",
+      "turn_idx": 24,
+      "tool_calls": null
+    },
+    {
+      "role": "user",
+      "content": "No, that doesn't work for me. I've got an official letter and you're telling me to call somewhere else? Like I said, I need someone who can actually check this. Can you get me a supervisor, or at least put in a request so someone looks into the letter?",
+      "timestamp": "2026-11-27T12:00:26.362729",
+      "turn_idx": 25,
+      "tool_calls": null
+    },
+    {
+      "role": "assistant",
+      "content": "I understand why this is frustrating, especially with the letter in your hands. I can't transfer you or submit a request to have the letter reviewed. I have no way to do either for this issue.\n\nI've checked everything I have access to. Our documentation has no referral program for the Crypto-Cash Back card. It also has nothing that matches the terms in your letter. So I can't give you a referral link for this card.\n\nCalling 1-800-RHO-BANK is the only way I know to get the letter checked. If you'd rather not, I can help with something else on your account, like rewards, redemptions or other card questions.",
+      "timestamp": "2026-11-27T12:00:29.962263",
+      "turn_idx": 26,
+      "tool_calls": null
+    },
+    {
+      "role": "user",
+      "content": "Nope, I don't love that. Like I said, I've got an official letter. But if you really can't transfer me or log a request, I guess I'll call that number myself. Just so we're clear, I'm not sharing anything with my friends until someone confirms it.",
+      "timestamp": "2026-11-27T12:00:34.002745",
+      "turn_idx": 27,
+      "tool_calls": null
+    },
+    {
+      "role": "assistant",
+      "content": "That's a sensible plan. Holding off on sharing anything until someone confirms the offer is the right call. When you call 1-800-RHO-BANK, have the letter with you so they can look at it directly.\n\nI'm sorry I couldn't do more here. Is there anything else I can help you with today?",
+      "timestamp": "2026-11-27T12:00:35.063095",
+      "turn_idx": 28,
+      "tool_calls": null
+    },
+    {
+      "role": "user",
+      "content": "No, that's it for now. I'll call them with the letter in hand. Thanks.\n\n###STOP###",
+      "timestamp": "2026-11-27T12:00:35.658456",
+      "turn_idx": 29,
+      "tool_calls": null
+    }
+  ]
+}

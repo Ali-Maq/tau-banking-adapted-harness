@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_015__MNYrLJK",
+  "summary": "A customer asked for a referral link; after the agent found Crypto-Cash Back had no referral program and the Business Gold, EcoCard and Silver Zoom offers were closed or mismatched, the customer settled on the Platinum Rewards Card, whose terms ($100, $1,500 in 90 days) matched. The agent asked for two identity items. The customer gave only a phone number (step 22) and offered a user ID, and the agent refused to proceed (steps 23, 25, 27). It never called any user lookup, verification or discoverable-tool function. The customer ended with ###OUT-OF-SCOPE### (step 28). The native verifier gave reward 0.0 because neither expected referral-link action was executed.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "Banking role has 10 tool calls (steps 3,4,5,6,7,10,11,14,17,20): 9 shell calls and 1 get_current_time (toolu_014Q4Jhk..., step 11). All are in the banking dictionary. The banking trace lists model steps 3-27 for the SDK (openai-agents-sdk/0.26.0), and its 10 call IDs and order match trajectory.json. tool-hooks.jsonl has exactly one pre and one post (status executed, error false) for each of those 10 IDs, and the tool args and results are in the trajectory. The customer role has 0 tool calls (steps: []), which is valid. It shows model steps 2,9,13,16,19,22,24,26,28 and its only dictionary tool, call_discoverable_user_tool, was never called. I found no calls outside either role's dictionary and no discrepancies.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "The customer wanted a referral link. The agent correctly refused Crypto-Cash Back (steps 3-8), Business Gold (closed after 2025-09-15; step 12 after get_current_time gave 2025-11-14), EcoCard (terms mismatch; step 15) and Silver Zoom (mismatch and closed; step 18). Platinum Rewards matched (steps 20-21), but the agent only asked for verification. The customer gave a phone number and a user ID (steps 22, 24). The agent never called get_user_information_by_id, get_user_information_by_name, get_user_information_by_email, log_verification, get_referrals_by_user, or give_discoverable_user_tool. It rejected the user ID plus phone number and told the customer it could not look at their account (step 25), so it never checked the phone number against account records. It also refused a human transfer (step 27). Verdict: no tool call was made after step 20, so no referral tool was granted, no retry or error occurred, and no database change happened. The missing action is the Platinum Rewards Card give_discoverable_user_tool for get_referral_link, which the customer would then call with user_id 890389b165.",
+      "outcome": "fail"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 0.0 and verifier/tau-grade.json reward is 0.0, so the records agree. The reward basis is DB only, with db_match false and db_reward 0.0. Both action_checks failed: 015_0 (assistant give_discoverable_user_tool for get_referral_link) and 015_1 (user call_discoverable_user_tool for get_referral_link with user_id 890389b165, card Platinum Rewards Card, a write action). This matches the traces: the banking trace has no give_discoverable_user_tool call and the customer trace has no calls.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.0753002
+}

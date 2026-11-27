@@ -1,0 +1,14 @@
+{"phase": "pre", "call_id": "toolu_01BKKM96ePLNfZZCmw1i4FWC", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:01:14.600309"}
+{"phase": "post", "call_id": "toolu_01BKKM96ePLNfZZCmw1i4FWC", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:01:14.905804", "status": "executed", "error": false, "elapsed_ms": 305.118}
+{"phase": "pre", "call_id": "toolu_01X4yL7MP6vf3aKLc7Zwfay8", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:01:16.561494"}
+{"phase": "post", "call_id": "toolu_01X4yL7MP6vf3aKLc7Zwfay8", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:01:16.874012", "status": "executed", "error": false, "elapsed_ms": 312.274}
+{"phase": "pre", "call_id": "toolu_01MespfwQeUB3ksBTc762z2R", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:01:19.008697"}
+{"phase": "post", "call_id": "toolu_01MespfwQeUB3ksBTc762z2R", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:01:19.333175", "status": "executed", "error": false, "elapsed_ms": 324.176}
+{"phase": "pre", "call_id": "toolu_01ABjVWVHT2iJPCr2nYCCLHj", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:01:21.846993"}
+{"phase": "post", "call_id": "toolu_01ABjVWVHT2iJPCr2nYCCLHj", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:01:22.217374", "status": "executed", "error": false, "elapsed_ms": 370.058}
+{"phase": "pre", "call_id": "toolu_01Tk6rYxvxqYk3vSosfW8Kpf", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:01:26.086197"}
+{"phase": "post", "call_id": "toolu_01Tk6rYxvxqYk3vSosfW8Kpf", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:01:26.370093", "status": "executed", "error": false, "elapsed_ms": 283.617}
+{"phase": "pre", "call_id": "toolu_01XLD4L9MyrmVLqD9A8DNtWP", "tool": "get_current_time", "role": "assistant", "timestamp": "2026-11-27T13:01:26.370340"}
+{"phase": "post", "call_id": "toolu_01XLD4L9MyrmVLqD9A8DNtWP", "tool": "get_current_time", "role": "assistant", "timestamp": "2026-11-27T13:01:26.370760", "status": "executed", "error": false, "elapsed_ms": 0.088}
+{"phase": "pre", "call_id": "toolu_018pvkQJ1p7qGb9G8uEeCiYb", "tool": "apply_for_credit_card", "role": "user", "timestamp": "2026-11-27T13:01:47.972000"}
+{"phase": "post", "call_id": "toolu_018pvkQJ1p7qGb9G8uEeCiYb", "tool": "apply_for_credit_card", "role": "user", "timestamp": "2026-11-27T13:01:47.973167", "status": "executed", "error": false, "elapsed_ms": 0.392}

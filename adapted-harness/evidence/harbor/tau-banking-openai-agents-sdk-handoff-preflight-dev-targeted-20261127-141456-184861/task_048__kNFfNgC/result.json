@@ -1,0 +1,24 @@
+{
+  "id": "1e66776f-e069-414c-8a4d-50cd689fad5c",
+  "task_name": "task_048",
+  "trial_name": "task_048__kNFfNgC",
+  "agent_info": {
+    "name": "tau-banking-openai-agents-sdk",
+    "version": "1.0",
+    "model_info": null
+  },
+  "verifier_result": null,
+  "reward_valid": false,
+  "started_at": "2026-11-27T19:14:57.055578Z",
+  "finished_at": "2026-11-27T19:17:07.296234Z",
+  "exception_info": {
+    "exception_type": "RuntimeError",
+    "exception_message": "grade_trace.py exited 1. See [repo]/data/simulations/harbor-replay/jobs/tau-banking-openai-agents-sdk-handoff-preflight-dev-targeted-20261127-141456-184861/task_048__kNFfNgC/verifier/grader.log",
+    "occurred_at": "2026-11-27T19:17:05.573863Z",
+    "policy": {
+      "should_retry": true,
+      "should_grade": true,
+      "has_valid_reward": true
+    }
+  }
+}

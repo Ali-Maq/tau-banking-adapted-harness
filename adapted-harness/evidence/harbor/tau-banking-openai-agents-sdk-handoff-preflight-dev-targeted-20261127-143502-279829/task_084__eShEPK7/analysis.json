@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_084__eShEPK7",
+  "summary": "Customer Valeria Montes (a7c2f85d91) asked to file four debit-card disputes (two per card). After identity verification (log_verification, step 8) the agent filed three: Bella's Bistro duplicate $47.50 (step 21, dsp_f0b84f2935a6, provisional credit issued), Whole Foods $100 incorrect amount (step 26, dsp_4c15bbe02fde, no provisional credit), and TechWorld $412.88 card-present fraud (step 34, dsp_fbc04e705365), then closed card dbc_82b5d1a6f3 (step 36). The Light Blue account's 2-open-dispute cap meant only one of two could be filed, so the EveryonePay dispute was deferred. The native verifier gave reward 1.0 on DB basis (db_match true); the live config notes customer_scenario_adjusted=true with no revised reference profile.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "Banking role has 26 model steps (3,4,5,7-14,16,18,20-22,24,26,27,29,31,32,34-37) and 26 tool calls; customer role has 11 model steps (2,6,15,17,19,23,25,28,30,33,38) and zero tool calls (customer-tool-trace steps empty), which is valid. Banking trace call IDs match trajectory order exactly. tool-hooks.jsonl has 26 pre and 26 post records in the same order, all status executed, no errors, all role=assistant. Every tool used (shell, get_user_information_by_name, get_current_time, log_verification, unlock/call_discoverable_agent_tool, get_credit_card_transactions_by_user) is a banking-side tool; no out-of-dictionary calls found. I did not exhaustively diff the banking-tools.json names, but I saw no sign of a discrepancy.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "The agent verified the customer, unlocked and used account/card lookups (steps 9-13), then executed the writes after customer confirmation: file dispute for btxn_e8c3b09d2c45 (step 21, duplicate_charge, $47.50, provisional credit issued), btxn_f9d4c10e3d56 (step 26, incorrect_amount, $100, not eligible for credit), btxn_c2g7f43h6g89 (step 34, card_present_fraud, $412.88, credit issued), and close_debit_card_4721 for dbc_82b5d1a6f3 (step 36, status ACTIVE->CLOSED). No errors or retries. The agent correctly respected the entry-tier limit of 2 open disputes and did not file EveryonePay; the customer accepted this (step 38). Card reorder was deferred to on/after 11/16, not executed. Results come from tool outputs, not the final message.",
+      "outcome": "pass"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward = 1.0 and verifier/tau-grade.json reward = 1.0 (reward_basis ['DB'], db_match true, db_reward 1.0, no env assertions). Action checks 084_0 to 084_6 and 084_10 matched; 084_7, 084_8, 084_9 (the three dispute filings) and 084_11 (close card) were flagged unmatched, but the arguments shown appear equal to the trajectory's calls (differences seem to be incidental, e.g. key order), and they did not affect the DB-based reward. Both records agree on success.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.099741
+}

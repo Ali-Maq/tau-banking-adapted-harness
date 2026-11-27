@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_026__N56GSuo",
+  "summary": "Customer Amara Okonkwo (verified by name, DOB and phone at step 5-7, logged via log_verification) asked about cash back discrepancies. The agent found 13 transactions whose rewards differed from its own calculation (3 under-earned, 1 over-earned, 9 one-point rounding differences). The customer said they could not tell which were wrong and wanted all of them looked at. The agent gave the dispute tool (step 11) and the customer submitted 13 disputes (step 13, all RESOLVED). The agent then unlocked update_transaction_rewards_3847 and updated all 13 records (step 18). The native grade is reward 0.0 (DB-graded): the reference expects only 4 transactions to be disputed and updated (e403, f506, e410, e411), and e411 to be set to 1500 points.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "banking-tool-trace and customer-tool-trace both show openai-agents-sdk/0.26.0 model steps (banking steps 3,5-9,11,12,15-20; customer steps 2,4,10,13,14,21). The customer role made 13 call_discoverable_user_tool calls (step 13), which is in its 2-tool dictionary. The banking role made the remaining calls (get_user_information_by_name, shell, get_current_time, log_verification, account/transaction lookups, give/unlock/call discoverable tools; steps 5-19). tool-hooks.jsonl has 29 assistant and 13 user pre/post pairs, so every call has both hooks. I found no calls outside either role's dictionary. I did not compare every call ID against the trajectory one by one.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "Verification was logged correctly (step 7). The agent gave submit_cash_back_dispute_0589 (step 11, call toolu_01XiTwYW...). The customer then disputed 13 transactions (step 13), including nine one-point rounding differences, and all were returned RESOLVED. The agent unlocked update_transaction_rewards_3847 (step 16) and ran 13 updates (step 18) without errors. It re-read the transactions afterward (step 19). The extra disputes and updates were the error. Rounding-only transactions e402, e404, e406, e409, e414, f503, f507, f509 and f512 were disputed and changed, and e411 was set to 1499 points instead of the reference 1500. The customer's 'include all of them' request (step 10) conflicts with the reference, which expects only 4 disputes, so what the customer meant to dispute is partly uncertain. The agent also did not follow the reference's step of confirming scope. Its dispute-history lookup returned no disputes (step 17), and it updated anyway.",
+      "outcome": "fail"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 0.0 and verifier/tau-grade.json reward is 0.0 (reward_basis DB, db_match false). The action checks passed for log_verification (026_0), user disputes e403, f506, e410 and e411 (026_2-5), the unlock (026_6) and updates for e403, f506 and e410 (026_7-9). 026_1 (the give_discoverable_user_tool call) and 026_10 (e411 set to 1500) failed. The 026_1 mismatch is probably only the extra user_id argument. tau-state-diff.json shows 28 differences: 9 extra cash_back_disputes records, 9 extra user_discoverable_tool_calls, and 10 rewards_earned values that differ from the reference (e402, e404, e406, e409, e411, e414, f503, f507, f509, f512). No simulator adjustment was applied (customer_scenario_adjusted false).",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.0934767
+}

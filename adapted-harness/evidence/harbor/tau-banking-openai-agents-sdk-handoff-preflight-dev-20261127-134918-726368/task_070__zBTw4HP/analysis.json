@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_070__zBTw4HP",
+  "summary": "Customer Yuki Nakamura (a marketing agency owner) asked for one business checking account with no overdraft fees, >=$15/month ATM rebates, minimum balance under $10k and >=1% APY; the business age was unknown. The banking agent searched docs by shell, never established the Sky Blue vs. other account fit, and recommended Lime Green (steps 15). After the user supplied name/phone/email (step 16) the agent looked up the user (step 17), logged verification (step 19), listed accounts (step 20), and opened a Lime Green business_checking account (step 22, ID 598255c47ac66e19). The native verifier gave reward 0.0: the first four actions matched but open_bank_account_4821 expected account_class 'Sky Blue', so the DB did not match.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "Banking role: 17 model steps (3,4,5,7,8,9,11,12,14,15,17-23) from openai-agents-sdk/0.26.0 and 14 tool calls (shell, get_user_information_by_name, get_current_time, log_verification, unlock/call_discoverable_agent_tool x2 each), all in banking-tools.json. Customer role: 6 model steps (2,6,10,13,16,24) from the SDK and zero tool calls (customer-tool-trace steps empty), which is valid. tool-hooks.jsonl has 14 call IDs, each with a pre and post hook (status executed, error false), in the same order as trajectory steps 3-22; the parallel calls in step 18 and 19 appear in order. No calls outside role dictionaries or mismatches found.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "Requested change: open the single best-fit business checking account. Execution: log_verification (step 19, toolu_01MwKM9y...) succeeded; get_all_user_accounts (step 20) showed an open personal checking account 05; open_bank_account_4821 (step 22, toolu_01XdzLJu...) returned success for class Lime Green, with no errors or retries. The verifier expected class Sky Blue (action 070_4 action_match false), so the wrong account was opened. The agent never verified Sky Blue's rebate/min-balance (step 14 only checked APY 1.25%, not rebates), dismissed it over the unconfirmed business age, and picked Lime Green. Its final message claims success, but the DB check shows the wrong outcome.",
+      "outcome": "fail"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 0.0 and verifier/tau-grade.json reward is 0.0; they agree. The grade is DB-based: db_match false, db_reward 0.0. Actions 070_0 to 070_3 (log_verification, unlock/call get_all_user_accounts, unlock open_bank_account) matched; 070_4 failed on account_class Lime Green vs expected Sky Blue, consistent with trace step 22.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.0915154
+}

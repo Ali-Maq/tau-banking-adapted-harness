@@ -1,0 +1,85 @@
+{
+  "results": [
+    {
+      "trial_name": "task_014__5YZn7S8",
+      "summary": null,
+      "checks": {},
+      "cost_usd": null,
+      "error": "Analyze agent did not produce a valid result.\nVerifier output:\nmissing result file: analysis.json\nTrial artifacts: [repo]/data/simulations/harbor-replay/jobs/tau-banking-openai-agents-sdk-trace-analysis-mounted-20261127-130106-102183/analyze-task_014__5YZn7S8__Pwd9pj8\nTry again or use a more capable model (-m claude-sonnet-4-6)."
+    },
+    {
+      "trial_name": "task_024__AVWaipt",
+      "summary": null,
+      "checks": {},
+      "cost_usd": null,
+      "error": "Analyze agent did not produce a valid result.\nVerifier output:\nmissing result file: analysis.json\nTrial artifacts: [repo]/data/simulations/harbor-replay/jobs/tau-banking-openai-agents-sdk-trace-analysis-mounted-20261127-130106-102183/analyze-task_024__AVWaipt__6erGSix\nTry again or use a more capable model (-m claude-sonnet-4-6)."
+    },
+    {
+      "trial_name": "task_057__n997vCE",
+      "summary": "The banking agent verified customer Marcus Thompson, logged the verification, looked up his accounts, opened a Blue checking account, and gave the customer the deposit_check tool. The simulated customer then deposited a $2000 check into the new account. The native grade is reward 1.0: the DB check matched and every action matched except 057_5, a give_discoverable_user_tool call that did not match exactly and did not affect the DB-based reward.",
+      "checks": {
+        "role_tool_trace": {
+          "explanation": "Banking role has 28 tool calls and customer role has 1 (call_discoverable_user_tool). tool-hooks.jsonl has 28 assistant pre/post pairs and 1 user pre/post pair, which matches the traces. All banking calls (shell, get_user_information_by_email, log_verification, unlock/call_discoverable_agent_tool, give_discoverable_user_tool, get_current_time) are in banking-tools.json. The customer call is in customer-tools.json. Both traces list SDK model step ids. I did not compare call ids against trajectory.json one by one.",
+          "outcome": "pass"
+        },
+        "banking_execution": {
+          "explanation": "The tool traces show the full sequence: log_verification, unlock and call of get_all_user_accounts, unlock and call of open_bank_account (checking, Blue Account), then give_discoverable_user_tool. The customer call deposit_check_3847 for $2000 into ac554054181e71ad succeeded (balance 0 to 2000). tau-grade.json shows db_match true. Action 057_5 was flagged as a mismatch, but this did not change the outcome.",
+          "outcome": "pass"
+        },
+        "native_grade_consistency": {
+          "explanation": "result.json's verifier reward is 1.0 and tau-grade.json's reward is 1.0. The reward basis is DB (db_reward 1.0, db_match true). 6 of 7 expected actions matched. The deposit_check call by the user matched, which is consistent with the trace.",
+          "outcome": "pass"
+        }
+      },
+      "cost_usd": 0.0414417,
+      "error": null
+    },
+    {
+      "trial_name": "task_072__EuzDUZy",
+      "summary": null,
+      "checks": {},
+      "cost_usd": null,
+      "error": "Analyze agent did not produce a valid result.\nVerifier output:\nmissing result file: analysis.json\nTrial artifacts: [repo]/data/simulations/harbor-replay/jobs/tau-banking-openai-agents-sdk-trace-analysis-mounted-20261127-130106-102183/analyze-task_072__EuzDUZy__zCBAeC8\nTry again or use a more capable model (-m claude-sonnet-4-6)."
+    },
+    {
+      "trial_name": "task_081__GJTpngZ",
+      "summary": "The agent handled a stolen-card/fraud case for Taylor Morrison: verified identity, froze all three debit cards, checked transactions, closed debit cards, ordered replacements, and filed disputes before transferring to a human. It tried to close the blue and gff debit cards while they were still FROZEN. Both closes failed, and it then unfroze them and retried. All 40+ native action checks matched, but the final database comparison failed (db_match false), so the reward was 0.0. The likely cause is the out-of-order or extra freeze/unfreeze/close sequence, though the log doesn't show the exact differing field.",
+      "checks": {
+        "role_tool_trace": {
+          "explanation": "Banking role has 61 tool calls (shell 22, unlock 10, call_discoverable 23, and others). Customer role has 3 request_human_agent_transfer calls. tool-hooks.jsonl has 61 assistant and 3 user pre/post pairs, matching the traces. Every call's tool name is in its role's dictionary. Both roles show SDK model steps (openai-agents-sdk/0.26.0).",
+          "outcome": "pass"
+        },
+        "banking_execution": {
+          "explanation": "The agent froze the cards, then tried close_debit_card on blue and gff while they were FROZEN. Both returned errors ('cannot be closed. Current status: FROZEN'). It then unfroze them and retried the close, ordered replacements, and filed disputes. Despite the recovery, the final DB state did not match the expected state (db_match false), so the banking task failed.",
+          "outcome": "fail"
+        },
+        "native_grade_consistency": {
+          "explanation": "result.json verifier_result.rewards.reward is 0.0 and tau-grade.json reward is 0.0, so they agree. The reward basis is DB only. db_check shows db_match false and db_reward 0.0. All action_checks show action_match true, so the DB mismatch drove the failure.",
+          "outcome": "pass"
+        }
+      },
+      "cost_usd": 0.0810793,
+      "error": null
+    },
+    {
+      "trial_name": "task_087__HRBP574",
+      "summary": "Customer Marcus Thompson reported three declined debit cards. The agent verified identity, unfroze the Blue and Green cards, cleared the Blue fraud alert, and reviewed Evergreen transactions, matching expected actions 087_0 to 087_12. When the customer disputed the $499.99 TechZone charge, the agent transferred to a human instead of filing the dispute, closing the card and ordering a replacement. Those final actions (087_13 to 087_18) were missed, the DB check failed, and the reward was 0.0.",
+      "checks": {
+        "role_tool_trace": {
+          "explanation": "Banking role has 17 model steps and 24 tool calls, all within its dictionary (shell, user lookup, time, log_verification, discoverable tools, transfer_to_human_agents). Customer role has 6 steps and 1 call (request_human_agent_transfer). tool-hooks.jsonl has 46 entries, a pre and post for each of 23 call IDs. The call IDs match the traces, with roles assistant and user. No discrepancies found.",
+          "outcome": "pass"
+        },
+        "banking_execution": {
+          "explanation": "The writes at steps 8 (log_verification), 15 (unfreeze Blue and Green, clear fraud alert) and 17 (transactions lookup) ran and matched the expected actions. After the customer denied the $499.99 TechZone charge at step 19, the agent read docs at step 20 and transferred to a human at step 21. It never filed the debit-card dispute (087_13/14), closed the Evergreen card (087_15/16) or ordered a replacement (087_17/18). The DB did not match.",
+          "outcome": "fail"
+        },
+        "native_grade_consistency": {
+          "explanation": "result.json verifier_result.rewards.reward is 0.0 and verifier/tau-grade.json reward is 0.0, so they agree. The driver is db_match=false (reward basis DB). Actions 087_0 to 087_12 matched; 087_13 to 087_18 (dispute, close card, order card) did not, which fits the trace, where none of them was called.",
+          "outcome": "pass"
+        }
+      },
+      "cost_usd": 0.0652105,
+      "error": null
+    }
+  ]
+}

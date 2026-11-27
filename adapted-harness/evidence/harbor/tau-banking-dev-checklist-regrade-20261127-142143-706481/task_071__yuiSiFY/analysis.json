@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_071__yuiSiFY",
+  "summary": "Yumi Tanaka asked for a new business checking account better than her Cobalt Blue (needs >=$10k/day mobile deposit, $0 overdraft, minimum balance <$10k, >=1% APY) plus a business savings account (same-day ACH, <$50k minimum, wires <=$15). The agent verified her (steps 7-9), retrieved her accounts (step 12), and found Sky Blue and Lime Green both fit. Sky Blue needs company formation within 4 years, and she couldn't give the date, only that her Cobalt Blue account was opened about two months ago. The agent declined to use that and opened Lime Green business checking (d167c140f71174ef) and Gold Saver business savings (step 28). The native verifier gave reward 0.0: the DB holds Lime Green where the reference expects Sky Blue, and the savings account matched.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "Banking trace (openai-agents-sdk/0.26.0) has model steps [3,4,5,7-13,15,16,19,20,22-25,27-29] and 15 tool-bearing steps holding 20 calls, which matches the 20 assistant pre/post hook pairs in tool-hooks.jsonl (shell 11, call_discoverable_agent_tool 3, unlock 2, and one each of get_user_information_by_name, get_current_time, log_verification, get_all_user_accounts_by_user_id_3847). Customer trace has model steps [2,6,14,17,18,21,26,30] and 1 call (call_discoverable_user_tool 'noop' at step 17, toolu_01Forwh2yeSUr2u6FqYQQtrw), with one pre and one post hook for role=user. It returned 'Unknown discoverable tool', which is a harmless customer-side oddity. Call IDs and order match the trajectory, and I found no calls outside either role's dictionary.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "Step 9 logged verification (toolu_01Qt8puxruCwBSGSiE6tqDUr). Steps 11-12 unlocked and ran the get-accounts tool. Step 27 unlocked open_bank_account_4821. Step 28 opened business_checking 'Lime Green' (account d167c140f71174ef) and business_savings 'Gold Saver Account' (00babd93acc4dd4e) in parallel, with no error or retry. After the open calls, no tool check ran, and the final message relies on the open-call results. The reference expects business_checking 'Sky Blue' (action 071_4). The customer's constraints all fit Sky Blue ($25k mobile limit, $0 overdraft, no minimum, 1.25% APY), but it requires company formation within 4 years. She said she opened her Cobalt Blue account about two months ago, and the reference apparently treats that as sufficient. The agent rejected it (step 25), a defensible reading but different from the reference. Whether she actually meets the Sky Blue criterion is unresolved in the files. The checking account was therefore not the expected one.",
+      "outcome": "fail"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 0.0 and verifier/tau-grade.json reward is 0.0; they agree. Reward basis is DB with db_match false. Action checks 071_0 to 071_3 and 071_5 matched (log_verification, unlock/get accounts, unlock open, Gold Saver Account). 071_4 did not match because the agent opened Lime Green rather than Sky Blue. tau-state-diff.json shows two differences: an added Lime Green business_checking d167c140f71174ef, and the expected Sky Blue account b9aee765c335cdbc missing. Both match the step 28 trace. The simulator was not adjusted (customer_scenario_adjusted false).",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.0964202
+}

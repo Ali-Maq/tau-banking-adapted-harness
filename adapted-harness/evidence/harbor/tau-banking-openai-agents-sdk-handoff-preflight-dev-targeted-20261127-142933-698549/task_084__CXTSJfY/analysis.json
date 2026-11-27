@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_084__CXTSJfY",
+  "summary": "Customer Valeria Montes (verified by name, DOB, email; log_verification at step 8) asked to file four debit-card disputes. The agent filed three: dsp_f0b84f2935a6 (Bella's Bistro duplicate, step 22), dsp_4c15bbe02fde (Whole Foods incorrect amount, step 27) and dsp_fbc04e705365 (TechWorld card-present fraud, step 32), then closed card dbc_82b5d1a6f3 (step 33). It deferred the fourth (EveryonePay) because the Light Blue account was at its 2-open-dispute limit. The native verifier gave reward 0.0 on the DB check. The agent submitted customer_max_liability_amount=500 on all three disputes where the reference expected 50, 50 and 412.88, and it set provisional_credit_eligible=false on the Bella's Bistro dispute where the reference expected true (with $47.50 credit issued). The final message told the customer the $500 liability cap applied and that no provisional credit was issued on the first dispute.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "Banking trace: 24 SDK model steps and 15 tool-calling steps (3,4,7-12,17,18,21,22,27,32,33). That is 25 individual calls: 6 shell, 6 unlock_discoverable_agent_tool, 10 call_discoverable_agent_tool, and one each of get_user_information_by_name, get_current_time and log_verification. The call IDs, order and arguments match trajectory.json. tool-hooks.jsonl has 25 pre and 25 post records, all with role assistant, status executed and no errors. Every tool is in banking-tools.json. Customer trace: 10 SDK model steps (2,6,14,16,20,24,26,29,31,35) and zero tool calls, which is valid; customer-tools.json lists only call_discoverable_user_tool and request_human_agent_transfer. No discrepancies and no out-of-dictionary calls.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "The agent filed three disputes and closed the Light Blue card with fraud_suspected (step 33), all without tool errors or retries. The three filing calls were at steps 22, 27 and 32. The first dispute went through with provisional_credit_eligible=false; the result said 'Not eligible', and the agent never revisited this. The agent passed customer_max_liability_amount=500 on all three, when the reference expected 50, 50 and 412.88. The state diff (tau-state-diff.json) shows exactly these differences. dsp_f0b84f2935a6 has provisional_credit_eligible false vs true, provisional_credit_issued false vs true, provisional_credit_amount null vs 47.5, and liability 500 vs 50. dsp_4c15bbe02fde has liability 500 vs 50. dsp_fbc04e705365 has liability 500 vs 412.88. The account lookups, transaction and card lookups, dispute-status check, verification and card closure all matched the reference. The customer's own statements (noticed 11/10, 11/09 and 11/14; the 'reported within 2 business days' liability tiers) leave unresolved why the reference uses $50, so the exact reference reasoning is uncertain. What is clear is that the filed liability and provisional-credit fields were wrong against the reference.",
+      "outcome": "fail"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 0.0 and tau-grade.json reward is 0.0, so they agree. Grading basis is DB only (db_match false). The action checks 084_0 to 084_6, 084_10 and 084_11 matched; 084_7, 084_8 and 084_9 (the file-dispute calls) did not. The state diff shows 6 differences, all in debit_card_disputes: the liability amounts and the first dispute's provisional-credit fields. This matches the filing calls at steps 22, 27 and 32. banking-live-config.json shows customer_scenario_adjusted=false and no reference profile, so no simulator adjustment applies.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.12984300000000001
+}

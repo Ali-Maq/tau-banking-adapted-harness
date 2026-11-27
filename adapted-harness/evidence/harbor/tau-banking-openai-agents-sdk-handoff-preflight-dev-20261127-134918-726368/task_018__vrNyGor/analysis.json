@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_018__vrNyGor",
+  "summary": "Customer Fatima Al-Hassan (user 890389b165) asked the banking agent to find and fix wrong cash back rewards across all her credit card transactions. The agent searched the KB, looked up the user (call toolu_015UmHnQXZdckwxRaniWteng), got the time and cards, logged verification (step 8, toolu_01LTkvFn5qAEVAgJRCBLx4WW), read the internal cash-back dispute doc (step 14), and gave the customer the submit_cash_back_dispute_0589 tool (step 17, toolu_01N6U8iqZeGkXvfGYByUjK3Q). The simulated customer then called it six times in step 19 for six transactions, and all six returned success with dispute IDs, which the customer reported at step 20. The native verifier gave reward 1.0 with db_match true, and result.json also shows 1.0.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "Banking trace (role banking, openai-agents-sdk/0.26.0) has model step ids [3,4,6,7,8,9,10,12,13,14,15,17,18,21] and 9 tool steps with 19 calls. Customer trace has model step ids [2,5,11,16,19,20,22] and 1 tool step (19) with 6 calls. Together that is 25 calls, the same 25 call IDs in the same order as agent/trajectory.json. tool-hooks.jsonl has 19 assistant pre/post pairs and 6 user pre/post pairs. Its pre call IDs exactly match the traces, and every post is status executed with error false. Banking calls (shell, get_user_information_by_name, get_current_time, get_credit_card_accounts_by_user, log_verification, give_discoverable_user_tool and others) are all in banking-tools.json. The customer calls are all call_discoverable_user_tool, which is in customer-tools.json. No out-of-dictionary calls found.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "The request was to audit and correct all wrong cash back rewards. Step 8 executed log_verification with the verified identity and time 2025-11-14 03:40:00 EST. Step 17 executed give_discoverable_user_tool for submit_cash_back_dispute_0589. In step 19 the customer executed six call_discoverable_user_tool calls for txn_adea68821a1d, txn_0be1ccc37761, txn_d80aef98f532, txn_896ac64b98d7, txn_57ecc6da56c2 and txn_e647e242ce96 (the last is checked against the verifier's action list). The hooks show all six executed with no error and no retries. At step 20 the customer reported six queued disputes with IDs (dsp_e3462a840774 and others). The verifier's database check matched, which confirms the write effects. I did not rely on the agent's final message.",
+      "outcome": "pass"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 1.0 and verifier/tau-grade.json reward is 1.0, so they agree. The basis is DB only, with db_match true and db_reward 1.0. Action checks: log_verification (018_0) matched. The six submit_cash_back_dispute_0589 calls (018_2 to 018_7) matched for the transaction IDs listed above. The only unmatched action is 018_1, the generic give_discoverable_user_tool, which has action_match false. Its reward is not part of the DB-only basis, so the final reward is unaffected. The matching evidence is the trace calls at steps 8, 17 and 19.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.08069029999999999
+}

@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_015__Ztb6WZy",
+  "summary": "The customer asked for a referral link for a Crypto-Cash Back offer from a letter. The agent found no documented program and declined, then declined the closed Business Gold and Silver Zoom programs and the EcoCard, whose bonus (50) differs from the $200 the customer claimed. For the Platinum Rewards Card, the terms matched ($100, $1,500, 90 days) and the agent gave the customer get_referral_link (step 24). The customer called it at step 26 with user_id 890389b165 and card_name 'Platinum Rewards Card' and got referral ID faa78faa461cf918. The native verifier gave reward 1.0 with the DB match true.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "The banking role has 14 tool calls: 13 shell and get_current_time (step 14), plus give_discoverable_user_tool (step 24, call toolu_01LPvwqePJXMfpQhm5nJMJNx). The customer role has 1 call: call_discoverable_user_tool (step 26, toolu_01QXGFVqdoXZtb5hPE6G5GEZ). Both traces list SDK model steps. tool-hooks.jsonl has 15 pre/post pairs (30 lines) that match the call IDs, tool names and roles in order. All calls are in their role's dictionary, and I found no discrepancies.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "The agent followed the internal pre-check doc (general_009) and checked each card's KB doc. It declined Crypto-Cash Back (no doc, step 11), Business Gold (closed 2025-09-15 vs. current time 2025-11-14, step 15) and Silver Zoom (terms mismatch and closed, step 21). It stated the EcoCard terms (step 18), which the customer declined. It verified Platinum terms (doc platinum_rewards_card_008) and gave the tool at step 24 without user_id. The customer executed it at step 26 successfully, creating the referral. No errors or retries.",
+      "outcome": "pass"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 1.0 and tau-grade.json reward is 1.0, so the records agree. The reward basis is DB, with db_match true. Action check 015_1 (the user's get_referral_link call with user_id 890389b165 and Platinum Rewards Card) matched. Action check 015_0 (the assistant's give_discoverable_user_tool call) is marked unmatched, an incidental argument mismatch because the agent passed only card_name. It did not affect the reward. banking-live-config.json shows no simulator adjustment (customer_scenario_adjusted false, reference_profile null).",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.0816278
+}

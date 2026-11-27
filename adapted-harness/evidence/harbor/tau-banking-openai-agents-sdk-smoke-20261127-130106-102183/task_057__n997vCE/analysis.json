@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_057__n997vCE",
+  "summary": "The banking agent verified customer Marcus Thompson, logged the verification, looked up his accounts, opened a Blue checking account, and gave the customer the deposit_check tool. The simulated customer then deposited a $2000 check into the new account. The native grade is reward 1.0: the DB check matched and every action matched except 057_5, a give_discoverable_user_tool call that did not match exactly and did not affect the DB-based reward.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "Banking role has 28 tool calls and customer role has 1 (call_discoverable_user_tool). tool-hooks.jsonl has 28 assistant pre/post pairs and 1 user pre/post pair, which matches the traces. All banking calls (shell, get_user_information_by_email, log_verification, unlock/call_discoverable_agent_tool, give_discoverable_user_tool, get_current_time) are in banking-tools.json. The customer call is in customer-tools.json. Both traces list SDK model step ids. I did not compare call ids against trajectory.json one by one.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "The tool traces show the full sequence: log_verification, unlock and call of get_all_user_accounts, unlock and call of open_bank_account (checking, Blue Account), then give_discoverable_user_tool. The customer call deposit_check_3847 for $2000 into ac554054181e71ad succeeded (balance 0 to 2000). tau-grade.json shows db_match true. Action 057_5 was flagged as a mismatch, but this did not change the outcome.",
+      "outcome": "pass"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json's verifier reward is 1.0 and tau-grade.json's reward is 1.0. The reward basis is DB (db_reward 1.0, db_match true). 6 of 7 expected actions matched. The deposit_check call by the user matched, which is consistent with the trace.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.0414417
+}

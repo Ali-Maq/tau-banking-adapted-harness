@@ -1,0 +1,69 @@
+{
+  "role": "customer",
+  "model_backend": "openai-agents-sdk/0.26.0",
+  "model_step_ids": [
+    2,
+    12,
+    16,
+    19,
+    22,
+    26,
+    27
+  ],
+  "steps": [
+    {
+      "step_id": 26,
+      "timestamp": "2026-11-27T14:30:29.859089",
+      "source": "agent",
+      "message": "Simulated customer tool call",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01QXGFVqdoXZtb5hPE6G5GEZ",
+          "function_name": "call_discoverable_user_tool",
+          "arguments": {
+            "discoverable_tool_name": "get_referral_link",
+            "arguments": "{\"user_id\": \"890389b165\", \"card_name\": \"Platinum Rewards Card\"}"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01QXGFVqdoXZtb5hPE6G5GEZ",
+            "content": "Referral link generated successfully. Share this link with the person you want to refer.\n\nExecuted: get_referral_link\nArguments: {\n  \"user_id\": \"890389b165\",\n  \"card_name\": \"Platinum Rewards Card\"\n}\nReferral ID: faa78faa461cf918\nReferral link: [simulated referral URL]",
+            "extra": {
+              "tau_message": 41,
+              "timestamp": "2026-11-27T14:30:29.859630",
+              "execution_status": "executed",
+              "error": false,
+              "tool_hooks": [
+                {
+                  "phase": "pre",
+                  "call_id": "toolu_01QXGFVqdoXZtb5hPE6G5GEZ",
+                  "tool": "call_discoverable_user_tool",
+                  "role": "user",
+                  "timestamp": "2026-11-27T14:30:29.859173"
+                },
+                {
+                  "phase": "post",
+                  "call_id": "toolu_01QXGFVqdoXZtb5hPE6G5GEZ",
+                  "tool": "call_discoverable_user_tool",
+                  "role": "user",
+                  "timestamp": "2026-11-27T14:30:29.859650",
+                  "status": "executed",
+                  "error": false,
+                  "elapsed_ms": 0.261
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "extra": {
+        "tau_message": 40,
+        "tau_role": "user",
+        "model_backend": "openai-agents-sdk/0.26.0"
+      }
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "role": "customer",
+  "model_backend": "openai-agents-sdk/0.26.0",
+  "model_step_ids": [
+    2,
+    4,
+    10,
+    13,
+    14,
+    19
+  ],
+  "steps": [
+    {
+      "step_id": 13,
+      "timestamp": "2026-11-27T14:39:09.390565",
+      "source": "agent",
+      "message": "Simulated customer tool call",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01VMeF8eGyfsrp4kuMr2uXnq",
+          "function_name": "call_discoverable_user_tool",
+          "arguments": {
+            "discoverable_tool_name": "submit_cash_back_dispute_0589",
+            "arguments": "{\"user_id\": \"755bcb4d5d\", \"transaction_id\": \"txn_b7e2d4c5f506\"}"
+          }
+        },
+        {
+          "tool_call_id": "toolu_018m6NjtL6gtqWNKyoNVHjyt",
+          "function_name": "call_discoverable_user_tool",
+          "arguments": {
+            "discoverable_tool_name": "submit_cash_back_dispute_0589",
+            "arguments": "{\"user_id\": \"755bcb4d5d\", \"transaction_id\": \"txn_a8f1c2d3e403\"}"
+          }
+        },
+        {
+          "tool_call_id": "toolu_01FLhbMeyGtdE7Su1n1Yz8hf",
+          "function_name": "call_discoverable_user_tool",
+          "arguments": {
+            "discoverable_tool_name": "submit_cash_back_dispute_0589",
+            "arguments": "{\"user_id\": \"755bcb4d5d\", \"transaction_id\": \"txn_a8f1c2d3e410\"}"
+          }
+        },
+        {
+          "tool_call_id": "toolu_012ijcTYRuM24kpwPmv6rxz6",
+          "function_name": "call_discoverable_user_tool",
+          "arguments": {
+            "discoverable_tool_name": "submit_cash_back_dispute_0589",
+            "arguments": "{\"user_id\": \"755bcb4d5d\", \"transaction_id\": \"txn_a8f1c2d3e411\"}"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01VMeF8eGyfsrp4kuMr2uXnq",
+            "content": "Cash back dispute submitted successfully. Your case has been queued for review.\n\nExecuted: submit_cash_back_dispute_0589\nArguments: {\n  \"user_id\": \"755bcb4d5d\",\n  \"transaction_id\": \"txn_b7e2d4c5f506\"\n}\nDispute ID: dsp_f7619ed9476f\nStatus: RESOLVED - The dispute has been reviewed and approved. The transaction rewards need to be updated.",
+            "extra": {
+              "tau_message": 23,
+              "timestamp": "2026-11-27T14:39:09.391448",
+              "execution_status": "executed",
+              "error": false,
+              "tool_hooks": [
+                {
+                  "phase": "pre",
+                  "call_id": "toolu_01VMeF8eGyfsrp4kuMr2uXnq",
+                  "tool": "call_discoverable_user_tool",
+                  "role": "user",
+                  "timestamp": "2026-11-27T14:39:09.390749"
+                },
+                {
+                  "phase": "post",
+                  "call_id": "toolu_01VMeF8eGyfsrp4kuMr2uXnq",
+                  "tool": "call_discoverable_user_tool",
+                  "role": "user",
+                  "timestamp": "2026-11-27T14:39:09.391510",
+                  "status": "executed",
+                  "error": false,
+                  "elapsed_ms": 0.414
+                }
+              ]
+            }
+          },
+          {
+            "source_call_id": "toolu_018m6NjtL6gtqWNKyoNVHjyt",
+            "content": "Cash back dispute submitted successfully. Your case has been queued for review.\n\nExecuted: submit_cash_back_dispute_0589\nArguments: {\n  \"user_id\": \"755bcb4d5d\",\n  \"transaction_id\": \"txn_a8f1c2d3e403\"\n}\nDispute ID: dsp_c16631293b89\nStatus: RESOLVED - The dispute has been reviewed and approved. The transaction rewards need to be updated.",
+            "extra": {
+              "tau_message": 24,
+              "timestamp": "2026-11-27T14:39:09.392074",
+              "execution_status": "executed",
+              "error": false,
+              "tool_hooks": [
+                {
+                  "phase": "pre",
+                  "call_id": "toolu_018m6NjtL6gtqWNKyoNVHjyt",
+                  "tool": "call_discoverable_user_tool",
+                  "role": "user",
+                  "timestamp": "2026-11-27T14:39:09.391816"
+                },
+                {
+                  "phase": "post",
+                  "call_id": "toolu_018m6NjtL6gtqWNKyoNVHjyt",
+                  "tool": "call_discoverable_user_tool",
+                  "role": "user",
+                  "timestamp": "2026-11-27T14:39:09.392105",
+                  "status": "executed",
+                  "error": false,
+                  "elapsed_ms": 0.187
+                }
+              ]
+            }
+          },
+          {
+            "source_call_id": "toolu_01FLhbMeyGtdE7Su1n1Yz8hf",
+            "content": "Cash back dispute submitted successfully. Your case has been queued for review.\n\nExecuted: submit_cash_back_dispute_0589\nArguments: {\n  \"user_id\": \"755bcb4d5d\",\n  \"transaction_id\": \"txn_a8f1c2d3e410\"\n}\nDispute ID: dsp_ebffb9d8483f\nStatus: RESOLVED - The dispute has been reviewed and approved. The transaction rewards need to be updated.",
+            "extra": {
+              "tau_message": 25,
+              "timestamp": "2026-11-27T14:39:09.392530",
+              "execution_status": "executed",
+              "error": false,
+              "tool_hooks": [
+                {
+                  "phase": "pre",
+                  "call_id": "toolu_01FLhbMeyGtdE7Su1n1Yz8hf",
+                  "tool": "call_discoverable_user_tool",
+                  "role": "user",
+                  "timestamp": "2026-11-27T14:39:09.392297"
+                },
+                {
+                  "phase": "post",
+                  "call_id": "toolu_01FLhbMeyGtdE7Su1n1Yz8hf",
+                  "tool": "call_discoverable_user_tool",
+                  "role": "user",
+                  "timestamp": "2026-11-27T14:39:09.392560",
+                  "status": "executed",
+                  "error": false,
+                  "elapsed_ms": 0.155
+                }
+              ]
+            }
+          },
+          {
+            "source_call_id": "toolu_012ijcTYRuM24kpwPmv6rxz6",
+            "content": "Cash back dispute submitted successfully. Your case has been queued for review.\n\nExecuted: submit_cash_back_dispute_0589\nArguments: {\n  \"user_id\": \"755bcb4d5d\",\n  \"transaction_id\": \"txn_a8f1c2d3e411\"\n}\nDispute ID: dsp_4a1414aa6359\nStatus: RESOLVED - The dispute has been reviewed and approved. The transaction rewards need to be updated.",
+            "extra": {
+              "tau_message": 26,
+              "timestamp": "2026-11-27T14:39:09.392892",
+              "execution_status": "executed",
+              "error": false,
+              "tool_hooks": [
+                {
+                  "phase": "pre",
+                  "call_id": "toolu_012ijcTYRuM24kpwPmv6rxz6",
+                  "tool": "call_discoverable_user_tool",
+                  "role": "user",
+                  "timestamp": "2026-11-27T14:39:09.392668"
+                },
+                {
+                  "phase": "post",
+                  "call_id": "toolu_012ijcTYRuM24kpwPmv6rxz6",
+                  "tool": "call_discoverable_user_tool",
+                  "role": "user",
+                  "timestamp": "2026-11-27T14:39:09.392923",
+                  "status": "executed",
+                  "error": false,
+                  "elapsed_ms": 0.152
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "extra": {
+        "tau_message": 22,
+        "tau_role": "user",
+        "model_backend": "openai-agents-sdk/0.26.0"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_087__xaL2UQ7",
+  "summary": "Customer Marcus Thompson (task_087) reported three debit cards declined with CODE 05. The agent verified identity (steps 7-9, log_verification) and found the Blue and Green cards frozen (Blue also velocity-blocked) and the Evergreen card active with a fraud alert (step 12). The customer confirmed an unauthorized $499.99 TechZone charge (btxn_70fb52ef4e29, 11/06). The agent filed a card-present-fraud dispute (step 28, dsp_8aa70a7acbbf), closed the Evergreen card (step 29), ordered an expedited free Premium replacement (step 30, dcord_b9afcdaba8b5), cleared the Blue velocity block, and unfroze the Blue and Green cards (steps 32-33). The native verifier gave reward 1.0 with db_match true, and result.json agrees.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "Banking role has 28 SDK model steps (3-34) and 35 tool calls. trajectory.json has the same 35 call IDs, tool names and order as banking-tool-trace.json. Arguments and responses are identical between the two. tool-hooks.jsonl has 35 pre and 35 post records with the same call IDs in order. All posts show status executed and error false. All 35 calls are on tools in banking-tools.json, with no out-of-dictionary calls. The customer role has 6 SDK model steps (2, 6, 15, 20, 26, 35) and zero tool calls. customer-tool-trace.json has empty steps, and no hook records have a customer role. Zero calls is valid. Step 1 is the fixed greeting with no model step. I found no discrepancies.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "The customer wanted the declines explained, the unauthorized $499.99 charge disputed with the Evergreen card replaced, and the Blue and Green cards unfrozen. The tool results confirm each action. Step 9: verification logged. Step 28: dispute dsp_8aa70a7acbbf filed with provisional credit. Step 29: Evergreen card dbc_mt35a7c9d2_evergreen closed. Step 30: replacement card ordered. Step 32: Blue velocity block cleared and Green card unfrozen. Step 33: Blue card unfrozen. All calls returned success with no errors or retries. The agent checked card status (step 12), transactions (step 18) and existing disputes (step 24) before acting. The verifier's DB check confirms the final database state matched. The action list shows several action_match=false entries (087_5b, 087_7, 087_9, 087_14, 087_16, 087_18). Those calls were made with the same arguments but in a different order. They were batched or reordered, and the DB-only reward basis was unaffected.",
+      "outcome": "pass"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 1.0 and tau-grade.json reward is 1.0, so they agree. reward_basis is DB only: db_check.db_match is true with db_reward 1.0. env_assertions is empty. The unmatched action_checks listed above did not affect the reward. The trace evidence supports the DB match: the write calls at steps 9, 28, 29, 30, 32 and 33 all succeeded.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.1098376
+}

@@ -1,0 +1,71 @@
+{
+  "reward_basis": [
+    "DB"
+  ],
+  "banking_db_match": false,
+  "customer_db_match": false,
+  "difference_count": 5,
+  "differences": [
+    {
+      "change": "dictionary_item_added",
+      "path": [
+        "accounts",
+        "data",
+        "ea5af121ea163b18"
+      ],
+      "actual": {
+        "account_class": "Gold Account",
+        "account_type": "savings",
+        "status": "OPEN"
+      }
+    },
+    {
+      "change": "dictionary_item_added",
+      "path": [
+        "credit_card_applications",
+        "data",
+        "8ae7a8800ac7f369"
+      ],
+      "actual": {
+        "card_type": "Gold Rewards Card",
+        "status": "PENDING"
+      }
+    },
+    {
+      "change": "dictionary_item_removed",
+      "path": [
+        "accounts",
+        "data",
+        "4ba63ba5b4a98c12"
+      ],
+      "expected": {
+        "account_class": "Green Account",
+        "account_type": "savings",
+        "status": "OPEN"
+      }
+    },
+    {
+      "change": "dictionary_item_removed",
+      "path": [
+        "credit_card_applications",
+        "data",
+        "fa1d54d3bbe559de"
+      ],
+      "expected": {
+        "card_type": "Silver Rewards Card",
+        "status": "PENDING"
+      }
+    },
+    {
+      "change": "values_changed",
+      "path": [
+        "accounts",
+        "data",
+        "chk_rp65a7b3c4",
+        "closure_reason"
+      ],
+      "expected": "Customer requested closure",
+      "actual": "Customer wants to replace Light Blue Account with a checking account with better benefits"
+    }
+  ]
+}

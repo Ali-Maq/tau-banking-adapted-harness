@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_101__Z3mh5mx",
+  "summary": "Customer Nalini Krishnamurthy wanted to refer four people before year-end and get the best combined bonus per referral. The agent looked her up by name (step 5), fetched the time and referral history (step 6), logged verification after she gave phone and email (step 7), and researched referral terms in the docs via shell. In step 9 it explained the limits (2 bonuses per rolling 9 days, plus an annual cap). In step 15 it recommended Purple Account for Vikram and Sky Blue Account for TechFlow for the two referrals she can make now. The simulated customer then called submit_referral for Purple Account and Sky Blue Account (step 16, both succeeded) and ended the conversation. The native verifier gave reward 1.0, with DB match true and all four action checks matched.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "The banking trace has model steps 3,5,6,7,8,9,11,12,13,14,15 and 8 tool steps. They hold 14 calls (get_user_information_by_name, get_current_time, get_referrals_by_user, log_verification and 10 shell calls). The customer trace has model steps 2,4,10,16,17 and 1 tool step with 2 submit_referral calls. tool-hooks.jsonl has 14 assistant pre/post pairs and 2 user pre/post pairs, matching the trajectory call IDs and roles. All calls are in the owning role's dictionary, and both traces show openai-agents-sdk/0.26.0 model steps. No discrepancies found.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "Identity was verified with two matching fields (phone and email) against the record from step 5. log_verification ran at step 7 with the current time 2025-11-14 03:40 EST from step 6. get_referrals_by_user ran at step 6. The agent explained the rolling and annual limits and recommended accounts, and it did not submit anything itself. The customer then submitted Purple Account and Sky Blue Account referrals at step 16, and both returned success with status NO_PROGRESS. No errors or retries occurred. The customer's closing message confirms the two submissions.",
+      "outcome": "pass"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 1.0 and verifier/tau-grade.json reward is 1.0. The basis is DB, with db_match true. Action checks 101_0 log_verification, 101_1 get_referrals_by_user, 101_2 submit_referral Purple Account and 101_3 submit_referral Sky Blue Account all matched, and these correspond to trajectory steps 7, 6 and 16. banking-live-config.json shows customer_scenario_adjusted false, so there was no simulator adjustment. No tau-state-diff.json exists, as expected for a pass.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.065416
+}

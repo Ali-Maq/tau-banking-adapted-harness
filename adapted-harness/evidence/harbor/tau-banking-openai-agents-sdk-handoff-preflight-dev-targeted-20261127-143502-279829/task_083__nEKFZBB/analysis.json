@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_083__nEKFZBB",
+  "summary": "Customer Diana Kowalski asked to dispute four debit-card charges across her Blue and Green checking accounts (ATM short-dispense, goods not received, duplicate coffee charge, and a PIN-shared unauthorized GameStop purchase). The banking agent verified her via get_user_information_by_name (step 7) and log_verification (step 8), pulled accounts, transactions and cards (steps 9-12), confirmed the charges with her (steps 13-14) and gathered missing details (steps 16-17). It filed four disputes in one parallel batch (step 18: dsp_c6862fde0964 $150 ATM with provisional credit, dsp_b0245aaeb743 $189.50 no credit, dsp_d48db18d79a9 $67.25 with credit, dsp_d4d39aa4f2df $425 freeze pending investigation) and then froze the Green card dbc_dk83f5c2a1_gff (step 19, status FROZEN). The native verifier scored 1.0, ACTION basis, with all 12 action checks matching and DB match true. The live config shows an adjusted customer scenario (dev-reference-v2); this trial's conversation was evaluated as played and it matched that reference.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "Banking role: 25 tool calls (steps 3-19), all in banking-tools.json (shell, get_user_information_by_name, get_current_time, log_verification, unlock/call_discoverable_agent_tool). Ordered call IDs in banking-tool-trace.json match trajectory.json, and tool-hooks.jsonl has 25 pre and 25 post hooks for exactly those IDs, with no errors and status executed. Model steps are present for both roles: banking steps 3-5,7-13,15,16,18,19,20,22; customer steps 2,6,14,17,21,23. Customer made zero tool calls, which is valid, and its trace is empty. No out-of-dictionary calls. Hook records carry only IDs, tool names and timing; the arguments and responses come from the trace files.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "The request was four Reg E debit disputes. Step 8 logged verification after the name lookup matched DOB, email and phone. Step 18 filed all four disputes with correct categories, amounts, dates, provisional-credit eligibility and card actions, and every call returned a dispute ID with no error or retry. Step 19 froze the Green card, as the policy for the PIN-shared dispute requires; the result returned status FROZEN. The disputes' tool outputs were the confirmation, and step 22 only restated them. Nothing is missing or incorrect.",
+      "outcome": "pass"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 1.0 and verifier/tau-grade.json reward is 1.0. The grade has db_match true, and the ACTION checks 083_0 through 083_9 plus the freeze unlock and freeze call (083_freeze_unlock, 083_freeze_green) all have action_match true. These correspond to trajectory steps 8-12, 15, 18 and 19. The customer scenario adjustment in banking-live-config.json did not conflict with the conversation.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.08384240000000001
+}

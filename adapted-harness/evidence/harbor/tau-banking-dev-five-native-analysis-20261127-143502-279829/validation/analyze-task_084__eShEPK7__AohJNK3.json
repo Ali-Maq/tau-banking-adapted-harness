@@ -1,0 +1,22 @@
+{
+  "id": "4636f95b-a482-4877-b8b1-bf676b120f3e",
+  "task_name": "analyze-task_084__eShEPK7",
+  "trial_name": "analyze-task_084__eShEPK7__AohJNK3",
+  "agent_info": {
+    "name": "claude-code",
+    "version": "2.1.332",
+    "model_info": {
+      "name": "claude-sonnet-5-5",
+      "provider": "anthropic"
+    }
+  },
+  "verifier_result": {
+    "rewards": {
+      "reward": 1.0
+    }
+  },
+  "reward_valid": true,
+  "started_at": "2026-11-27T19:38:52.301993Z",
+  "finished_at": "2026-11-27T19:40:46.092005Z",
+  "exception_info": null
+}

@@ -1,0 +1,22 @@
+{
+  "id": "659f1278-dd13-42f3-bb15-3d9e07a35513",
+  "task_name": "analyze-task_072__EuzDUZy",
+  "trial_name": "analyze-task_072__EuzDUZy__aUGUAji",
+  "agent_info": {
+    "name": "claude-code",
+    "version": "2.1.332",
+    "model_info": {
+      "name": "claude-sonnet-5-5",
+      "provider": "anthropic"
+    }
+  },
+  "verifier_result": {
+    "rewards": {
+      "reward": 1.0
+    }
+  },
+  "reward_valid": true,
+  "started_at": "2026-11-27T18:11:27.145228Z",
+  "finished_at": "2026-11-27T18:12:49.030254Z",
+  "exception_info": null
+}

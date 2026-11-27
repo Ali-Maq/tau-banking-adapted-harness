@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_071__zdex8MN",
+  "summary": "Customer Yumi Tanaka (yt71c9e4f2) asked to open a business checking account (mobile deposits >= $10k/day, $0 overdraft fee, min balance < $10k, APY >= 1%) and a business savings account (same-day ACH, < $50k minimum, wire fee <= $15). The agent verified identity (step 9 log_verification), listed accounts (steps 11-12), recommended Lime Green and Gold Saver (steps 17, 22), and opened Lime Green business_checking and Gold Saver business_savings in step 25 (both returned success). The native verifier gave reward 0.0: the Gold Saver open matched (071_5) but the checking open did not (071_4 expected Sky Blue). The agent had read the November promotion (step 8) that ranks Sky Blue first. It ruled Sky Blue out in step 17 because it could not confirm the studio's formation date, even though the customer said they opened their Cobalt Blue account about two months ago (step 14).",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "Banking trace has 20 SDK model steps (3-5,7-13,15-17,19-22,24-26) and 15 tool-bearing steps (3,4,7,8,9,10,11,12,15,16,19,20,21,24,25) with 19 tool calls. Customer trace has 6 model steps (2,6,14,18,23,27) and zero tool calls, which is valid. The 19 banking call IDs in trajectory.json match tool-hooks.jsonl in order, and each has a pre hook and a post hook (status executed, error false). All calls use role assistant, and every tool name (shell, get_user_information_by_email, get_current_time, log_verification, unlock_discoverable_agent_tool, call_discoverable_agent_tool) is in banking-tools.json. No calls fall outside a role's dictionary. The customer dictionary has only call_discoverable_user_tool, which was never called. Original arguments and responses appear in trajectory observations.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "Step 25 (calls toolu_01Fmq35igcz5NWbqSsRpadcZ and toolu_01M3o9KPEFhBj56UW2e4zew1) opened Lime Green business_checking (account d167c140f71174ef) and Gold Saver business_savings (account 00babd93acc4dd4e), both successful with no errors or retries. Verifier action_checks: log_verification, both unlock calls and get_all_user_accounts passed. open_bank_account for Lime Green (071_4, expected Sky Blue) failed and Gold Saver (071_5) matched. db_match is false. The incorrect action is the checking class. Sky Blue offers $25k mobile deposits and 1.25% APY. The step 8 promotion note ranks it first when it meets all requirements, and the agent excluded it in step 17 as unconfirmed for a startup-age limit even though the customer's Cobalt Blue was opened about two months earlier (step 14). No post-open verification call was made, and the final message in step 26 relies on the step 25 results.",
+      "outcome": "fail"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 0.0 and verifier/tau-grade.json reward is 0.0, so they agree. The grade is driven by the DB criterion (reward_basis DB, db_match false, db_reward 0.0), caused by the mismatched open_bank_account action 071_4 (Lime Green instead of the expected Sky Blue business_checking). The other five actions matched, and env_assertions are empty. This is backed by the step 25 trace result.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.09950300000000001
+}

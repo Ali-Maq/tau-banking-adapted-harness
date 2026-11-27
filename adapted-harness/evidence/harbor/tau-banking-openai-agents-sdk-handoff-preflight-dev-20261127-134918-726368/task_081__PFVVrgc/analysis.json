@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_081__PFVVrgc",
+  "summary": "Customer Taylor Morrison reported a stolen wallet and asked to freeze five cards (3 debit, 2 credit) while also asking twice for a human transfer (steps 3, 8; customer tool calls toolu_01HY9..., toolu_012Ke...). The banking agent declined to transfer at first, verified the customer (log_verification, step 12), froze all three debit cards (step 20), unfroze the Green card (step 24), hit 'cannot be closed: FROZEN' errors for blue/gff closes (step 33), unfroze them (step 34) and closed them as stolen (step 35). It then ordered a Blue debit replacement (step 41), replaced the Gold and Eco credit cards (step 46), filed three fraud disputes (step 55), and transferred to a human at step 62 after the customer asked again (steps 57, 60). The native verifier gave reward 0.0 because the DB check failed (db_match=false), even though 36 of 39 action checks matched.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "Trajectory has 51 tool calls: banking role 47 (banking-tool-trace.json, 45 model_step_ids from openai-agents-sdk/0.26.0), customer role 4 (all request_human_agent_transfer at steps 2, 7, 57, 60; 18 customer model steps). The ordered call IDs and names in trajectory.json equal the union of the two role traces. Every banking tool name is in banking-tools.json (15 tools) and every customer tool is in customer-tools.json (3 tools). tool-hooks.jsonl has 102 entries (94 assistant, 8 user): a pre and a post hook for every call ID, all status 'executed' with error=false. The tool-level errors at step 33 are the tool's own responses and were hooked normally. No discrepancies and no out-of-dictionary calls found.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "The task was a stolen-wallet response. The agent's writes did execute: freezes (step 20), unfreeze of green (24), closure of blue/gff after a retry (33 error, 34 unfreeze, 35 closed), debit order dcord_c24ac094d08f (41), credit replacements ccord_5e9ba8056f7d and ccord_d6ab0d75a1af (46), disputes dsp_5c21aa6b8e55, dsp_3b918c9c02d5, dsp_d20972e8adca (55), final transfer (62). The verifier shows these matched, but db_check db_match=false. The only unmatched expected actions are 081_9, 081_10 and 081_11: unlock get_bank_account_transactions_9173 and calling it for chk_tm92c4d7e8_blue and chk_tm92c4d7e8_gff. The agent never called them (no such call in the trajectory). It also did not review debit account transactions for fraud. Those calls are the missing actions. The agent also ignored the customer's first two transfer requests and went through an unnecessary freeze-then-close retry, though the verifier matched the final sequence. Task not completed per the native DB check.",
+      "outcome": "fail"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 0.0 and verifier/tau-grade.json reward is 0.0, so they agree. reward_basis is ['DB'] with DB 0.0 and db_check {db_match:false, db_reward:0.0}. Action checks 081_9, 081_10 and 081_11 (get_bank_account_transactions_9173 unlock and calls) have action_match=false; all others matched. The trace shows those calls were never made, which is consistent with the failed DB comparison.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.116152
+}

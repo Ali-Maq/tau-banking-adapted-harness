@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_015__D35t3qS",
+  "summary": "The customer asked for a referral link for a card offer. They tried Crypto-Cash Back (no documented program), Business Gold Rewards (closed 2025-09-15, checked against get_current_time of 2025-11-14), EcoCard ($50 documented vs $200 claimed) and Silver Zoom (terms differ and closed). Platinum Rewards matched the documented terms ($100, $1,500 in 90 days). The agent asked for two identifiers; the customer gave only a phone number plus user ID, which get_user_information_by_id (step 23) confirmed matches the phone. The agent refused to proceed, then transferred to a human at step 28. The native verifier gave reward 0.0 because the database lacked the expected Platinum referral and the give/call of get_referral_link.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "Banking role has 12 tool calls (9 shell, get_current_time step 11, get_user_information_by_id step 23, transfer_to_human_agents step 28). tool-hooks.jsonl has 24 records, a pre and post hook for each of the 12 calls, all executed with no errors. All of these tools are in banking-tools.json. The customer role has 0 calls, which is valid. Model steps are recorded for both roles via openai-agents-sdk/0.26.0: banking steps 3-29 and customer steps 2,9,13,16,19,22,25,27,30. The call IDs and order in the traces match trajectory.json. No calls fall outside a role's dictionary.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "The requested operation was a referral link, which means giving the get_referral_link discoverable user tool. The agent read the Platinum document at step 20 and confirmed the terms matched at step 21. It asked for two identifiers at step 21 and looked up the user at step 23 (the phone matched). At steps 24 and 26 it declined to continue on one identifier. It then transferred at step 28, so give_discoverable_user_tool was never called. The customer simulator also made no call_discoverable_user_tool call. The missing actions are 015_0 (give get_referral_link) and 015_1 (user calls it for 890389b165 / Platinum Rewards Card). The final message does not claim the link was provided. A conflict is visible: the customer could supply only a phone number, yet the reference expects the tool to be given and called. The files do not show how the reference treats verification, so it is uncertain whether the refusal was a policy error or the reference simply ignores it.",
+      "outcome": "fail"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 0.0 and verifier/tau-grade.json reward is 0.0, so they agree. reward_basis is DB, with db_match false. Both action checks, 015_0 and 015_1, have action_match false. tau-state-diff.json shows three expected items missing from the final state: the referrals entry for 'Platinum Rewards Card', the user_discoverable_tool_calls entry (get_referral_link, CALLED) and the user_discoverable_tools entry (get_referral_link, GIVEN). This matches the trace, where neither tool was given or called. The config shows customer_scenario_adjusted false, so no simulator adjustment applies.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.09495360000000001
+}

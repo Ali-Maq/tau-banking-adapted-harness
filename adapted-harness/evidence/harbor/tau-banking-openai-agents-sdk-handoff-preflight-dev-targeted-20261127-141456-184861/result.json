@@ -1,0 +1,55 @@
+{
+  "id": "de22f4e7-4c18-4466-a249-0f01f1b1978d",
+  "started_at": "2026-11-27T14:14:56.911962",
+  "updated_at": "2026-11-27T14:21:00.030764",
+  "finished_at": "2026-11-27T14:21:00.030764",
+  "n_total_trials": 12,
+  "stats": {
+    "n_completed_trials": 12,
+    "n_errored_trials": 1,
+    "n_running_trials": 0,
+    "n_pending_trials": 0,
+    "n_cancelled_trials": 0,
+    "n_retries": 0,
+    "evals": {
+      "tau-banking-openai-agents-sdk__tau-banking-openai-agents-sdk-handoff-preflight-dev-targeted-20261127-141456-184861": {
+        "n_trials": 11,
+        "n_errors": 1,
+        "metrics": [
+          {
+            "mean": 0.2727272727272727
+          }
+        ],
+        "pass_at_k": {},
+        "reward_stats": {
+          "reward": {
+            "0.0": [
+              "task_015__kZWDgB5",
+              "task_026__5YLmRVA",
+              "task_066__rbsv98j",
+              "task_070__rbUAq5f",
+              "task_071__ie99TSn",
+              "task_082__LsmEfKY",
+              "task_083__KkEvs5N",
+              "task_084__GJjYMGN"
+            ],
+            "1.0": [
+              "task_078__Ho6VmK5",
+              "task_081__W6cibdH",
+              "task_101__MjoweMD"
+            ]
+          }
+        },
+        "exception_stats": {
+          "RuntimeError": [
+            "task_048__kNFfNgC"
+          ]
+        }
+      }
+    },
+    "n_input_tokens": null,
+    "n_cache_tokens": null,
+    "n_output_tokens": null,
+    "cost_usd": null
+  }
+}

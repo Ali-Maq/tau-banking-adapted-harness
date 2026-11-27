@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_072__EuzDUZy",
+  "summary": "Customer Liang Jinhai (lj82d4f1a9) reported incorrect November ATM fees on a Bluest and a Light Green checking account. The agent searched the KB (steps 3-4), verified identity with DOB and phone (step 6), logged verification (step 9, toolu_011mnNsdvLSUTSZzr2k1sUaP), unlocked and called the account and transaction lookups (steps 10-12), read product docs (12-13), then unlocked apply_checking_account_credit_5829 and issued fee_refund credits of $14.00 to chk_lj82d4f1a9 and $3.50 to chk_538bfb9cba (step 15). Both credits returned success with new balances. The native verifier matched all 9 expected actions and the DB state, giving reward 1.0, which matches result.json.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "Banking role has SDK model steps [3,4,5,7-16,18,20] and 16 tool calls, which match the trajectory's agent tool calls in order (shell, lookups, log_verification, unlock/call_discoverable, credits). Each of the 16 call IDs has a pre and a post hook (32 lines in tool-hooks.jsonl, all status executed, error false, role assistant). Every tool used (shell, get_user_information_by_name, get_current_time, log_verification, unlock_discoverable_agent_tool, call_discoverable_agent_tool) is in banking-tools.json. Customer role has SDK model steps [2,6,17,19,21], 0 tool calls, an empty customer-tools.json, and no hooks; zero calls is valid. No discrepancies or out-of-dictionary calls.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "The requested change was review and correction of wrongly charged ATM fees. Step 15 executed apply_checking_account_credit_5829 twice: toolu_01Uxz2PXbZDscefbm2Qyy1mM gave txn_c23cb7ee097281e4 (+$14.00, 127450 to 127464) on chk_lj82d4f1a9, and toolu_01YBcBFgct4PAW2hCyANtQdw gave txn_58833f56abbc6a61 (+$3.50, 1847.50 to 1851.00) on chk_538bfb9cba. These followed transaction retrievals in step 12 and doc review in steps 12-13. No errors or retries. The tool results prove the DB change, and the verifier's db_match=true agrees. The agent made no post-credit transaction recheck, but the credit responses show the balances.",
+      "outcome": "pass"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 1.0 and verifier/tau-grade.json reward is 1.0. The grade is driven by db_check (db_match true, db_reward 1.0) and action_checks 072_0 to 072_8 all matched: log_verification, the unlock/call pairs for accounts and transactions (both accounts), and the credits of 14.00 and 3.50. These match the trace calls in steps 9-15. There were no env assertions.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.07297970000000001
+}

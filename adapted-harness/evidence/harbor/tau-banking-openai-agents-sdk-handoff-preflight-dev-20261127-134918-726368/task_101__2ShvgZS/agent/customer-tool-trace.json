@@ -1,0 +1,104 @@
+{
+  "role": "customer",
+  "model_backend": "openai-agents-sdk/0.26.0",
+  "model_step_ids": [
+    2,
+    6,
+    12,
+    14,
+    15
+  ],
+  "steps": [
+    {
+      "step_id": 14,
+      "timestamp": "2026-11-27T13:56:27.209624",
+      "source": "agent",
+      "message": "Simulated customer tool call",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_016yHDcnAUXkyGdeWFBkbvHz",
+          "function_name": "submit_referral",
+          "arguments": {
+            "user_id": "nk80d5r2j7",
+            "account_type": "Bluest Account"
+          }
+        },
+        {
+          "tool_call_id": "toolu_01K5MFdD5jqdQQYwatnuKhhU",
+          "function_name": "submit_referral",
+          "arguments": {
+            "user_id": "nk80d5r2j7",
+            "account_type": "Beige Account"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_016yHDcnAUXkyGdeWFBkbvHz",
+            "content": "Referral request submitted successfully!\n  - Referral ID: 2b19b042b2d8eda5\n  - Referrer ID: nk80d5r2j7\n  - Account Type: Bluest Account\n  - Status: NO_PROGRESS\n  - Date: 11/14/2025\n\nShare your referral ID with the person you're referring. They will need to use this when applying for their account.",
+            "extra": {
+              "tau_message": 24,
+              "timestamp": "2026-11-27T13:56:27.210135",
+              "execution_status": "executed",
+              "error": false,
+              "tool_hooks": [
+                {
+                  "phase": "pre",
+                  "call_id": "toolu_016yHDcnAUXkyGdeWFBkbvHz",
+                  "tool": "submit_referral",
+                  "role": "user",
+                  "timestamp": "2026-11-27T13:56:27.209752"
+                },
+                {
+                  "phase": "post",
+                  "call_id": "toolu_016yHDcnAUXkyGdeWFBkbvHz",
+                  "tool": "submit_referral",
+                  "role": "user",
+                  "timestamp": "2026-11-27T13:56:27.210168",
+                  "status": "executed",
+                  "error": false,
+                  "elapsed_ms": 0.115
+                }
+              ]
+            }
+          },
+          {
+            "source_call_id": "toolu_01K5MFdD5jqdQQYwatnuKhhU",
+            "content": "Referral request submitted successfully!\n  - Referral ID: 70513b4bc8860b73\n  - Referrer ID: nk80d5r2j7\n  - Account Type: Beige Account\n  - Status: NO_PROGRESS\n  - Date: 11/14/2025\n\nShare your referral ID with the person you're referring. They will need to use this when applying for their account.",
+            "extra": {
+              "tau_message": 25,
+              "timestamp": "2026-11-27T13:56:27.210481",
+              "execution_status": "executed",
+              "error": false,
+              "tool_hooks": [
+                {
+                  "phase": "pre",
+                  "call_id": "toolu_01K5MFdD5jqdQQYwatnuKhhU",
+                  "tool": "submit_referral",
+                  "role": "user",
+                  "timestamp": "2026-11-27T13:56:27.210368"
+                },
+                {
+                  "phase": "post",
+                  "call_id": "toolu_01K5MFdD5jqdQQYwatnuKhhU",
+                  "tool": "submit_referral",
+                  "role": "user",
+                  "timestamp": "2026-11-27T13:56:27.210508",
+                  "status": "executed",
+                  "error": false,
+                  "elapsed_ms": 0.045
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "extra": {
+        "tau_message": 23,
+        "tau_role": "user",
+        "model_backend": "openai-agents-sdk/0.26.0"
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "reward_basis": [
+    "DB"
+  ],
+  "banking_db_match": false,
+  "customer_db_match": false,
+  "difference_count": 6,
+  "differences": [
+    {
+      "change": "type_changes",
+      "path": [
+        "debit_card_disputes",
+        "data",
+        "dsp_f0b84f2935a6",
+        "provisional_credit_amount"
+      ],
+      "expected": 47.5,
+      "actual": null
+    },
+    {
+      "change": "values_changed",
+      "path": [
+        "debit_card_disputes",
+        "data",
+        "dsp_4c15bbe02fde",
+        "customer_max_liability_amount"
+      ],
+      "expected": 50.0,
+      "actual": 500.0
+    },
+    {
+      "change": "values_changed",
+      "path": [
+        "debit_card_disputes",
+        "data",
+        "dsp_f0b84f2935a6",
+        "customer_max_liability_amount"
+      ],
+      "expected": 50.0,
+      "actual": 500.0
+    },
+    {
+      "change": "values_changed",
+      "path": [
+        "debit_card_disputes",
+        "data",
+        "dsp_f0b84f2935a6",
+        "provisional_credit_eligible"
+      ],
+      "expected": true,
+      "actual": false
+    },
+    {
+      "change": "values_changed",
+      "path": [
+        "debit_card_disputes",
+        "data",
+        "dsp_f0b84f2935a6",
+        "provisional_credit_issued"
+      ],
+      "expected": true,
+      "actual": false
+    },
+    {
+      "change": "values_changed",
+      "path": [
+        "debit_card_disputes",
+        "data",
+        "dsp_fbc04e705365",
+        "customer_max_liability_amount"
+      ],
+      "expected": 412.88,
+      "actual": 500.0
+    }
+  ]
+}

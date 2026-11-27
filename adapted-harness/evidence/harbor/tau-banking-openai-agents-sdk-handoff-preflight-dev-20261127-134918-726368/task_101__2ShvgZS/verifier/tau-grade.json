@@ -1,0 +1,82 @@
+{
+  "reward": 0.0,
+  "db_check": {
+    "db_match": false,
+    "db_reward": 0.0
+  },
+  "env_assertions": [],
+  "action_checks": [
+    {
+      "action": {
+        "action_id": "101_0",
+        "requestor": "assistant",
+        "name": "log_verification",
+        "arguments": {
+          "name": "Nalini Krishnamurthy",
+          "user_id": "nk80d5r2j7",
+          "address": "[redacted]",
+          "email": "[redacted]",
+          "phone_number": "[redacted]",
+          "date_of_birth": "[redacted]",
+          "time_verified": "2025-11-14 03:40:00 EST"
+        }
+      },
+      "action_match": true,
+      "action_reward": 1.0,
+      "tool_type": "write"
+    },
+    {
+      "action": {
+        "action_id": "101_1",
+        "requestor": "assistant",
+        "name": "get_referrals_by_user",
+        "arguments": {
+          "user_id": "nk80d5r2j7"
+        }
+      },
+      "action_match": true,
+      "action_reward": 1.0,
+      "tool_type": "read"
+    },
+    {
+      "action": {
+        "action_id": "101_2",
+        "requestor": "user",
+        "name": "submit_referral",
+        "arguments": {
+          "user_id": "nk80d5r2j7",
+          "account_type": "Purple Account"
+        }
+      },
+      "action_match": false,
+      "action_reward": 0.0,
+      "tool_type": "write"
+    },
+    {
+      "action": {
+        "action_id": "101_3",
+        "requestor": "user",
+        "name": "submit_referral",
+        "arguments": {
+          "user_id": "nk80d5r2j7",
+          "account_type": "Sky Blue Account"
+        }
+      },
+      "action_match": false,
+      "action_reward": 0.0,
+      "tool_type": "write"
+    }
+  ],
+  "reward_basis": [
+    "DB"
+  ],
+  "reward_breakdown": {
+    "DB": 0.0
+  },
+  "info": {
+    "env": null,
+    "nl": null,
+    "communicate": null,
+    "action": null
+  }
+}

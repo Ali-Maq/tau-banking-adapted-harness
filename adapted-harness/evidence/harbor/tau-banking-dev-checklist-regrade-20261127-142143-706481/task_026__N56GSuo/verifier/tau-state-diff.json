@@ -1,0 +1,336 @@
+{
+  "reward_basis": [
+    "DB"
+  ],
+  "banking_db_match": false,
+  "customer_db_match": false,
+  "difference_count": 28,
+  "differences": [
+    {
+      "change": "dictionary_item_added",
+      "path": [
+        "cash_back_disputes",
+        "data",
+        "dsp_09a10504c701"
+      ],
+      "actual": {
+        "status": "RESOLVED",
+        "transaction_id": "txn_a8f1c2d3e414"
+      }
+    },
+    {
+      "change": "dictionary_item_added",
+      "path": [
+        "cash_back_disputes",
+        "data",
+        "dsp_3c470d96eed2"
+      ],
+      "actual": {
+        "status": "RESOLVED",
+        "transaction_id": "txn_b7e2d4c5f512"
+      }
+    },
+    {
+      "change": "dictionary_item_added",
+      "path": [
+        "cash_back_disputes",
+        "data",
+        "dsp_5a7f24f34d23"
+      ],
+      "actual": {
+        "status": "RESOLVED",
+        "transaction_id": "txn_a8f1c2d3e404"
+      }
+    },
+    {
+      "change": "dictionary_item_added",
+      "path": [
+        "cash_back_disputes",
+        "data",
+        "dsp_765604a736a2"
+      ],
+      "actual": {
+        "status": "RESOLVED",
+        "transaction_id": "txn_a8f1c2d3e402"
+      }
+    },
+    {
+      "change": "dictionary_item_added",
+      "path": [
+        "cash_back_disputes",
+        "data",
+        "dsp_a04ee30a998e"
+      ],
+      "actual": {
+        "status": "RESOLVED",
+        "transaction_id": "txn_a8f1c2d3e406"
+      }
+    },
+    {
+      "change": "dictionary_item_added",
+      "path": [
+        "cash_back_disputes",
+        "data",
+        "dsp_a822dd5ba553"
+      ],
+      "actual": {
+        "status": "RESOLVED",
+        "transaction_id": "txn_b7e2d4c5f507"
+      }
+    },
+    {
+      "change": "dictionary_item_added",
+      "path": [
+        "cash_back_disputes",
+        "data",
+        "dsp_b11e3aaaa09d"
+      ],
+      "actual": {
+        "status": "RESOLVED",
+        "transaction_id": "txn_b7e2d4c5f509"
+      }
+    },
+    {
+      "change": "dictionary_item_added",
+      "path": [
+        "cash_back_disputes",
+        "data",
+        "dsp_c0600d38edab"
+      ],
+      "actual": {
+        "status": "RESOLVED",
+        "transaction_id": "txn_b7e2d4c5f503"
+      }
+    },
+    {
+      "change": "dictionary_item_added",
+      "path": [
+        "cash_back_disputes",
+        "data",
+        "dsp_e2f157288678"
+      ],
+      "actual": {
+        "status": "RESOLVED",
+        "transaction_id": "txn_a8f1c2d3e409"
+      }
+    },
+    {
+      "change": "dictionary_item_added",
+      "path": [
+        "user_discoverable_tool_calls",
+        "data",
+        "1bb4398e6362e438"
+      ],
+      "actual": {
+        "status": "CALLED",
+        "tool_name": "submit_cash_back_dispute_0589"
+      }
+    },
+    {
+      "change": "dictionary_item_added",
+      "path": [
+        "user_discoverable_tool_calls",
+        "data",
+        "2c1f826e46a9e4a7"
+      ],
+      "actual": {
+        "status": "CALLED",
+        "tool_name": "submit_cash_back_dispute_0589"
+      }
+    },
+    {
+      "change": "dictionary_item_added",
+      "path": [
+        "user_discoverable_tool_calls",
+        "data",
+        "2f2dd6f0fb43be9e"
+      ],
+      "actual": {
+        "status": "CALLED",
+        "tool_name": "submit_cash_back_dispute_0589"
+      }
+    },
+    {
+      "change": "dictionary_item_added",
+      "path": [
+        "user_discoverable_tool_calls",
+        "data",
+        "38275731fe4cb087"
+      ],
+      "actual": {
+        "status": "CALLED",
+        "tool_name": "submit_cash_back_dispute_0589"
+      }
+    },
+    {
+      "change": "dictionary_item_added",
+      "path": [
+        "user_discoverable_tool_calls",
+        "data",
+        "3ce44aaaf9d400ab"
+      ],
+      "actual": {
+        "status": "CALLED",
+        "tool_name": "submit_cash_back_dispute_0589"
+      }
+    },
+    {
+      "change": "dictionary_item_added",
+      "path": [
+        "user_discoverable_tool_calls",
+        "data",
+        "3f1c9f7d53fef35e"
+      ],
+      "actual": {
+        "status": "CALLED",
+        "tool_name": "submit_cash_back_dispute_0589"
+      }
+    },
+    {
+      "change": "dictionary_item_added",
+      "path": [
+        "user_discoverable_tool_calls",
+        "data",
+        "4f96699f14e2f756"
+      ],
+      "actual": {
+        "status": "CALLED",
+        "tool_name": "submit_cash_back_dispute_0589"
+      }
+    },
+    {
+      "change": "dictionary_item_added",
+      "path": [
+        "user_discoverable_tool_calls",
+        "data",
+        "e2ff67935a1214f6"
+      ],
+      "actual": {
+        "status": "CALLED",
+        "tool_name": "submit_cash_back_dispute_0589"
+      }
+    },
+    {
+      "change": "dictionary_item_added",
+      "path": [
+        "user_discoverable_tool_calls",
+        "data",
+        "ef685becdd07ea1d"
+      ],
+      "actual": {
+        "status": "CALLED",
+        "tool_name": "submit_cash_back_dispute_0589"
+      }
+    },
+    {
+      "change": "values_changed",
+      "path": [
+        "credit_card_transaction_history",
+        "data",
+        "txn_a8f1c2d3e402",
+        "rewards_earned"
+      ],
+      "expected": "1100 points",
+      "actual": "1099 points"
+    },
+    {
+      "change": "values_changed",
+      "path": [
+        "credit_card_transaction_history",
+        "data",
+        "txn_a8f1c2d3e404",
+        "rewards_earned"
+      ],
+      "expected": "160 points",
+      "actual": "159 points"
+    },
+    {
+      "change": "values_changed",
+      "path": [
+        "credit_card_transaction_history",
+        "data",
+        "txn_a8f1c2d3e406",
+        "rewards_earned"
+      ],
+      "expected": "255 points",
+      "actual": "254 points"
+    },
+    {
+      "change": "values_changed",
+      "path": [
+        "credit_card_transaction_history",
+        "data",
+        "txn_a8f1c2d3e409",
+        "rewards_earned"
+      ],
+      "expected": "314 points",
+      "actual": "313 points"
+    },
+    {
+      "change": "values_changed",
+      "path": [
+        "credit_card_transaction_history",
+        "data",
+        "txn_a8f1c2d3e411",
+        "rewards_earned"
+      ],
+      "expected": "1500 points",
+      "actual": "1499 points"
+    },
+    {
+      "change": "values_changed",
+      "path": [
+        "credit_card_transaction_history",
+        "data",
+        "txn_a8f1c2d3e414",
+        "rewards_earned"
+      ],
+      "expected": "50 points",
+      "actual": "49 points"
+    },
+    {
+      "change": "values_changed",
+      "path": [
+        "credit_card_transaction_history",
+        "data",
+        "txn_b7e2d4c5f503",
+        "rewards_earned"
+      ],
+      "expected": "180 points",
+      "actual": "179 points"
+    },
+    {
+      "change": "values_changed",
+      "path": [
+        "credit_card_transaction_history",
+        "data",
+        "txn_b7e2d4c5f507",
+        "rewards_earned"
+      ],
+      "expected": "23 points",
+      "actual": "22 points"
+    },
+    {
+      "change": "values_changed",
+      "path": [
+        "credit_card_transaction_history",
+        "data",
+        "txn_b7e2d4c5f509",
+        "rewards_earned"
+      ],
+      "expected": "144 points",
+      "actual": "143 points"
+    },
+    {
+      "change": "values_changed",
+      "path": [
+        "credit_card_transaction_history",
+        "data",
+        "txn_b7e2d4c5f512",
+        "rewards_earned"
+      ],
+      "expected": "188 points",
+      "actual": "187 points"
+    }
+  ]
+}

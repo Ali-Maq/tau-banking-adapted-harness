@@ -1,0 +1,102 @@
+{"phase": "pre", "call_id": "toolu_01HY9vyigsRppZAzq9cXi6vW", "tool": "request_human_agent_transfer", "role": "user", "timestamp": "2026-11-27T13:52:54.503417"}
+{"phase": "post", "call_id": "toolu_01HY9vyigsRppZAzq9cXi6vW", "tool": "request_human_agent_transfer", "role": "user", "timestamp": "2026-11-27T13:52:54.503870", "status": "executed", "error": false, "elapsed_ms": 0.102}
+{"phase": "pre", "call_id": "toolu_017PMFzophiesdPF81kZGyuh", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:52:57.418417"}
+{"phase": "post", "call_id": "toolu_017PMFzophiesdPF81kZGyuh", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:52:57.776905", "status": "executed", "error": false, "elapsed_ms": 358.184}
+{"phase": "pre", "call_id": "toolu_01Xm2Xjdp11H33ZRvVXCYTD4", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:52:59.221901"}
+{"phase": "post", "call_id": "toolu_01Xm2Xjdp11H33ZRvVXCYTD4", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:52:59.516588", "status": "executed", "error": false, "elapsed_ms": 293.955}
+{"phase": "pre", "call_id": "toolu_012KeiayCw82WsfxUGkgK2VP", "tool": "request_human_agent_transfer", "role": "user", "timestamp": "2026-11-27T13:53:02.224362"}
+{"phase": "post", "call_id": "toolu_012KeiayCw82WsfxUGkgK2VP", "tool": "request_human_agent_transfer", "role": "user", "timestamp": "2026-11-27T13:53:02.224622", "status": "executed", "error": false, "elapsed_ms": 0.086}
+{"phase": "pre", "call_id": "toolu_01D9nUxdE259dQCjrwcPiom7", "tool": "get_user_information_by_name", "role": "assistant", "timestamp": "2026-11-27T13:53:08.517215"}
+{"phase": "post", "call_id": "toolu_01D9nUxdE259dQCjrwcPiom7", "tool": "get_user_information_by_name", "role": "assistant", "timestamp": "2026-11-27T13:53:08.517493", "status": "executed", "error": false, "elapsed_ms": 0.132}
+{"phase": "pre", "call_id": "toolu_015mniUG7htm5dPDm5F6grtr", "tool": "get_current_time", "role": "assistant", "timestamp": "2026-11-27T13:53:08.517546"}
+{"phase": "post", "call_id": "toolu_015mniUG7htm5dPDm5F6grtr", "tool": "get_current_time", "role": "assistant", "timestamp": "2026-11-27T13:53:08.517613", "status": "executed", "error": false, "elapsed_ms": 0.021}
+{"phase": "pre", "call_id": "toolu_01M7nJPLG93JZ87EyPgkHq3i", "tool": "log_verification", "role": "assistant", "timestamp": "2026-11-27T13:53:11.380156"}
+{"phase": "post", "call_id": "toolu_01M7nJPLG93JZ87EyPgkHq3i", "tool": "log_verification", "role": "assistant", "timestamp": "2026-11-27T13:53:11.380343", "status": "executed", "error": false, "elapsed_ms": 0.058}
+{"phase": "pre", "call_id": "toolu_01L3fHMaMhD7FXghRNEBDNiD", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:53:11.380389"}
+{"phase": "post", "call_id": "toolu_01L3fHMaMhD7FXghRNEBDNiD", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:53:11.958323", "status": "executed", "error": false, "elapsed_ms": 577.831}
+{"phase": "pre", "call_id": "toolu_0152Td3vEZnMaCatWqwbx23V", "tool": "get_credit_card_accounts_by_user", "role": "assistant", "timestamp": "2026-11-27T13:53:11.958535"}
+{"phase": "post", "call_id": "toolu_0152Td3vEZnMaCatWqwbx23V", "tool": "get_credit_card_accounts_by_user", "role": "assistant", "timestamp": "2026-11-27T13:53:11.958787", "status": "executed", "error": false, "elapsed_ms": 0.193}
+{"phase": "pre", "call_id": "toolu_01YFFdQ2YPhtbFk22xEVvqiw", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:53:13.777578"}
+{"phase": "post", "call_id": "toolu_01YFFdQ2YPhtbFk22xEVvqiw", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:53:14.202250", "status": "executed", "error": false, "elapsed_ms": 424.376}
+{"phase": "pre", "call_id": "toolu_01GVgRm76souyukAwQaZ6c8U", "tool": "unlock_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:53:16.666007"}
+{"phase": "post", "call_id": "toolu_01GVgRm76souyukAwQaZ6c8U", "tool": "unlock_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:53:16.666589", "status": "executed", "error": false, "elapsed_ms": 0.354}
+{"phase": "pre", "call_id": "toolu_017dy3or4Tn7FU4rPN2z5f1o", "tool": "unlock_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:53:16.666657"}
+{"phase": "post", "call_id": "toolu_017dy3or4Tn7FU4rPN2z5f1o", "tool": "unlock_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:53:16.666822", "status": "executed", "error": false, "elapsed_ms": 0.068}
+{"phase": "pre", "call_id": "toolu_013U3zq9K5rN4eHMtMHo7uhz", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:53:17.878298"}
+{"phase": "post", "call_id": "toolu_013U3zq9K5rN4eHMtMHo7uhz", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:53:17.879338", "status": "executed", "error": false, "elapsed_ms": 0.599}
+{"phase": "pre", "call_id": "toolu_01SXwpNv9cSDXLBrzGjJAwX5", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:53:20.162323"}
+{"phase": "post", "call_id": "toolu_01SXwpNv9cSDXLBrzGjJAwX5", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:53:20.162659", "status": "executed", "error": false, "elapsed_ms": 0.112}
+{"phase": "pre", "call_id": "toolu_01A9EiH46WtaiXaZcMT93eek", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:53:20.162725"}
+{"phase": "post", "call_id": "toolu_01A9EiH46WtaiXaZcMT93eek", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:53:20.162844", "status": "executed", "error": false, "elapsed_ms": 0.066}
+{"phase": "pre", "call_id": "toolu_013YWZybEv8TNNfKrGS4iNb7", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:53:20.162885"}
+{"phase": "post", "call_id": "toolu_013YWZybEv8TNNfKrGS4iNb7", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:53:20.162987", "status": "executed", "error": false, "elapsed_ms": 0.058}
+{"phase": "pre", "call_id": "toolu_015mDwXjdQihFpGhVEYC25Jn", "tool": "unlock_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:53:29.136690"}
+{"phase": "post", "call_id": "toolu_015mDwXjdQihFpGhVEYC25Jn", "tool": "unlock_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:53:29.136950", "status": "executed", "error": false, "elapsed_ms": 0.091}
+{"phase": "pre", "call_id": "toolu_01QaDNTfRJqm51VNBiXSWN1J", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:53:32.895733"}
+{"phase": "post", "call_id": "toolu_01QaDNTfRJqm51VNBiXSWN1J", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:53:32.896041", "status": "executed", "error": false, "elapsed_ms": 0.109}
+{"phase": "pre", "call_id": "toolu_012ezB4G9SvdtsdxuwrxLXpf", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:53:32.896110"}
+{"phase": "post", "call_id": "toolu_012ezB4G9SvdtsdxuwrxLXpf", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:53:32.896224", "status": "executed", "error": false, "elapsed_ms": 0.059}
+{"phase": "pre", "call_id": "toolu_015u8JnXKzjv4Jig7WtmRELy", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:53:32.896267"}
+{"phase": "post", "call_id": "toolu_015u8JnXKzjv4Jig7WtmRELy", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:53:32.896367", "status": "executed", "error": false, "elapsed_ms": 0.056}
+{"phase": "pre", "call_id": "toolu_01GtsCMPEHNfevPv9JeQuNFq", "tool": "unlock_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:53:38.563737"}
+{"phase": "post", "call_id": "toolu_01GtsCMPEHNfevPv9JeQuNFq", "tool": "unlock_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:53:38.564427", "status": "executed", "error": false, "elapsed_ms": 0.258}
+{"phase": "pre", "call_id": "toolu_01G5hjHsn9tX6iahQE2AeUJW", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:53:39.881061"}
+{"phase": "post", "call_id": "toolu_01G5hjHsn9tX6iahQE2AeUJW", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:53:39.881777", "status": "executed", "error": false, "elapsed_ms": 0.23}
+{"phase": "pre", "call_id": "toolu_01DQcg6kfrG7Eaj9nD3TMtAd", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:53:46.508431"}
+{"phase": "post", "call_id": "toolu_01DQcg6kfrG7Eaj9nD3TMtAd", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:53:46.813315", "status": "executed", "error": false, "elapsed_ms": 304.587}
+{"phase": "pre", "call_id": "toolu_01B5qumMcKy2Gj7fezqXRqMn", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:53:48.767570"}
+{"phase": "post", "call_id": "toolu_01B5qumMcKy2Gj7fezqXRqMn", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:53:49.173043", "status": "executed", "error": false, "elapsed_ms": 405.188}
+{"phase": "pre", "call_id": "toolu_01BPaQZWUmyHrqtKEPVtF9qj", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:53:50.698965"}
+{"phase": "post", "call_id": "toolu_01BPaQZWUmyHrqtKEPVtF9qj", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:53:51.070018", "status": "executed", "error": false, "elapsed_ms": 370.774}
+{"phase": "pre", "call_id": "toolu_016f6HyjP4XxDnTxhhYkDj27", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:53:53.019583"}
+{"phase": "post", "call_id": "toolu_016f6HyjP4XxDnTxhhYkDj27", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:53:53.297694", "status": "executed", "error": false, "elapsed_ms": 277.87}
+{"phase": "pre", "call_id": "toolu_01M2h5CF4KFumvZbPhDKCcdj", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:53:54.856377"}
+{"phase": "post", "call_id": "toolu_01M2h5CF4KFumvZbPhDKCcdj", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:53:55.171377", "status": "executed", "error": false, "elapsed_ms": 314.703}
+{"phase": "pre", "call_id": "toolu_014M6JL16cqsmk4dR7UpMDn1", "tool": "unlock_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:53:57.783083"}
+{"phase": "post", "call_id": "toolu_014M6JL16cqsmk4dR7UpMDn1", "tool": "unlock_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:53:57.783394", "status": "executed", "error": false, "elapsed_ms": 0.126}
+{"phase": "pre", "call_id": "toolu_01HkDHv1ZXK6U86MpCZPtQre", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:54:00.760170"}
+{"phase": "post", "call_id": "toolu_01HkDHv1ZXK6U86MpCZPtQre", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:54:00.760784", "status": "executed", "error": false, "elapsed_ms": 0.243}
+{"phase": "pre", "call_id": "toolu_011kdrdMXxpebAczzVKxfPYZ", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:54:00.760935"}
+{"phase": "post", "call_id": "toolu_011kdrdMXxpebAczzVKxfPYZ", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:54:00.761173", "status": "executed", "error": false, "elapsed_ms": 0.13}
+{"phase": "pre", "call_id": "toolu_01Qdc3hUQ7FzBcNs5bsdzyHA", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:54:03.325436"}
+{"phase": "post", "call_id": "toolu_01Qdc3hUQ7FzBcNs5bsdzyHA", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:54:03.325763", "status": "executed", "error": false, "elapsed_ms": 0.131}
+{"phase": "pre", "call_id": "toolu_01TZCnn8rMUbesEHRSsG7iNL", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:54:03.325831"}
+{"phase": "post", "call_id": "toolu_01TZCnn8rMUbesEHRSsG7iNL", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:54:03.325945", "status": "executed", "error": false, "elapsed_ms": 0.06}
+{"phase": "pre", "call_id": "toolu_01UDt7KM9N1WKGiUaTTi61Do", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:54:05.384220"}
+{"phase": "post", "call_id": "toolu_01UDt7KM9N1WKGiUaTTi61Do", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:54:05.384579", "status": "executed", "error": false, "elapsed_ms": 0.127}
+{"phase": "pre", "call_id": "toolu_01LpRHG7aAyJcbbLZZ6tqLgx", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:54:05.384687"}
+{"phase": "post", "call_id": "toolu_01LpRHG7aAyJcbbLZZ6tqLgx", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:54:05.384809", "status": "executed", "error": false, "elapsed_ms": 0.063}
+{"phase": "pre", "call_id": "toolu_01SEjtnhZv1rg7XsrxNqQ4wp", "tool": "unlock_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:54:18.000547"}
+{"phase": "post", "call_id": "toolu_01SEjtnhZv1rg7XsrxNqQ4wp", "tool": "unlock_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:54:18.000834", "status": "executed", "error": false, "elapsed_ms": 0.111}
+{"phase": "pre", "call_id": "toolu_01CrrcnQ5qs7cVJidfopGu9e", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:54:19.532350"}
+{"phase": "post", "call_id": "toolu_01CrrcnQ5qs7cVJidfopGu9e", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:54:19.532857", "status": "executed", "error": false, "elapsed_ms": 0.224}
+{"phase": "pre", "call_id": "toolu_014vNMsMwgj89SHCCyHVkTsT", "tool": "unlock_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:54:25.527887"}
+{"phase": "post", "call_id": "toolu_014vNMsMwgj89SHCCyHVkTsT", "tool": "unlock_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:54:25.528218", "status": "executed", "error": false, "elapsed_ms": 0.112}
+{"phase": "pre", "call_id": "toolu_01XLyfRGjP4FFDSumJx3E3bx", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:54:26.843307"}
+{"phase": "post", "call_id": "toolu_01XLyfRGjP4FFDSumJx3E3bx", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:54:27.146265", "status": "executed", "error": false, "elapsed_ms": 302.538}
+{"phase": "pre", "call_id": "toolu_01NmFHV9cdvLostG5HHMHXJT", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:54:29.988194"}
+{"phase": "post", "call_id": "toolu_01NmFHV9cdvLostG5HHMHXJT", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:54:29.988577", "status": "executed", "error": false, "elapsed_ms": 0.211}
+{"phase": "pre", "call_id": "toolu_01ECX7zyA5f55BVz9rhT9rgv", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:54:29.988669"}
+{"phase": "post", "call_id": "toolu_01ECX7zyA5f55BVz9rhT9rgv", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:54:29.988831", "status": "executed", "error": false, "elapsed_ms": 0.101}
+{"phase": "pre", "call_id": "toolu_01SREwBZDAKnmdD1swajyKqF", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:54:37.284927"}
+{"phase": "post", "call_id": "toolu_01SREwBZDAKnmdD1swajyKqF", "tool": "shell", "role": "assistant", "timestamp": "2026-11-27T13:54:37.569442", "status": "executed", "error": false, "elapsed_ms": 284.148}
+{"phase": "pre", "call_id": "toolu_01Eh4ikRCgDwZUpRCLkkawte", "tool": "get_credit_card_transactions_by_user", "role": "assistant", "timestamp": "2026-11-27T13:54:37.569700"}
+{"phase": "post", "call_id": "toolu_01Eh4ikRCgDwZUpRCLkkawte", "tool": "get_credit_card_transactions_by_user", "role": "assistant", "timestamp": "2026-11-27T13:54:37.570138", "status": "executed", "error": false, "elapsed_ms": 0.361}
+{"phase": "pre", "call_id": "toolu_01SjFf5Fsny1qUcAPGBz4fyn", "tool": "unlock_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:54:38.692211"}
+{"phase": "post", "call_id": "toolu_01SjFf5Fsny1qUcAPGBz4fyn", "tool": "unlock_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:54:38.692502", "status": "executed", "error": false, "elapsed_ms": 0.113}
+{"phase": "pre", "call_id": "toolu_01GpvuRnbmphPWj2mJiz8hRm", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:54:39.918712"}
+{"phase": "post", "call_id": "toolu_01GpvuRnbmphPWj2mJiz8hRm", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:54:39.919295", "status": "executed", "error": false, "elapsed_ms": 0.224}
+{"phase": "pre", "call_id": "toolu_01KayziVPiZjN6w1ZvsRQC1c", "tool": "unlock_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:54:48.248452"}
+{"phase": "post", "call_id": "toolu_01KayziVPiZjN6w1ZvsRQC1c", "tool": "unlock_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:54:48.249059", "status": "executed", "error": false, "elapsed_ms": 0.264}
+{"phase": "pre", "call_id": "toolu_01B7vHH5zZTyYMTT14zQbM35", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:54:53.710921"}
+{"phase": "post", "call_id": "toolu_01B7vHH5zZTyYMTT14zQbM35", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:54:53.711668", "status": "executed", "error": false, "elapsed_ms": 0.29}
+{"phase": "pre", "call_id": "toolu_012Lt3391dj7CmhVT7tHRbo1", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:54:53.711902"}
+{"phase": "post", "call_id": "toolu_012Lt3391dj7CmhVT7tHRbo1", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:54:53.712159", "status": "executed", "error": false, "elapsed_ms": 0.158}
+{"phase": "pre", "call_id": "toolu_01AGLkx8Zb95qb43KXQhUWhs", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:54:53.712283"}
+{"phase": "post", "call_id": "toolu_01AGLkx8Zb95qb43KXQhUWhs", "tool": "call_discoverable_agent_tool", "role": "assistant", "timestamp": "2026-11-27T13:54:53.712592", "status": "executed", "error": false, "elapsed_ms": 0.159}
+{"phase": "pre", "call_id": "toolu_01P6rYPG639tdknjrUqpAcg3", "tool": "request_human_agent_transfer", "role": "user", "timestamp": "2026-11-27T13:54:58.620286"}
+{"phase": "post", "call_id": "toolu_01P6rYPG639tdknjrUqpAcg3", "tool": "request_human_agent_transfer", "role": "user", "timestamp": "2026-11-27T13:54:58.620806", "status": "executed", "error": false, "elapsed_ms": 0.125}
+{"phase": "pre", "call_id": "toolu_017gm12QhD3xiKvgAVdCai3T", "tool": "request_human_agent_transfer", "role": "user", "timestamp": "2026-11-27T13:55:06.087867"}
+{"phase": "post", "call_id": "toolu_017gm12QhD3xiKvgAVdCai3T", "tool": "request_human_agent_transfer", "role": "user", "timestamp": "2026-11-27T13:55:06.088517", "status": "executed", "error": false, "elapsed_ms": 0.138}
+{"phase": "pre", "call_id": "toolu_01UC19yrubKLj3p37RbTnsJ4", "tool": "transfer_to_human_agents", "role": "assistant", "timestamp": "2026-11-27T13:55:11.579276"}
+{"phase": "post", "call_id": "toolu_01UC19yrubKLj3p37RbTnsJ4", "tool": "transfer_to_human_agents", "role": "assistant", "timestamp": "2026-11-27T13:55:11.580123", "status": "executed", "error": false, "elapsed_ms": 0.161}

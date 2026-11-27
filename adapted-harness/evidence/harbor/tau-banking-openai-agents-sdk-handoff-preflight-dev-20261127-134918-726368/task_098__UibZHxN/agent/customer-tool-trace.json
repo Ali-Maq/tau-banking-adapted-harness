@@ -1,0 +1,67 @@
+{
+  "role": "customer",
+  "model_backend": "openai-agents-sdk/0.26.0",
+  "model_step_ids": [
+    2,
+    6,
+    16,
+    19,
+    20
+  ],
+  "steps": [
+    {
+      "step_id": 19,
+      "timestamp": "2026-11-27T13:55:32.963762",
+      "source": "agent",
+      "message": "Simulated customer tool call",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01LXJfeXnRjBHAs5CnR3Rxdk",
+          "function_name": "submit_referral",
+          "arguments": {
+            "user_id": "pj94k7x3m2",
+            "account_type": "Blue Account"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01LXJfeXnRjBHAs5CnR3Rxdk",
+            "content": "Referral request submitted successfully!\n  - Referral ID: 5f230becda28c604\n  - Referrer ID: pj94k7x3m2\n  - Account Type: Blue Account\n  - Status: NO_PROGRESS\n  - Date: 11/14/2025\n\nShare your referral ID with the person you're referring. They will need to use this when applying for their account.",
+            "extra": {
+              "tau_message": 34,
+              "timestamp": "2026-11-27T13:55:32.964200",
+              "execution_status": "executed",
+              "error": false,
+              "tool_hooks": [
+                {
+                  "phase": "pre",
+                  "call_id": "toolu_01LXJfeXnRjBHAs5CnR3Rxdk",
+                  "tool": "submit_referral",
+                  "role": "user",
+                  "timestamp": "2026-11-27T13:55:32.963851"
+                },
+                {
+                  "phase": "post",
+                  "call_id": "toolu_01LXJfeXnRjBHAs5CnR3Rxdk",
+                  "tool": "submit_referral",
+                  "role": "user",
+                  "timestamp": "2026-11-27T13:55:32.964222",
+                  "status": "executed",
+                  "error": false,
+                  "elapsed_ms": 0.12
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "extra": {
+        "tau_message": 33,
+        "tau_role": "user",
+        "model_backend": "openai-agents-sdk/0.26.0"
+      }
+    }
+  ]
+}

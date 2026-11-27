@@ -1,0 +1,95 @@
+{
+  "reward": 1.0,
+  "db_check": {
+    "db_match": true,
+    "db_reward": 1.0
+  },
+  "env_assertions": [],
+  "action_checks": [
+    {
+      "action": {
+        "action_id": "099_0",
+        "requestor": "assistant",
+        "name": "log_verification",
+        "arguments": {
+          "name": "Kenji Yamamoto",
+          "user_id": "ky83m9p2t6",
+          "address": "[redacted]",
+          "email": "[redacted]",
+          "phone_number": "[redacted]",
+          "date_of_birth": "[redacted]",
+          "time_verified": "2025-11-14 03:40:00 EST"
+        }
+      },
+      "action_match": true,
+      "action_reward": 1.0,
+      "tool_type": "write"
+    },
+    {
+      "action": {
+        "action_id": "099_1",
+        "requestor": "assistant",
+        "name": "unlock_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "get_all_user_accounts_by_user_id_3847"
+        }
+      },
+      "action_match": true,
+      "action_reward": 1.0,
+      "tool_type": "generic"
+    },
+    {
+      "action": {
+        "action_id": "099_2",
+        "requestor": "assistant",
+        "name": "call_discoverable_agent_tool",
+        "arguments": {
+          "agent_tool_name": "get_all_user_accounts_by_user_id_3847",
+          "arguments": "{\"user_id\": \"ky83m9p2t6\"}"
+        }
+      },
+      "action_match": true,
+      "action_reward": 1.0,
+      "tool_type": "write"
+    },
+    {
+      "action": {
+        "action_id": "099_3",
+        "requestor": "assistant",
+        "name": "get_referrals_by_user",
+        "arguments": {
+          "user_id": "ky83m9p2t6"
+        }
+      },
+      "action_match": true,
+      "action_reward": 1.0,
+      "tool_type": "read"
+    },
+    {
+      "action": {
+        "action_id": "099_4",
+        "requestor": "user",
+        "name": "submit_referral",
+        "arguments": {
+          "user_id": "ky83m9p2t6",
+          "account_type": "World Blue Account"
+        }
+      },
+      "action_match": true,
+      "action_reward": 1.0,
+      "tool_type": "write"
+    }
+  ],
+  "reward_basis": [
+    "DB"
+  ],
+  "reward_breakdown": {
+    "DB": 1.0
+  },
+  "info": {
+    "env": null,
+    "nl": null,
+    "communicate": null,
+    "action": null
+  }
+}

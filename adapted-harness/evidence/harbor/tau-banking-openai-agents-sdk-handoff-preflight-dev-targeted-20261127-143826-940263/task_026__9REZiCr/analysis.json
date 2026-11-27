@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_026__9REZiCr",
+  "summary": "Customer Amara Okonkwo (755bcb4d5d) asked the banking agent to check her cash back. The agent verified her by DOB and phone (step 5 lookup), logged verification (step 7, toolu_01UT9EiW...), and audited 26 transactions against the card rate docs. It reported four mismatches (step 9). The customer asked for all four to be disputed, including GitHub (step 10), and the agent gave her submit_cash_back_dispute_0589 (step 11). She ran it four times (step 13, all RESOLVED/approved). The agent unlocked update_transaction_rewards_3847 (step 15), updated the four transactions to 1020, 6300, 3800 and 1499 points (step 16), and re-read the data (step 17). The native verifier gave reward 1.0, with DB match and all 11 action checks matching. The live config shows customer_scenario_adjusted=true with reference profile dev-reference-v2, and this conversation, where the customer disputes all four including GitHub, matched that reference.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "Banking trace (openai-agents-sdk/0.26.0) has model steps [3,5,6,7,8,9,11,12,15,16,17,18]; customer trace has [2,4,10,13,14,19]. Both roles have SDK model steps. Banking made 17 tool calls (steps 5,6,7,8,11,15,16,17) and the customer made 4 call_discoverable_user_tool calls (step 13). tool-hooks.jsonl has a pre and a post hook (status executed, error false) for every one of the 21 call IDs, with matching tool names and roles. All tools are in the role dictionaries (banking-tools.json and customer-tools.json), and the trajectory call IDs and order match the traces. No discrepancies found.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "Verification was logged at step 7 (log_verification, time 2025-11-14 03:40:00 EST from get_current_time). The dispute tool was given at step 11 and the customer submitted four disputes at step 13: txn_b7e2d4c5f506, txn_a8f1c2d3e403, txn_a8f1c2d3e410 and txn_a8f1c2d3e411, each returning an approved, RESOLVED status. At step 15 the agent unlocked update_transaction_rewards_3847. Step 16 then updated rewards to 1020, 6300, 3800 and 1499 points, and each call returned success. Step 17 re-read the transactions and accounts. No errors or retries occurred. The database change is evidenced by the tool results and the verifier DB match, not by the final message alone.",
+      "outcome": "pass"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 1.0 and verify/tau-grade.json reward is 1.0. Both agree. The grade basis is DB (db_match true, db_reward 1.0), and all 11 action checks (026_0 to 026_10) have action_match true. These cover log_verification, giving the dispute tool, the four customer dispute calls (txn ...e403, ...f506, ...e410, ...e411), unlocking the update tool, and the four updates with 6300, 1020, 3800 and 1499 points. These match the traced calls at steps 7, 11, 13, 15 and 16. The simulator was adjusted (dev-reference-v2), and the customer's request to dispute the GitHub transaction too matched it.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.09575679999999999
+}

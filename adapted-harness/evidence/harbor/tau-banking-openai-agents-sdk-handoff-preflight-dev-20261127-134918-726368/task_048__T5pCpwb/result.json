@@ -1,0 +1,19 @@
+{
+  "id": "84a25893-b7a8-42e9-9ad1-bbdcc1b57ffa",
+  "task_name": "task_048",
+  "trial_name": "task_048__T5pCpwb",
+  "agent_info": {
+    "name": "tau-banking-openai-agents-sdk",
+    "version": "1.0",
+    "model_info": null
+  },
+  "verifier_result": {
+    "rewards": {
+      "reward": 0.0
+    }
+  },
+  "reward_valid": true,
+  "started_at": "2026-11-27T18:50:12.682694Z",
+  "finished_at": "2026-11-27T18:52:17.890961Z",
+  "exception_info": null
+}

@@ -1,0 +1,42 @@
+{
+  "id": "d67c899b-e809-4da1-8c13-e455395b016b",
+  "started_at": "2026-11-27T12:36:09.937023",
+  "updated_at": "2026-11-27T12:36:16.161373",
+  "finished_at": "2026-11-27T12:36:16.161373",
+  "n_total_trials": 2,
+  "stats": {
+    "n_completed_trials": 2,
+    "n_errored_trials": 0,
+    "n_running_trials": 0,
+    "n_pending_trials": 0,
+    "n_cancelled_trials": 0,
+    "n_retries": 0,
+    "evals": {
+      "tau-banking-saved-trace__tau-banking-saved-smoke-20261127-123609-308027": {
+        "n_trials": 2,
+        "n_errors": 0,
+        "metrics": [
+          {
+            "mean": 0.5
+          }
+        ],
+        "pass_at_k": {},
+        "reward_stats": {
+          "reward": {
+            "0.0": [
+              "task_014__fSDCAJj"
+            ],
+            "1.0": [
+              "task_072__cUmGbrV"
+            ]
+          }
+        },
+        "exception_stats": {}
+      }
+    },
+    "n_input_tokens": null,
+    "n_cache_tokens": null,
+    "n_output_tokens": null,
+    "cost_usd": null
+  }
+}

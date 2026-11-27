@@ -1,0 +1,864 @@
+{
+  "language_context": {
+    "language": "en",
+    "mode": "text",
+    "cross_lingual": false,
+    "pack_revision": "voice-v2-entity-order-v5-schema3-textneutral-voiceclauses",
+    "pack_sha256": "6453ef2c2f06ca34fb0a4f90841780913a2f7af28b680a08be402190876e6435",
+    "domain_revision": "registry-v1",
+    "tasks_sha256": "de4e59f43c14774c1f8abfc02ab8c72d1ce5bc6d7f3ce8fbd1db13f650ac9a4c",
+    "metadata_sha256": "ac339cd3fdf93280c5a6cceacef29f6024cadbb5c45bca9e0cda792bf8d1ba56",
+    "scenario_mode": "pack",
+    "scenario_sha256": null,
+    "localization_map_sha256": null,
+    "localization_revision": null,
+    "runtime_rules_version": null,
+    "runtime_rules_sha256": null,
+    "task_selection": {
+      "task_set_name": null,
+      "task_split_name": "base",
+      "task_kwargs": {}
+    },
+    "task_sha256": "4a6f81cf6559d1d1a40bee05c440ae3bb3488db8e5185096ac74174db6004fea",
+    "canonical_task_id": "task_075",
+    "agent_greeting": "Hi! How can I help you today?",
+    "agent_language_clause": "Respond in English using Latin script; keep all tool calls, arguments, and structured outputs in English exactly as specified.",
+    "speech_insert_events_per_minute": null,
+    "backchannel_level": null,
+    "backchannel_prompt_version": null,
+    "caller_gender": null,
+    "persona": {
+      "verbosity": "standard",
+      "interrupt_tendency": null,
+      "persona_id": "mamadou_diallo",
+      "mode": "text",
+      "gender": "male",
+      "locale": "Senegal",
+      "variety": "English",
+      "language": "en",
+      "display_language": "English",
+      "gender_guidance": "You are a male customer (he/him).",
+      "pragmatics_clauses": [
+        "Your register is mildly informal: short sentences, plain words, and small conversational fillers woven in naturally — 'yeah', 'sure', 'let me see here', 'okay so', 'no worries'.",
+        "When you open in a relaxed way, natural forms are 'Hi there', 'Hey, how's it going', or straight into it — 'Yeah, hi, I'm contacting you about an order I placed'.",
+        "When you are cooperative and unhurried, that surfaces as working the problem with the agent rather than against them and assuming good faith. If you're asked to wait and you're fine with it, natural forms are — 'Yeah, no problem, take your time', 'Sure, I'll hang on'.",
+        "When you disagree or need to decline, you do it gently and reasonably: 'Hmm, yeah, I don't think that's gonna work for me', 'Let me think about that one', 'Honestly I'd rather not do that if there's another way'. You give a reason rather than a flat 'no'.",
+        "When frustration rises, it stays mild. First you become more deliberate — 'Okay... hm, let me see here'. If it really drags, you get a touch firmer but not rude — 'Yeah, I get that, but this is the third time I've explained it'.",
+        "When the conversation wraps up cordially, closings run: 'Alright, that's great, thanks a lot', 'Okay, sounds good, appreciate it', 'Take care, bye now'. A wrap-up, then you end the conversation."
+      ],
+      "user_guidelines": "",
+      "mode_guidelines": "",
+      "agent_background_clause": "",
+      "language_directive": null,
+      "spellout_section": "",
+      "voice": null
+    },
+    "spelling_normalization_version": null,
+    "prompt_version": "language-runtime-v8",
+    "guideline_template_version": "language-guidelines-v4",
+    "assignment_version": "canonical-id-sha256-v1"
+  },
+  "agent_voice": null,
+  "agent_voice_gender": null,
+  "agent_voice_catalog": null,
+  "id": "39ce02ae-7168-4cc1-ba14-98f6d303ffcf",
+  "complication": null,
+  "task_id": "task_075",
+  "timestamp": "2026-11-27T13:53:18.703859",
+  "start_time": "2026-11-27T13:52:20.420737",
+  "end_time": "2026-11-27T13:53:18.703799",
+  "duration": 58.27950204099761,
+  "termination_reason": "user_stop",
+  "agent_cost": null,
+  "user_cost": 0.03344,
+  "agent_usage": null,
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 0,
+      "timestamp": "2026-11-27T13:52:20.420870",
+      "cost": null,
+      "usage": null,
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Hi there! I'm planning a 3-month photography trip to Southeast Asia next month, and I need to open a new checking account for it. I want whichever account will cost me the least in ATM fees while I'm abroad.",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 1,
+      "timestamp": "2026-11-27T13:52:23.741803",
+      "cost": 0.004232,
+      "usage": {
+        "completion_tokens": 71,
+        "prompt_tokens": 1761
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_01XAFRo8jSh47jZtvcqdXg8P",
+          "name": "shell",
+          "arguments": {
+            "command": "cat INDEX.md; grep -ril \"atm\" ."
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 2,
+      "timestamp": "2026-11-27T13:52:25.105992",
+      "cost": 0.014072,
+      "usage": {
+        "completion_tokens": 64,
+        "prompt_tokens": 6716
+      },
+      "generation_time_seconds": 1.3627322080137674,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "toolu_01XAFRo8jSh47jZtvcqdXg8P",
+      "role": "tool",
+      "content": "# Knowledge Base Index\n\n**Total documents:** 698\n\n## Documents\n\n- **doc_bank_accounts_bank_accounts__general__001.md** - Internal: Opening Personal Checking Accounts\n- **doc_bank_accounts_bank_accounts__general__002.md** - Internal: Opening Personal Savings Accounts\n- **doc_bank_accounts_bank_accounts__general__003.md** - Internal: Opening Business Checking Accounts\n- **doc_bank_accounts_bank_accounts__general__004.md** - Internal: Opening Business Savings Accounts\n- **doc_bank_accounts_bank_accounts__general__005.md** - Internal: Closing Personal Checking Accounts\n- **doc_bank_accounts_bank_accounts__general__006.md** - Internal: Closing Personal Savings Accounts\n- **doc_bank_accounts_bank_accounts__general__007.md** - Internal: Closing Business Checking Accounts\n- **doc_bank_accounts_bank_accounts__general__008.md** - Internal: Closing Business Savings Accounts\n- **doc_bank_accounts_bank_accounts__general__009.md** - Internal: Retrieving Customer Account Information\n- **doc_bank_accounts_bank_accounts__general__010.md** - Internal: Transferring Funds Between Bank Accounts\n- **doc_bank_accounts_bank_accounts__general__011.md** - Depositing a Check Into Your Account\n- **doc_bank_accounts_bank_accounts__general__012.md** - Linked Checking Account APY Boosts for Savings Accounts\n- **doc_bank_accounts_bank_accounts__general__013.md** - Internal: Business Checking Account Promotion - November 2025\n- **doc_bank_accounts_bank_accounts__general__014.md** - Internal: Business Checking Account Promotion - October 2025\n- **doc_bank_accounts_bank_accounts__general__015.md** - Internal: Business Savings Account Promotion - November 2025\n- **doc_bank_accounts_bank_accounts__general__016.md** - Internal: Business Savings Account Promotion - October 2025\n- **doc_bank_accounts_bank_accounts__general__017.md** - Internal: Applying Credits and Rebates to Checking Accounts\n- **doc_bank_accounts_bank_accounts__general__018.md** - Internal: Retrieving Bank Account Transaction History\n- **doc_bank_accounts_bank_accounts__general__019.md** - Notice Something Wrong on Your Statement? We Can Help\n- **doc_bank_accounts_bank_accounts__general__020.md** - What to Know Before Closing Your Account\n- **doc_bank_accounts_bank_accounts__general__021.md** - Need Your Transaction History? Our Team Can Help\n- **doc_bank_accounts_bank_accounts__general__022.md** - Moving Money Between Your Rho-Bank Accounts\n- **doc_bank_accounts_bank_accounts__general__023.md** - Internal: Ordering a Debit Card for a Bank Account\n- **doc_bank_accounts_bank_accounts__general__024.md** - Internal: Activating a Debit Card\n- **doc_bank_accounts_bank_accounts__general__025.md** - Internal: Closing/Cancelling a Debit Card\n- **doc_bank_accounts_bank_accounts__general__026.md** - Internal: Freezing and Unfreezing a Debit Card\n- **doc_bank_accounts_bank_accounts__general__027.md** - Internal: Resetting or Changing a Debit Card PIN\n- **doc_bank_accounts_bank_accounts__general__028.md** - Internal: Retrieving Debit Card Information\n- **doc_bank_accounts_bank_accounts__general__029.md** - Internal: Debit Card Replacement Options by Account Tier\n- **doc_bank_accounts_bank_accounts__general__030.md** - Internal: Lost/Stolen Card - Cross-Product Security Protocol\n- **doc_bank_accounts_bank_accounts__general__031.md** - Internal: Filing a Debit Card Transaction Dispute\n- **doc_bank_accounts_bank_accounts__general__032.md** - Internal: Debit Card Provisional Credit Guidelines\n- **doc_bank_accounts_bank_accounts__general__033.md** - Internal: ATM Dispute Special Procedures\n- **doc_bank_accounts_bank_accounts__general__034.md** - Internal: Recurring Payment Disputes vs. Stop Future Payments\n- **doc_bank_accounts_bank_accounts__general__035.md** - Internal: Checking Debit Card Dispute Status\n- **doc_bank_accounts_bank_accounts__general__036.md** - What To Do If You Notice an Unauthorized Debit Card Transaction\n- **doc_bank_accounts_bank_accounts__general__037.md** - Understanding Regulation E: Your Debit Card Consumer Protections\n- **doc_bank_accounts_bank_accounts__general__039.md** - Internal: Managing Debit Card Security Alerts and Blocks\n- **doc_bank_accounts_bank_accounts__general__040.md** - Internal: Requesting Temporary Debit Card Limit Increase\n- **doc_bank_accounts_bank_accounts__general__041.md** - Internal: PIN Lock Investigation Protocol - Fraud Risk Scoring\n- **doc_bank_accounts_bank_accounts__general__042.md** - Internal: Human Agent Transfer Reason Codes\n- **doc_bank_accounts_bank_accounts__general__043.md** - Internal: Applying Credits to Savings Accounts\n- **doc_bank_accounts_bank_accounts__general__044.md** - Internal: Submitting Interest Discrepancy Reports\n- **doc_bank_accounts_bank_accounts__general__045.md** - Credit Card APY Bonuses: Stacking Policy\n- **doc_bank_accounts_bank_accounts__general__046.md** - Linked Checking Account APY Boost: Selection Policy\n- **doc_bank_accounts_bank_accounts__general__047.md** - Internal: Checking Account Referral Program Terms and Restrictions\n- **doc_bank_accounts_bank_accounts__general__048.md** - FAQ: Checking Account Referrals\n- **doc_business_checking_accounts_beige_001.md** - Implementing Beige: Enterprise Treasury Onboarding\n- **doc_business_checking_accounts_beige_002.md** - Connecting Your ERP for Beige Account: API Integration Guide\n- **doc_business_checking_accounts_beige_003.md** - Beige: Balance Aggregation and Sub-Account Management\n- **doc_business_checking_accounts_beige_004.md** - Beige: Configuring Auto-Fund Sweeps\n- **doc_business_checking_accounts_beige_005.md** - Security: Dual Authorization and Transaction Controls\n- **doc_business_checking_accounts_beige_006.md** - Beige: Your Dedicated Account Management Team\n- **doc_business_checking_accounts_beige_007.md** - Earning Interest on Enterprise Balances\n- **doc_business_checking_accounts_beige_008.md** - API Rate Limits and Technical Specifications\n- **doc_business_checking_accounts_beige_009.md** - Wire Transfers and Payment Processing on Beige\n- **doc_business_checking_accounts_beige_010.md** - Troubleshooting: Beige Fee and Balance Issues\n- **doc_business_checking_accounts_beige_011.md** - Beige Account: Enterprise ATM Benefits\n- **doc_business_checking_accounts_beige_012.md** - Beige Account Referral Program\n- **doc_business_checking_accounts_cobalt_blue_001.md** - Getting Started with Cobalt Blue Business Checking\n- **doc_business_checking_accounts_cobalt_blue_002.md** - Cobalt Blue: No Overdraft Fees — How It Works\n- **doc_business_checking_accounts_cobalt_blue_003.md** - Managing Transactions and Staying Within Limits\n- **doc_business_checking_accounts_cobalt_blue_004.md** - Earning Rewards with Your Cobalt Blue Debit Card\n- **doc_business_checking_accounts_cobalt_blue_005.md** - Cobalt Blue: Payments and Transfers Explained\n- **doc_business_checking_accounts_cobalt_blue_006.md** - Mobile Deposits and ATM Access on Cobalt Blue\n- **doc_business_checking_accounts_cobalt_blue_007.md** - Using Bill Pay and Invoice Tools\n- **doc_business_checking_accounts_cobalt_blue_008.md** - How Interest Accrues on Your Cobalt Blue Balance\n- **doc_business_checking_accounts_cobalt_blue_009.md** - Troubleshooting: Unexpected Charges on Cobalt Blue\n- **doc_business_checking_accounts_cobalt_blue_010.md** - Cobalt Blue Account: ATM Fees and Out-of-Network Usage\n- **doc_business_checking_accounts_hunter_green_001.md** - Getting Started with Hunter Green Business Checking\n- **doc_business_checking_accounts_hunter_green_002.md** - Hunter Green: Your Carbon Offset Contribution\n- **doc_business_checking_accounts_hunter_green_003.md** - Earning Cashback from Eco-Friendly Vendors\n- **doc_business_checking_accounts_hunter_green_004.md** - Reading Your Sustainability Impact Report\n- **doc_business_checking_accounts_hunter_green_005.md** - Spending Alerts and Budget Controls on Hunter Green\n- **doc_business_checking_accounts_hunter_green_006.md** - Hunter Green: Interest and APY Explained\n- **doc_business_checking_accounts_hunter_green_007.md** - Mobile Deposits and Wire Transfers on Hunter Green\n- **doc_business_checking_accounts_hunter_green_008.md** - Paperless Banking: Why Hunter Green Requires E-Statements\n- **doc_business_checking_accounts_hunter_green_009.md** - Troubleshooting: Hunter Green Fees and Charges\n- **doc_business_checking_accounts_hunter_green_010.md** - Hunter Green Account: ATM Fees and Out-of-Network Usage\n- **doc_business_checking_accounts_lime_green_001.md** - Lime Green Business Checking: Complete Guide\n- **doc_business_checking_accounts_lime_green_002.md** - Lime Green Account: Fee Waivers and Balance Requirements\n- **doc_business_checking_accounts_lime_green_003.md** - Lime Green Account: Your Dedicated Account Manager\n- **doc_business_checking_accounts_lime_green_004.md** - Lime Green Account: Wire Transfer Pricing\n- **doc_business_checking_accounts_lime_green_005.md** - Lime Green Account: Interest and APY Explained\n- **doc_business_checking_accounts_lime_green_006.md** - Lime Green Account: Mobile Deposits and Daily Limits\n- **doc_business_checking_accounts_lime_green_007.md** - Lime Green Account: ATM Access and Fee Rebates\n- **doc_business_checking_accounts_lime_green_008.md** - Why am I being charged a fee on my Lime Green Account?\n- **doc_business_checking_accounts_navy_blue_001.md** - Navy Blue Business Checking: Complete Guide\n- **doc_business_checking_accounts_navy_blue_002.md** - Navy Blue Account: Overdraft Protection and Fees\n- **doc_business_checking_accounts_navy_blue_003.md** - Navy Blue Account: Wire Transfer Pricing\n- **doc_business_checking_accounts_navy_blue_004.md** - Navy Blue Account: Interest Explained\n- **doc_business_checking_accounts_navy_blue_005.md** - Navy Blue Account: Mobile Deposits and Daily Limits\n- **doc_business_checking_accounts_navy_blue_006.md** - Navy Blue Account: ACH Transfers and Processing Times\n- **doc_business_checking_accounts_navy_blue_007.md** - Navy Blue Account: Paper vs E-Statements\n- **doc_business_checking_accounts_navy_blue_008.md** - Why am I being charged a fee on my Navy Blue Account?\n- **doc_business_checking_accounts_navy_blue_009.md** - Navy Blue Account: ATM Fees and Out-of-Network Usage\n- **doc_business_checking_accounts_sky_blue_001.md** - Getting Started with Sky Blue: Startup Account Setup\n- **doc_business_checking_accounts_sky_blue_002.md** - Sky Blue: Understanding Your Free Period\n- **doc_business_checking_accounts_sky_blue_003.md** - Claiming AWS Credits and Stripe Discounts\n- **doc_business_checking_accounts_sky_blue_004.md** - Sky Blue: Burn-Rate Analytics and Runway Projections\n- **doc_business_checking_accounts_sky_blue_005.md** - Founder Cards: How to Request and Manage\n- **doc_business_checking_accounts_sky_blue_006.md** - Sky Blue: Preparing Investor Reports\n- **doc_business_checking_accounts_sky_blue_007.md** - Mobile Banking and Deposits on Sky Blue\n- **doc_business_checking_accounts_sky_blue_008.md** - After the Free Period: What Changes and What Stays\n- **doc_business_checking_accounts_sky_blue_009.md** - Troubleshooting: Sky Blue Eligibility Issues\n- **doc_business_checking_accounts_sky_blue_010.md** - Sky Blue Account: ATM Fees and Out-of-Network Usage\n- **doc_business_checking_accounts_true_blue_001.md** - True Blue Business Checking: Complete Guide\n- **doc_business_checking_accounts_true_blue_002.md** - True Blue Account: Fee Waivers and Balance Requirements\n- **doc_business_checking_accounts_true_blue_003.md** - True Blue Account: Cash Management Dashboard\n- **doc_business_checking_accounts_true_blue_004.md** - True Blue Account: Treasury Services Integration\n- **doc_business_checking_accounts_true_blue_005.md** - True Blue Account: Payroll Processing Discounts\n- **doc_business_checking_accounts_true_blue_006.md** - True Blue Account: Wire Transfers and Free Wires\n- **doc_business_checking_accounts_true_blue_007.md** - True Blue Account: Same-Day ACH and Mobile Deposits\n- **doc_business_checking_accounts_true_blue_008.md** - True Blue Account: Interest and APY Explained\n- **doc_business_checking_accounts_true_blue_009.md** - True Blue Account: Dedicated Support and Response Times\n- **doc_business_checking_accounts_true_blue_010.md** - Why am I being charged a fee on my True Blue Account?\n- **doc_business_checking_accounts_true_blue_011.md** - True Blue Account: ATM Fees and Out-of-Network Usage\n- **doc_business_checking_accounts_world_blue_001.md** - Getting Started with World Blue International Checking\n- **doc_business_checking_accounts_world_blue_002.md** - World Blue: How to Avoid Monthly Fees\n- **doc_business_checking_accounts_world_blue_003.md** - Navigating Currency Conversions on World Blue\n- **doc_business_checking_accounts_world_blue_004.md** - Sending International Payments: SWIFT and SEPA Options\n- **doc_business_checking_accounts_world_blue_005.md** - World Blue: Traveling Abroad with Your Business Account\n- **doc_business_checking_accounts_world_blue_006.md** - Configuring Team Permissions on World Blue\n- **doc_business_checking_accounts_world_blue_007.md** - Earning Interest on Your World Blue Balance\n- **doc_business_checking_accounts_world_blue_008.md** - Troubleshooting: My World Blue fee wasn't waived\n- **doc_business_checking_accounts_world_blue_009.md** - World Blue: Free International ATM Access\n- **doc_business_credit_cards_business_bronze_rewards_card_001.md** - Business Bronze Rewards Card: How to Apply and Get Started\n- **doc_business_credit_cards_business_bronze_rewards_card_002.md** - Business Bronze Rewards Card: Understanding Your 1% Cash Back Rewards\n- **doc_business_credit_cards_business_bronze_rewards_card_003.md** - Business Bronze Rewards Card: Exceptions and Exclusions\n- **doc_business_credit_cards_business_bronze_rewards_card_004.md** - Business Bronze Rewards Card: When and How Are Cash Back Rewards Paid?\n- **doc_business_credit_cards_business_bronze_rewards_card_005.md** - Business Bronze Rewards Card: Credit Limit and Spending Guidelines\n- **doc_business_credit_cards_business_bronze_rewards_card_006.md** - Business Bronze Rewards Card: No Annual Fee - What Does This Mean?\n- **doc_business_credit_cards_business_bronze_rewards_card_007.md** - Business Bronze Rewards Card: Making Payments and Managing Your Balance\n- **doc_business_credit_cards_business_bronze_rewards_card_008.md** - Business Bronze Rewards Card: Travel Benefits and Purchase Protection\n- **doc_business_credit_cards_business_bronze_rewards_card_009.md** - Business Bronze Rewards Card: Adding Employee Cards to Your Account\n- **doc_business_credit_cards_business_bronze_rewards_card_010.md** - Business Bronze Rewards Card: New Customer Promo Offer Details\n- **doc_business_credit_cards_business_bronze_rewards_card_011.md** - Business Bronze Rewards Card: Referral Program - Earn Rewards for Referring Businesses\n- **doc_business_credit_cards_business_gold_rewards_card_001.md** - Business Gold Rewards Card: Premium Business Credit Card Overview\n- **doc_business_credit_cards_business_gold_rewards_card_002.md** - Business Gold Rewards Card: Earning 2.5% Cash Back on Operations Spending\n- **doc_business_credit_cards_business_gold_rewards_card_003.md** - Business Gold Rewards Card: What Qualifies as Operations Spend?\n- **doc_business_credit_cards_business_gold_rewards_card_004.md** - Business Gold Rewards Card: How to Access Airport Lounges Worldwide\n- **doc_business_credit_cards_business_gold_rewards_card_005.md** - Business Gold Rewards Card: Lounge Access Network and Participating Airports\n- **doc_business_credit_cards_business_gold_rewards_card_006.md** - Business Gold Rewards Card: Adding Authorized Users with Lounge Access\n- **doc_business_credit_cards_business_gold_rewards_card_007.md** - Business Gold Rewards Card: Annual Fee and Premium Benefits Guide\n- **doc_business_credit_cards_business_gold_rewards_card_008.md** - Business Gold Rewards Card: Travel Perks and Concierge Services\n- **doc_business_credit_cards_business_gold_rewards_card_009.md** - Business Gold Rewards Card: Maximizing Your Operations Rewards\n- **doc_business_credit_cards_business_gold_rewards_card_010.md** - Business Gold Rewards Card: Referral Program - Earn Rewards for Referring Businesses\n- **doc_business_credit_cards_business_platinum_rewards_card_001.md** - Platinum Rewards Card: Elite Business Credit Card Application\n- **doc_business_credit_cards_business_platinum_rewards_card_002.md** - Business Platinum Rewards Card: Earning 4% Cash Back\n- **doc_business_credit_cards_business_platinum_rewards_card_003.md** - Business Platinum Rewards Card: Which Media and Advertising Expenses Qualify?\n- **doc_business_credit_cards_business_platinum_rewards_card_004.md** - Business Platinum Rewards Card: How to Use the Concierge Travel Desk\n- **doc_business_credit_cards_business_platinum_rewards_card_005.md** - Business Platinum Rewards Card: Travel Planning and Booking Assistance Services\n- **doc_business_credit_cards_business_platinum_rewards_card_006.md** - Business Platinum Rewards Card: Premium Travel Benefits and Insurance Coverage\n- **doc_business_credit_cards_business_platinum_rewards_card_007.md** - Business Platinum Rewards Card: Software and Cloud Services - Qualifying Purchases\n- **doc_business_credit_cards_business_platinum_rewards_card_008.md** - Business Platinum Rewards Card: Understanding Your Annual Fee and Premium Perks\n- **doc_business_credit_cards_business_platinum_rewards_card_009.md** - Business Platinum Rewards Card: Dedicated Account Support and Priority Service\n- **doc_business_credit_cards_business_platinum_rewards_card_010.md** - Business Platinum Rewards Card: Business Travel Itinerary Management\n- **doc_business_credit_cards_business_platinum_rewards_card_011.md** - Business Platinum Rewards Card: New Customer First Year Fee Waiver\n- **doc_business_credit_cards_business_platinum_rewards_card_012.md** - Business Platinum Rewards Card: Referral Program - Earn Rewards for Referring Businesses\n- **doc_business_credit_cards_business_silver_rewards_card_001.md** - Business Silver Rewards Card: Getting Started and Eligibility Requirements\n- **doc_business_credit_cards_business_silver_rewards_card_002.md** - Business Silver Rewards Card: How to Earn 10% Back on Travel and Software Purchases\n- **doc_business_credit_cards_business_silver_rewards_card_003.md** - Business Silver Rewards Card: Which Travel Purchases Qualify for 10% Cash Back?\n- **doc_business_credit_cards_business_silver_rewards_card_004.md** - Business Silver Rewards Card: Software and SaaS Spending - Qualifying Categories\n- **doc_business_credit_cards_business_silver_rewards_card_005.md** - Business Silver Rewards Card: Exceptions and Exclusions\n- **doc_business_credit_cards_business_silver_rewards_card_006.md** - Business Silver Rewards Card: Understanding Your Included Travel Insurance Coverage\n- **doc_business_credit_cards_business_silver_rewards_card_007.md** - Business Silver Rewards Card: How to File a Travel Insurance Claim\n- **doc_business_credit_cards_business_silver_rewards_card_008.md** - Business Silver Rewards Card: Purchase Protection Benefits Explained\n- **doc_business_credit_cards_business_silver_rewards_card_009.md** - Business Silver Rewards Card: Annual Fee and Fee Waiver Options\n- **doc_business_credit_cards_business_silver_rewards_card_010.md** - Business Silver Rewards Card: Maximizing Rewards on Business Travel and Tech Expenses\n- **doc_business_credit_cards_business_silver_rewards_card_011.md** - Business Silver Rewards Card: New Customer First Year Fee Waiver\n- **doc_business_credit_cards_business_silver_rewards_card_012.md** - Business Silver Rewards Card: Double Cash Back Promo\n- **doc_business_credit_cards_business_silver_rewards_card_013.md** - Business Silver Rewards Card: Referral Program - Earn Rewards for Referring Businesses\n- **doc_business_credit_cards_green_rewards_card_001.md** - Green Rewards Card: Apply for a Sustainable Business Credit Card\n- **doc_business_credit_cards_green_rewards_card_002.md** - Green Rewards Card: How the Sustainability Tracker Works\n- **doc_business_credit_cards_green_rewards_card_003.md** - Green Rewards Card: Understanding Your Carbon Footprint Report\n- **doc_business_credit_cards_green_rewards_card_004.md** - Green Rewards Card: Earning Rewards on Eco-Friendly Purchases\n- **doc_business_credit_cards_green_rewards_card_005.md** - Green Rewards Card: Which Merchants Are Considered Sustainable?\n- **doc_business_credit_cards_green_rewards_card_006.md** - Green Rewards Card: Carbon Offset Programs and Options\n- **doc_business_credit_cards_green_rewards_card_007.md** - Green Rewards Card: Viewing Your Monthly Environmental Impact Dashboard\n- **doc_business_credit_cards_green_rewards_card_008.md** - Green Rewards Card: Carbon Reporting for Business Accounting\n- **doc_business_credit_cards_green_rewards_card_009.md** - Green Rewards Card: Setting Sustainability Goals for Your Business\n- **doc_business_credit_cards_green_rewards_card_010.md** - Green Rewards Card: Referral Program - Earn Rewards for Referring Businesses\n- **doc_business_credit_cards_silver_zoom_card_001.md** - Silver Zoom Card: Designed for Transportation and Logistics Businesses\n- **doc_business_credit_cards_silver_zoom_card_002.md** - Silver Zoom Card: How to Get Fuel Discounts at Participating Stations\n- **doc_business_credit_cards_silver_zoom_card_003.md** - Silver Zoom Card: Which Gas Stations and Fuel Networks Are Included?\n- **doc_business_credit_cards_silver_zoom_card_004.md** - Silver Zoom Card: Tracking and Maximizing Your Fuel Savings\n- **doc_business_credit_cards_silver_zoom_card_005.md** - Silver Zoom Card: Adding Fleet Drivers to Your Account\n- **doc_business_credit_cards_silver_zoom_card_006.md** - Silver Zoom Card: Setting Spending Limits for Driver Cards\n- **doc_business_credit_cards_silver_zoom_card_007.md** - Silver Zoom Card: Fuel Purchase Reporting and Analytics\n- **doc_business_credit_cards_silver_zoom_card_008.md** - Silver Zoom Card: Eligibility Requirements for Logistics Businesses\n- **doc_business_credit_cards_silver_zoom_card_009.md** - Silver Zoom Card: Managing Multiple Vehicle Expenses\n- **doc_business_credit_cards_silver_zoom_card_010.md** - Silver Zoom Card: New Customer Promo - 0% APR on Fuel Purchases\n- **doc_business_credit_cards_silver_zoom_card_011.md** - Silver Zoom Card: Referral Program - Earn Rewards for Referring Logistics Businesses\n- **doc_business_credit_cards_silver_zoom_card_012.md** - Silver Zoom Card: Triple Cash Back Promo - Terms and Conditions\n- **doc_business_credit_cards_silver_zoom_card_013.md** - Silver Zoom Card: How to Claim Your Triple Cash Back Promo\n- **doc_business_credit_cards_virtual_card_management_001.md** - Virtual Card Management: Creating Instant Virtual Cards for Your Team\n- **doc_business_credit_cards_virtual_card_management_002.md** - Virtual Card Management: How to Issue a Virtual Card in Seconds\n- **doc_business_credit_cards_virtual_card_management_003.md** - Virtual Card Management: Revoking and Canceling Virtual Cards\n- **doc_business_credit_cards_virtual_card_management_004.md** - Virtual Card Management: Setting Spending Limits Per Card\n- **doc_business_credit_cards_virtual_card_management_005.md** - Virtual Card Management: Team-Based Spending Controls and Limits\n- **doc_business_credit_cards_virtual_card_management_006.md** - Virtual Card Management: Tracking Virtual Card Purchases by Department\n- **doc_business_credit_cards_virtual_card_management_007.md** - Virtual Card Management: Security Benefits of Virtual Cards\n- **doc_business_credit_cards_virtual_card_management_008.md** - Virtual Card Management: Single-Use vs Multi-Use Virtual Cards\n- **doc_business_credit_cards_virtual_card_management_009.md** - Virtual Card Management: Best Practices for Subscription and Vendor Payments\n- **doc_business_credit_cards_virtual_card_management_010.md** - Virtual Card Management: Integrating Virtual Cards with Expense Management Tools\n- **doc_business_savings_accounts_automatic_sweep_program_001.md** - Automatic Sweep: How Nightly Fund Transfers Work\n- **doc_business_savings_accounts_automatic_sweep_program_002.md** - Automatic Sweep: Setting Up Your Sweep Program\n- **doc_business_savings_accounts_automatic_sweep_program_003.md** - Automatic Sweep: Defining Excess Fund Thresholds\n- **doc_business_savings_accounts_automatic_sweep_program_004.md** - Automatic Sweep: Which Accounts Can Use Automatic Sweeps?\n- **doc_business_savings_accounts_automatic_sweep_program_005.md** - Automatic Sweep: Timing and Processing of Nightly Transfers\n- **doc_business_savings_accounts_automatic_sweep_program_006.md** - Automatic Sweep: Pausing or Disabling Your Sweep Program\n- **doc_business_savings_accounts_automatic_sweep_program_007.md** - Automatic Sweep: Optimizing Cash Flow with Smart Sweeps\n- **doc_business_savings_accounts_automatic_sweep_program_008.md** - Automatic Sweep: Minimum Balance Requirements and Limits\n- **doc_business_savings_accounts_bronze_saver_account_001.md** - Business Bronze Saver: Complete Guide\n- **doc_business_savings_accounts_bronze_saver_account_002.md** - Bronze Saver Account specifications and requirements\n- **doc_business_savings_accounts_bronze_saver_account_003.md** - Why am I being charged a fee on my Bronze Saver Account?\n- **doc_business_savings_accounts_bronze_saver_account_004.md** - Bronze Saver Account: Interest payments and compounding\n- **doc_business_savings_accounts_bronze_saver_account_005.md** - Bronze Saver Account: Mobile banking and deposit limits\n- **doc_business_savings_accounts_bronze_saver_account_006.md** - Transferring funds to external banks: Bronze Saver\n- **doc_business_savings_accounts_bronze_saver_account_007.md** - Bronze Saver Account: Adding authorized users to your account\n- **doc_business_savings_accounts_bronze_saver_account_008.md** - Bronze Saver Account: Withdrawal limits explained\n- **doc_business_savings_accounts_diamond_vault_001.md** - Diamond Vault Account: Complete Guide\n- **doc_business_savings_accounts_diamond_vault_002.md** - Diamond Vault Account: Private banking services\n- **doc_business_savings_accounts_diamond_vault_003.md** - Diamond Vault Account: Wire transfers and fees\n- **doc_business_savings_accounts_diamond_vault_004.md** - Diamond Vault Account: Exclusive events and benefits\n- **doc_business_savings_accounts_diamond_vault_005.md** - Diamond Vault Account: Mobile banking and deposit limits\n- **doc_business_savings_accounts_diamond_vault_006.md** - Diamond Vault Account: Same-day transfers\n- **doc_business_savings_accounts_diamond_vault_007.md** - Diamond Vault Account: Adding authorized users\n- **doc_business_savings_accounts_diamond_vault_008.md** - Diamond Vault Account: Business Credit Card APY Bonuses\n- **doc_business_savings_accounts_emerald_saver_001.md** - Emerald Saver Account: Complete Guide\n- **doc_business_savings_accounts_emerald_saver_002.md** - Emerald Saver Account: How your savings help the environment\n- **doc_business_savings_accounts_emerald_saver_003.md** - Emerald Saver vs Green Account (savings): What is the difference?\n- **doc_business_savings_accounts_emerald_saver_004.md** - Emerald Saver Account: Boosting your APY with eco-partner products\n- **doc_business_savings_accounts_emerald_saver_005.md** - Emerald Saver Account: Mobile banking and deposit limits\n- **doc_business_savings_accounts_emerald_saver_006.md** - Emerald Saver Account: Transferring funds to external banks\n- **doc_business_savings_accounts_emerald_saver_007.md** - Emerald Saver Account: Adding authorized users\n- **doc_business_savings_accounts_emerald_saver_008.md** - Emerald Saver Account: Business Credit Card APY Bonuses\n- **doc_business_savings_accounts_gold_plus_saver_001.md** - Gold Plus Saver Account: Complete Guide\n- **doc_business_savings_accounts_gold_plus_saver_002.md** - Gold Plus Saver Account: Investment sweep integration\n- **doc_business_savings_accounts_gold_plus_saver_003.md** - Gold Plus Saver Account: Priority support and quarterly reviews\n- **doc_business_savings_accounts_gold_plus_saver_004.md** - Gold Plus Saver Account: Withdrawal limits\n- **doc_business_savings_accounts_gold_plus_saver_005.md** - Gold Plus Saver Account: Mobile banking and deposit limits\n- **doc_business_savings_accounts_gold_plus_saver_006.md** - Gold Plus Saver Account: Transferring funds to external banks\n- **doc_business_savings_accounts_gold_plus_saver_007.md** - Gold Plus Saver Account: Same-day ACH transfers\n- **doc_business_savings_accounts_gold_saver_account_001.md** - Gold Saver Account: Understanding Tiered Interest Rates up to 3.25%\n- **doc_business_savings_accounts_gold_saver_account_002.md** - Gold Saver Account: How Automated Sweeps Work with Business Checking\n- **doc_business_savings_accounts_gold_saver_account_003.md** - Gold Saver Account: Optimizing Your Balance for Maximum Interest\n- **doc_business_savings_accounts_gold_saver_account_004.md** - Gold Saver Account: Integration with Business Checking\n- **doc_business_savings_accounts_gold_saver_account_005.md** - Gold Saver Account: Mobile banking and deposit limits\n- **doc_business_savings_accounts_gold_saver_account_006.md** - Gold Saver Account: Same-day ACH and wire transfers\n- **doc_business_savings_accounts_gold_saver_account_007.md** - Gold Saver Account: Transferring funds to external banks\n- **doc_business_savings_accounts_gold_saver_account_008.md** - Gold Saver Account: Adding authorized users to your account\n- **doc_business_savings_accounts_gold_saver_account_009.md** - Gold Saver Account: Business Credit Card APY Bonuses\n- **doc_business_savings_accounts_joint_business_holders___user_roles_001.md** - Joint Business Holders: Adding Multiple Account Owners\n- **doc_business_savings_accounts_joint_business_holders___user_roles_002.md** - User Roles: Understanding Admin, Finance, and Auditor Access Levels\n- **doc_business_savings_accounts_joint_business_holders___user_roles_003.md** - User Roles: Setting Up and Managing User Permissions\n- **doc_business_savings_accounts_joint_business_holders___user_roles_004.md** - User Roles: What Can Each Role Access and Modify?\n- **doc_business_savings_accounts_joint_business_holders___user_roles_005.md** - Joint Business Holders: Legal Requirements and Documentation\n- **doc_business_savings_accounts_joint_business_holders___user_roles_006.md** - User Roles: Removing or Changing User Access\n- **doc_business_savings_accounts_joint_business_holders___user_roles_007.md** - Joint Business Holders: Rights and Responsibilities of Each Holder\n- **doc_business_savings_accounts_joint_business_holders___user_roles_008.md** - User Roles: Best Practices for Access Management\n- **doc_business_savings_accounts_joint_business_holders___user_roles_009.md** - User Roles: Audit Trail and Activity Monitoring by Role\n- **doc_business_savings_accounts_platinum_reserve_account_001.md** - Platinum Reserve Account: Enterprise Business Savings Overview\n- **doc_business_savings_accounts_platinum_reserve_account_002.md** - Platinum Reserve Account: Daily Interest Compounding Explained\n- **doc_business_savings_accounts_platinum_reserve_account_003.md** - Platinum Reserve Account: Using the Liquidity Reporting Dashboard\n- **doc_business_savings_accounts_platinum_reserve_account_004.md** - Platinum Reserve Account: Eligibility Requirements for Enterprises\n- **doc_business_savings_accounts_platinum_reserve_account_005.md** - Platinum Reserve Account: Advanced Cash Flow Analytics and Reporting\n- **doc_business_savings_accounts_platinum_reserve_account_006.md** - Platinum Reserve Account: Integration with Enterprise Treasury Tools\n- **doc_business_savings_accounts_platinum_reserve_account_007.md** - Platinum Reserve Account: Same-day transfers and wire capabilities\n- **doc_business_savings_accounts_platinum_reserve_account_008.md** - Platinum Reserve Account: Mobile banking and deposit limits\n- **doc_business_savings_accounts_platinum_reserve_account_009.md** - Platinum Reserve Account: Managing authorized users\n- **doc_business_savings_accounts_platinum_reserve_account_010.md** - Platinum Reserve Account: Business Credit Card APY Bonuses\n- **doc_business_savings_accounts_silver_plus_saver_001.md** - Silver Plus Saver Account: Complete Guide\n- **doc_business_savings_accounts_silver_plus_saver_002.md** - Silver Plus Saver vs Silver Saver Account: What is the difference?\n- **doc_business_savings_accounts_silver_plus_saver_003.md** - Silver Plus Saver Account: Relationship bonuses explained\n- **doc_business_savings_accounts_silver_plus_saver_004.md** - Silver Plus Saver Account: Mobile banking and deposit limits\n- **doc_business_savings_accounts_silver_plus_saver_005.md** - Silver Plus Saver Account: Transferring funds to external banks\n- **doc_business_savings_accounts_silver_plus_saver_006.md** - Silver Plus Saver Account: Same-day ACH and interest compounding\n- **doc_business_savings_accounts_silver_plus_saver_007.md** - Silver Plus Saver Account: Adding authorized users\n- **doc_business_savings_accounts_silver_saver_account_001.md** - Silver Saver Account: Higher Interest Rates for Larger Balances\n- **doc_business_savings_accounts_silver_saver_account_002.md** - Silver Saver Account: Understanding the $25K Balance Threshold\n- **doc_business_savings_accounts_silver_saver_account_003.md** - Silver Saver Account: What Happens If I Exceed Withdrawal Limits?\n- **doc_business_savings_accounts_silver_saver_account_004.md** - Silver Saver Account: Maximizing Your Interest Earnings\n- **doc_business_savings_accounts_silver_saver_account_005.md** - Silver Saver Account: Upgrading from Bronze Saver\n- **doc_business_savings_accounts_silver_saver_account_006.md** - Silver Saver Account: Mobile banking and deposit limits\n- **doc_business_savings_accounts_silver_saver_account_007.md** - Silver Saver Account: Transferring funds to external banks\n- **doc_business_savings_accounts_silver_saver_account_008.md** - Silver Saver Account: Adding authorized users\n- **doc_buy_now_pay_later_bnpl_bronze_001.md** - BNPL Bronze: How to Activate and Use Your Installment Plan\n- **doc_buy_now_pay_later_bnpl_bronze_002.md** - BNPL Bronze: Understanding Your $500 Credit Limit and Minimum Purchase Amount\n- **doc_buy_now_pay_later_bnpl_bronze_003.md** - BNPL Bronze: 4 Installments Over 6 Weeks Explained\n- **doc_buy_now_pay_later_bnpl_bronze_004.md** - BNPL Bronze: Interest-Free Payments and Upfront Charge Percentage\n- **doc_buy_now_pay_later_bnpl_bronze_005.md** - BNPL Bronze: Late Fees, Maximum Late Charges, and How to Avoid Them\n- **doc_buy_now_pay_later_bnpl_bronze_006.md** - BNPL Bronze: Eligible Purchases and Allowed Shopping Channels\n- **doc_buy_now_pay_later_bnpl_bronze_007.md** - BNPL Bronze: Managing Multiple Active Plans on Your Account\n- **doc_buy_now_pay_later_bnpl_bronze_008.md** - BNPL Bronze: Product Details, Terms, and Key Limits in USD\n- **doc_buy_now_pay_later_bnpl_diamond_001.md** - BNPL Diamond: Eligibility Segments and Minimum Spend Requirements Explained\n- **doc_buy_now_pay_later_bnpl_diamond_002.md** - BNPL Diamond: Enterprise Revenue Criteria and High-Limit Qualification\n- **doc_buy_now_pay_later_bnpl_diamond_003.md** - BNPL Diamond: Understanding Your Maximum BNPL Limit and Concurrent Plans\n- **doc_buy_now_pay_later_bnpl_diamond_004.md** - BNPL Diamond: 12-Month Standard Term and Flexible Repayment Options\n- **doc_buy_now_pay_later_bnpl_diamond_005.md** - BNPL Diamond: APR, Introductory Interest-Free Period, and Late Payment Fees\n- **doc_buy_now_pay_later_bnpl_diamond_006.md** - BNPL Diamond: Integrating with Accounting Tools and Supported Platforms\n- **doc_buy_now_pay_later_bnpl_diamond_007.md** - BNPL Diamond: Concierge Dispute Support, Response Times, and What to Expect\n- **doc_buy_now_pay_later_bnpl_diamond_008.md** - BNPL Diamond: How to Apply, Get Approved, and Start Using Your Plan\n- **doc_buy_now_pay_later_bnpl_gold_001.md** - BNPL Gold: How to Apply and Get Started\n- **doc_buy_now_pay_later_bnpl_gold_002.md** - BNPL Gold: Credit Limits and Eligibility Explained\n- **doc_buy_now_pay_later_bnpl_gold_003.md** - BNPL Gold: Understanding Your 0% Intro APR and Standard APR\n- **doc_buy_now_pay_later_bnpl_gold_004.md** - BNPL Gold: Using Auto-Debit and Setting Your Payment Date\n- **doc_buy_now_pay_later_bnpl_gold_005.md** - BNPL Gold: Transaction Size Limits and Purchase Eligibility\n- **doc_buy_now_pay_later_bnpl_gold_006.md** - BNPL Gold: Repayment Terms, Monthly Installments, and Plan Limits\n- **doc_buy_now_pay_later_bnpl_gold_007.md** - BNPL Gold: Late Fees, Minimum Payments, and Avoiding Penalties\n- **doc_buy_now_pay_later_bnpl_gold_008.md** - BNPL Gold: Business Eligibility and Using BNPL for Your Company\n- **doc_buy_now_pay_later_bnpl_management_dashboard_001.md** - BNPL Management Dashboard: Viewing Your Total Active BNPL Plans and Balances\n- **doc_buy_now_pay_later_bnpl_management_dashboard_002.md** - BNPL Management Dashboard: Tracking Overdue Plans and Due Dates\n- **doc_buy_now_pay_later_bnpl_management_dashboard_003.md** - BNPL Management Dashboard: Using Date Range Filters to See Upcoming Payments\n- **doc_buy_now_pay_later_bnpl_management_dashboard_004.md** - BNPL Management Dashboard: Including or Excluding Closed BNPL Plans\n- **doc_buy_now_pay_later_bnpl_management_dashboard_005.md** - BNPL Management Dashboard: How Early-Payment Rewards Work and When They Apply\n- **doc_buy_now_pay_later_bnpl_management_dashboard_006.md** - BNPL Management Dashboard: Understanding Reward Types, Rates, and Maximum Amounts\n- **doc_buy_now_pay_later_bnpl_management_dashboard_007.md** - BNPL Management Dashboard: Viewing Projected Early-Payment Rewards\n- **doc_buy_now_pay_later_bnpl_management_dashboard_008.md** - BNPL Management Dashboard: Sorting and Highlighting Plans for Better Tracking\n- **doc_buy_now_pay_later_bnpl_platinum_001.md** - BNPL Platinum: How to Activate 6-Month Financing on Your Account\n- **doc_buy_now_pay_later_bnpl_platinum_002.md** - BNPL Platinum: Understanding Your 6-Month Financing Term\n- **doc_buy_now_pay_later_bnpl_platinum_003.md** - BNPL Platinum: How Your Variable APR Is Calculated (Indexes and Margins Explained)\n- **doc_buy_now_pay_later_bnpl_platinum_004.md** - BNPL Platinum: Minimum and Maximum Purchase Amounts for Financing\n- **doc_buy_now_pay_later_bnpl_platinum_005.md** - BNPL Platinum: Purchase Protection Coverage, Limits, and Eligibility Window\n- **doc_buy_now_pay_later_bnpl_platinum_006.md** - BNPL Platinum: Late Fees, Due Dates, and How to Avoid Charges\n- **doc_buy_now_pay_later_bnpl_platinum_007.md** - BNPL Platinum: Prepayment Rules, Penalties, and Paying Off Early\n- **doc_buy_now_pay_later_bnpl_platinum_008.md** - BNPL Platinum: Determining Your APR Range Based on Credit Tier\n- **doc_buy_now_pay_later_bnpl_silver_001.md** - BNPL Silver: How to Enable Buy Now, Pay Later on Your Account\n- **doc_buy_now_pay_later_bnpl_silver_002.md** - BNPL Silver: Eligible Purchase Amounts and Transaction Limits\n- **doc_buy_now_pay_later_bnpl_silver_003.md** - BNPL Silver: Choosing Your Installment Term and Payment Frequency\n- **doc_buy_now_pay_later_bnpl_silver_004.md** - BNPL Silver: Interest, Processing Fees, and Total Cost Explained\n- **doc_buy_now_pay_later_bnpl_silver_005.md** - BNPL Silver: Soft Credit Checks, Providers, and Inquiry Limits\n- **doc_buy_now_pay_later_bnpl_silver_006.md** - BNPL Silver: Dynamic Repayment Reminders, Timing, and Channels\n- **doc_buy_now_pay_later_bnpl_silver_007.md** - BNPL Silver: Late Payment Fees and What Happens If You Miss a Payment\n- **doc_buy_now_pay_later_bnpl_silver_008.md** - BNPL Silver: Getting Started, Eligibility, and Common Questions\n- **doc_checking_accounts_blue_account_001.md** - Blue Account at a glance\n- **doc_checking_accounts_blue_account_002.md** - Blue Account specifications and requirements\n- **doc_checking_accounts_blue_account_003.md** - Blue Account features and fees\n- **doc_checking_accounts_blue_account_004.md** - Setting up overdraft protection for your Blue Account\n- **doc_checking_accounts_blue_account_005.md** - Understanding Blue Account overdraft fees\n- **doc_checking_accounts_blue_account_006.md** - Blue Account: How overdraft transfer fees work\n- **doc_checking_accounts_blue_account_007.md** - Blue Account: Managing your balance with low-balance alerts\n- **doc_checking_accounts_blue_account_008.md** - Why am I being charged an overdraft fee on my Blue Account?\n- **doc_checking_accounts_blue_account_009.md** - How do I avoid overdraft fees on my Blue Account?\n- **doc_checking_accounts_blue_account_010.md** - FAQ: Blue Account\n- **doc_checking_accounts_blue_account_011.md** - Transferring funds to another bank\n- **doc_checking_accounts_blue_account_012.md** - International ATM withdrawals for Blue Account\n- **doc_checking_accounts_bluest_account_001.md** - Bluest Account at a glance\n- **doc_checking_accounts_bluest_account_002.md** - Bluest Account specifications and requirements\n- **doc_checking_accounts_bluest_account_003.md** - Bluest Account exclusive benefits\n- **doc_checking_accounts_bluest_account_004.md** - Your dedicated personal banker\n- **doc_checking_accounts_bluest_account_005.md** - Wire transfers for Bluest members\n- **doc_checking_accounts_bluest_account_006.md** - What happens if my balance falls below the minimum?\n- **doc_checking_accounts_bluest_account_007.md** - ATM fee rebates for Bluest\n- **doc_checking_accounts_bluest_account_008.md** - Bluest vs. other checking accounts\n- **doc_checking_accounts_bluest_account_009.md** - FAQ: Bluest Account\n- **doc_checking_accounts_bluest_account_010.md** - Bluest Account: Out-of-network ATM fees\n- **doc_checking_accounts_checking_accounts__general__001.md** - Welcome to Rho-Bank Checking\n- **doc_checking_accounts_checking_accounts__general__002.md** - FAQ: Troubleshooting\n- **doc_checking_accounts_checking_accounts__general__003.md** - FAQ: Common Error Codes\n- **doc_checking_accounts_checking_accounts__general__004.md** - What is an authorization hold?\n- **doc_checking_accounts_checking_accounts__general__005.md** - Direct deposits — setup and timing\n- **doc_checking_accounts_checking_accounts__general__006.md** - Why does my account have a lower balance than I expected or have a negative balance?\n- **doc_checking_accounts_checking_accounts__general__007.md** - I didn't receive my direct deposit\n- **doc_checking_accounts_checking_accounts__general__008.md** - Why hasn't my direct deposit arrived yet?\n- **doc_checking_accounts_checking_accounts__general__009.md** - Internal: Direct Deposit Delay Inquiries Protocol\n- **doc_checking_accounts_dark_green_account_001.md** - Dark Green Account at a glance\n- **doc_checking_accounts_dark_green_account_002.md** - Dark Green Account specifications and requirements\n- **doc_checking_accounts_dark_green_account_003.md** - Verifying your student enrollment\n- **doc_checking_accounts_dark_green_account_004.md** - Earning rewards for good grades\n- **doc_checking_accounts_dark_green_account_005.md** - Student loan payment benefits\n- **doc_checking_accounts_dark_green_account_006.md** - Partner discounts for students\n- **doc_checking_accounts_dark_green_account_007.md** - Graduating from your Dark Green Account\n- **doc_checking_accounts_dark_green_account_008.md** - Why was my Dark Green Account enrollment verification rejected?\n- **doc_checking_accounts_dark_green_account_009.md** - FAQ: Dark Green Account\n- **doc_checking_accounts_dark_green_account_010.md** - Dark Green Account Referral Program\n- **doc_checking_accounts_evergreen_account_001.md** - Evergreen Account at a glance\n- **doc_checking_accounts_evergreen_account_002.md** - Evergreen Account specifications and requirements\n- **doc_checking_accounts_evergreen_account_003.md** - How the tree-planting program works\n- **doc_checking_accounts_evergreen_account_004.md** - Tracking your environmental impact\n- **doc_checking_accounts_evergreen_account_005.md** - How Rho calculates carbon offsets\n- **doc_checking_accounts_evergreen_account_006.md** - Eligibility and fees\n- **doc_checking_accounts_evergreen_account_007.md** - FAQ: Evergreen Account\n- **doc_checking_accounts_evergreen_account_008.md** - Out-of-network ATM fees for Evergreen Account\n- **doc_checking_accounts_gold_years_account_001.md** - Gold Years Account at a glance\n- **doc_checking_accounts_gold_years_account_002.md** - Gold Years Account specifications and requirements\n- **doc_checking_accounts_gold_years_account_003.md** - Free checks and paper statements for seniors\n- **doc_checking_accounts_gold_years_account_004.md** - Prescription discount program\n- **doc_checking_accounts_gold_years_account_005.md** - Dedicated senior support services\n- **doc_checking_accounts_gold_years_account_006.md** - Social Security direct deposit setup\n- **doc_checking_accounts_gold_years_account_007.md** - Estate planning partner services\n- **doc_checking_accounts_gold_years_account_008.md** - Why can't I open a Gold Years Account?\n- **doc_checking_accounts_gold_years_account_009.md** - FAQ: Gold Years Account\n- **doc_checking_accounts_gold_years_account_010.md** - Gold Years Account Referral Program\n- **doc_checking_accounts_green_account__checking__001.md** - Green Account (checking) at a glance\n- **doc_checking_accounts_green_account__checking__002.md** - Green Account (checking) specifications and requirements\n- **doc_checking_accounts_green_account__checking__003.md** - No-overdraft checking explained\n- **doc_checking_accounts_green_account__checking__004.md** - How Green Account (checking) prevents overdrafts\n- **doc_checking_accounts_green_account__checking__005.md** - Managing your spending limit in a Green Account (checking)\n- **doc_checking_accounts_green_account__checking__006.md** - Green Account (checking): What happens if a payment exceeds your balance?\n- **doc_checking_accounts_green_account__checking__007.md** - Green Account (checking): Troubleshooting: declined transactions\n- **doc_checking_accounts_green_account__checking__008.md** - Why was my Green Account (checking) transaction declined?\n- **doc_checking_accounts_green_account__checking__009.md** - Why can't I overdraft my Green Account (checking)?\n- **doc_checking_accounts_green_account__checking__010.md** - FAQ: Green Account (checking)\n- **doc_checking_accounts_green_account__checking__011.md** - Transferring funds to another bank\n- **doc_checking_accounts_green_account__checking__012.md** - Foreign ATM fees for Green Account (checking)\n- **doc_checking_accounts_green_fee-free_account_001.md** - Green Fee-Free Account: Complete Guide and Table of Contents\n- **doc_checking_accounts_green_fee-free_account_002.md** - Green Fee-Free Account — summary\n- **doc_checking_accounts_green_fee-free_account_003.md** - Green Fee-Free Account at a glance\n- **doc_checking_accounts_green_fee-free_account_004.md** - Green Fee-Free Account specifications and requirements\n- **doc_checking_accounts_green_fee-free_account_005.md** - Green Fee-Free Account features\n- **doc_checking_accounts_green_fee-free_account_006.md** - FAQ: Green Fee-Free Account\n- **doc_checking_accounts_green_fee-free_account_007.md** - Green Fee-Free Account Referral Program\n- **doc_checking_accounts_light_blue_account_001.md** - Light Blue Account — summary\n- **doc_checking_accounts_light_blue_account_002.md** - Light Blue Account at a glance\n- **doc_checking_accounts_light_blue_account_003.md** - Light Blue Account specifications and requirements\n- **doc_checking_accounts_light_blue_account_004.md** - Light Blue Account features and fees\n- **doc_checking_accounts_light_blue_account_005.md** - FAQ: Light Blue Account\n- **doc_checking_accounts_light_blue_account_006.md** - Foreign ATM withdrawal fees for Light Blue Account\n- **doc_checking_accounts_light_blue_account_007.md** - Light Blue Account Referral Program\n- **doc_checking_accounts_light_green_account_001.md** - Light Green Account at a glance\n- **doc_checking_accounts_light_green_account_002.md** - Light Green Account specifications and requirements\n- **doc_checking_accounts_light_green_account_003.md** - Who can open a Light Green Account?\n- **doc_checking_accounts_light_green_account_004.md** - Parent or guardian requirements\n- **doc_checking_accounts_light_green_account_005.md** - Spending limits and safety features for minors\n- **doc_checking_accounts_light_green_account_006.md** - Teaching teens about saving and budgeting\n- **doc_checking_accounts_light_green_account_007.md** - Adding funds to your teen's account\n- **doc_checking_accounts_light_green_account_008.md** - What happens when the primary account holder turns 25\n- **doc_checking_accounts_light_green_account_009.md** - Monitoring transactions in a Light Green Account\n- **doc_checking_accounts_light_green_account_010.md** - How to transition a Light Green Account to Blue or Green Account (checking)\n- **doc_checking_accounts_light_green_account_011.md** - How do I remove spending limits on my teen's account?\n- **doc_checking_accounts_light_green_account_012.md** - FAQ: Teen Checking Accounts\n- **doc_checking_accounts_light_green_account_013.md** - Understanding foreign ATM fees for teens\n- **doc_checking_accounts_purple_account_001.md** - Purple Account at a glance\n- **doc_checking_accounts_purple_account_002.md** - Purple Account specifications and requirements\n- **doc_checking_accounts_purple_account_003.md** - No foreign transaction fees explained\n- **doc_checking_accounts_purple_account_004.md** - Using ATMs worldwide\n- **doc_checking_accounts_purple_account_005.md** - Multi-currency wallet features\n- **doc_checking_accounts_purple_account_006.md** - Travel insurance benefits\n- **doc_checking_accounts_purple_account_007.md** - Emergency card replacement while traveling\n- **doc_checking_accounts_purple_account_008.md** - Airport lounge access\n- **doc_checking_accounts_purple_account_009.md** - Currency conversion rates and timing\n- **doc_checking_accounts_purple_account_010.md** - Why was my ATM fee not rebated?\n- **doc_checking_accounts_purple_account_011.md** - FAQ: Purple Account\n- **doc_checking_accounts_purple_account_012.md** - Out-of-network ATM fees for Purple Account\n- **doc_credit_cards_bronze_rewards_card_001.md** - Bronze Rewards Card: How to Apply and Get Started\n- **doc_credit_cards_bronze_rewards_card_002.md** - Bronze Rewards Card: Understanding Your 1% Cash Back Rewards\n- **doc_credit_cards_bronze_rewards_card_003.md** - Bronze Rewards Card: When and How Are Cash Back Rewards Paid?\n- **doc_credit_cards_bronze_rewards_card_004.md** - Bronze Rewards Card: Monthly Reporting Tools and Transaction Tracking\n- **doc_credit_cards_bronze_rewards_card_005.md** - Bronze Rewards Card: Making Payments and Managing Your Balance\n- **doc_credit_cards_bronze_rewards_card_006.md** - Bronze Rewards Card: Credit Limit and Spending Guidelines\n- **doc_credit_cards_bronze_rewards_card_007.md** - Bronze Rewards Card: Redeeming Your Rewards and Cash Back Options\n- **doc_credit_cards_bronze_rewards_card_008.md** - Bronze Rewards Card: New Customer Promo - 0% APR for the First Year\n- **doc_credit_cards_credit_card_account_logistics_001.md** - How can I close a credit card account?\n- **doc_credit_cards_credit_card_account_logistics_002.md** - Internal: Processing Credit Card Account Closures\n- **doc_credit_cards_credit_card_account_logistics_003.md** - Internal: Credit Card Retention Protocol\n- **doc_credit_cards_credit_card_account_logistics_004.md** - How can I request a CLI?\n- **doc_credit_cards_credit_card_account_logistics_005.md** - CLI Eligibility Requirements by Card Tier\n- **doc_credit_cards_credit_card_account_logistics_006.md** - Internal: CLI Payment History and Approval Criteria\n- **doc_credit_cards_credit_card_account_logistics_007.md** - Internal: Processing CLI Approvals and Denials\n- **doc_credit_cards_credit_card_account_logistics_008.md** - Internal: Downgrading a Credit Card to a No-Annual-Fee Card\n- **doc_credit_cards_credit_card_account_logistics_009.md** - Paying Off Credit Card Balance from Checking Account (Internal)\n- **doc_credit_cards_credit_card_replacements_001.md** - How to Order a Replacement Credit Card (Internal)\n- **doc_credit_cards_credit_card_replacements_002.md** - Credit Card Replacement Shipping Options and Fees\n- **doc_credit_cards_credit_card_replacements_003.md** - What Happens When You Order a Replacement Card\n- **doc_credit_cards_credit_card_replacements_004.md** - Why was your credit card replacement request rejected\n- **doc_credit_cards_credit_card_replacements_005.md** - Checking Pending Replacement Card Orders (Internal)\n- **doc_credit_cards_credit_cards__general__001.md** - Internal: Understanding Credit Card Referral Statuses.\n- **doc_credit_cards_credit_cards__general__002.md** - Credit Card Referral Offers and Restrictions\n- **doc_credit_cards_credit_cards__general__003.md** - Submitting a Cash Back Dispute (Internal)\n- **doc_credit_cards_credit_cards__general__004.md** - Applying Resolved Cash Back Dispute Corrections (Internal)\n- **doc_credit_cards_credit_cards__general__005.md** - Credit Card Rewards Categories\n- **doc_credit_cards_credit_cards__general__006.md** - Internal: Credit Card Rewards - Points vs Cash Back Representation\n- **doc_credit_cards_credit_cards__general__007.md** - Credit Card Rewards Points Rounding Policy\n- **doc_credit_cards_credit_cards__general__008.md** - Credit Card Rewards Redemption Options\n- **doc_credit_cards_credit_cards__general__009.md** - Generating a Credit Card Referral Link (Internal)\n- **doc_credit_cards_credit_cards__general__010.md** - Internal: Credit Card Purchase Decline Diagnostic Procedure\n- **doc_credit_cards_credit_cards__general__011.md** - Internal: Backend Incident 11/13\n- **doc_credit_cards_credit_cards__general__012.md** - Internal: Backend Incident 11/14 - Erroneous Credit Bureau Reporting\n- **doc_credit_cards_credit_cards__general__013.md** - How to Find Your Rho-Bank Credit Card Numbers Online\n- **doc_credit_cards_credit_cards__general__014.md** - Filing a Credit Card Transaction Dispute (Internal)\n- **doc_credit_cards_credit_cards__general__015.md** - Provisional Credit Eligibility Guidelines (Internal)\n- **doc_credit_cards_credit_cards__general__016.md** - Checking User Dispute History (Internal)\n- **doc_credit_cards_credit_cards__general__017.md** - (Internal) Applying a Credit Card Statement Credit\n- **doc_credit_cards_credit_cards__general__018.md** - How to Dispute a Credit Card Transaction\n- **doc_credit_cards_credit_cards__general__019.md** - Understanding Your Credit Card Rewards Categories\n- **doc_credit_cards_credit_cards__general__020.md** - Refer a Friend to Rho-Bank and Earn Rewards\n- **doc_credit_cards_credit_cards__general__021.md** - Think You're Missing Cash Back? Here's How to Get Help\n- **doc_credit_cards_credit_cards__general__022.md** - What is Provisional Credit?\n- **doc_credit_cards_credit_cards__general__023.md** - Having Trouble Making Purchases with Your Card?\n- **doc_credit_cards_credit_cards__general__024.md** - Getting the Most from Your Credit Card Rewards\n- **doc_credit_cards_credit_cards__general__025.md** - Request a Statement Credit or Fee Adjustment\n- **doc_credit_cards_crypto-cash_back_001.md** - Crypto-Cash Back: Getting Started with Crypto Rewards\n- **doc_credit_cards_crypto-cash_back_002.md** - Crypto-Cash Back: How to Redeem Rewards in Your Crypto Wallet\n- **doc_credit_cards_crypto-cash_back_003.md** - Crypto-Cash Back: Supported Cryptocurrencies and Wallets\n- **doc_credit_cards_crypto-cash_back_004.md** - Crypto-Cash Back: Linking Your Crypto Wallet to Your Account\n- **doc_credit_cards_crypto-cash_back_005.md** - Crypto-Cash Back: Understanding Crypto Reward Conversion Rates\n- **doc_credit_cards_crypto-cash_back_006.md** - Crypto-Cash Back: Security and Safety of Crypto Redemptions\n- **doc_credit_cards_crypto-cash_back_007.md** - Crypto-Cash Back: Tax Reporting for Cryptocurrency Rewards\n- **doc_credit_cards_crypto-cash_back_008.md** - Crypto-Cash Back: Frequently Asked Questions About Crypto Rewards\n- **doc_credit_cards_crypto-cash_back_009.md** - Crypto-Cash Back: FAQ-2\n- **doc_credit_cards_diamond_elite_card_001.md** - Diamond Elite Card: Invitation-Only Membership - How to Qualify\n- **doc_credit_cards_diamond_elite_card_002.md** - Diamond Elite Card: Getting Started with Your Elite Account\n- **doc_credit_cards_diamond_elite_card_003.md** - Diamond Elite Card: Earning 5% Cash Back on All Purchases\n- **doc_credit_cards_diamond_elite_card_004.md** - Diamond Elite Card: Maximizing Your 5% Rewards on Every Transaction\n- **doc_credit_cards_diamond_elite_card_005.md** - Diamond Elite Card: Premium Credit Limits and Account Management\n- **doc_credit_cards_diamond_elite_card_006.md** - Diamond Elite Card: Understanding Your Annual Fee and Elite Benefits\n- **doc_credit_cards_diamond_elite_card_007.md** - Diamond Elite Card: Exclusive Benefits and 24/7 Concierge Services\n- **doc_credit_cards_diamond_elite_card_008.md** - Diamond Elite Card: No Foreign Transaction Fees - Global Purchasing Power\n- **doc_credit_cards_diamond_elite_card_009.md** - Diamond Elite Card: Invitation Promo Offer - Spend and Earn Rewards\n- **doc_credit_cards_ecocard_001.md** - EcoCard: Apply for a Sustainable Rewards Credit Card\n- **doc_credit_cards_ecocard_002.md** - EcoCard: How to Earn Sustainability Points on Green Purchases\n- **doc_credit_cards_ecocard_003.md** - EcoCard: Which Merchants and Purchases Qualify as Green?\n- **doc_credit_cards_ecocard_004.md** - EcoCard: Exceptions and Exclusions\n- **doc_credit_cards_ecocard_005.md** - EcoCard: Redeeming Sustainability Points for Rewards\n- **doc_credit_cards_ecocard_006.md** - EcoCard: Tracking Your Environmental Impact\n- **doc_credit_cards_ecocard_007.md** - EcoCard: Partner Merchants and Eco-Friendly Shopping Guide\n- **doc_credit_cards_ecocard_008.md** - EcoCard: Making Payments and Managing Your Account\n- **doc_credit_cards_ecocard_009.md** - EcoCard: New Customer Promo - Earn Bonus Sustainability Points\n- **doc_credit_cards_ecocard_010.md** - EcoCard: New Customer Promo - 0% APR for the First Year\n- **doc_credit_cards_ecocard_011.md** - EcoCard: Referral Program - Earn Rewards for Referring Friends\n- **doc_credit_cards_gold_rewards_card_001.md** - Gold Rewards Card: Apply for a Premium Credit Card\n- **doc_credit_cards_gold_rewards_card_002.md** - Gold Rewards Card: Concierge Support Services - What's Included\n- **doc_credit_cards_gold_rewards_card_003.md** - Gold Rewards Card: How to Contact Your Dedicated Concierge\n- **doc_credit_cards_gold_rewards_card_004.md** - Gold Rewards Card: No Foreign Transaction Fees - International Purchases Made Easy\n- **doc_credit_cards_gold_rewards_card_005.md** - Gold Rewards Card: Managing Your Account and Payment Options\n- **doc_credit_cards_platinum_rewards_card_001.md** - Platinum Rewards Card: Getting Started with Your Platinum Account\n- **doc_credit_cards_platinum_rewards_card_002.md** - Platinum Rewards Card: Earning 10% Cash Back\n- **doc_credit_cards_platinum_rewards_card_003.md** - Platinum Rewards Card: Enhanced Fraud Protection Features Explained\n- **doc_credit_cards_platinum_rewards_card_004.md** - Platinum Rewards Card: What to Do If You Suspect Fraudulent Activity\n- **doc_credit_cards_platinum_rewards_card_005.md** - Platinum Rewards Card: Free Virtual Cards - How to Create and Manage\n- **doc_credit_cards_platinum_rewards_card_006.md** - Platinum Rewards Card: Using Virtual Cards for Online Shopping and Subscriptions\n- **doc_credit_cards_platinum_rewards_card_007.md** - Platinum Rewards Card: Maximizing Your Premium Benefits and Rewards\n- **doc_credit_cards_platinum_rewards_card_008.md** - Platinum Rewards Card: Referral Program - Earn Rewards for Referring Friends\n- **doc_credit_cards_platinum_rewards_card_009.md** - Platinum Rewards Card: New Customer Promo - First Year Annual Fee Waived\n- **doc_credit_cards_platinum_rewards_card_010.md** - Platinum Rewards Card: Rebate Eligibility and Calcluation\n- **doc_credit_cards_silver_rewards_card_001.md** - Silver Rewards Card: Getting Started and Eligibility Requirements\n- **doc_credit_cards_silver_rewards_card_002.md** - Silver Rewards Card: How to Earn 4% Cash Back on Travel and Software Purchases\n- **doc_credit_cards_silver_rewards_card_003.md** - Silver Rewards Card: Which Travel Purchases Qualify for 4% Cash Back?\n- **doc_credit_cards_silver_rewards_card_004.md** - Silver Rewards Card: Software and SaaS Spending - Qualifying Categories\n- **doc_credit_cards_silver_rewards_card_005.md** - Silver Rewards Card: Understanding Your Included Travel Insurance Coverage\n- **doc_credit_cards_silver_rewards_card_006.md** - Silver Rewards Card: How to File a Travel Insurance Claim\n- **doc_credit_cards_silver_rewards_card_007.md** - Silver Rewards Card: Making Payments and Managing Your Account\n- **doc_credit_cards_silver_rewards_card_008.md** - Silver Rewards Card: Maximizing Rewards on Business Travel and Tech Expenses\n- **doc_credit_cards_silver_rewards_card_009.md** - Silver Rewards Card: New Customer Promo - 0% APR for the First Year\n- **doc_credit_cards_silver_rewards_card_010.md** - Silver Rewards Card: New Customer Promo - $500 Statement Credit Signup Bonus\n- **doc_credit_cards_silver_rewards_card_011.md** - Silver Rewards Card: Referral Program - Earn Rewards for Referring Friends\n- **doc_credit_cards_virtual_card_management_001.md** - Virtual Card Management: Getting Started with Virtual Cards\n- **doc_credit_cards_virtual_card_management_002.md** - Virtual Card Management: How to Instantly Issue a Virtual Card\n- **doc_credit_cards_virtual_card_management_003.md** - Virtual Card Management: Revoking and Canceling Virtual Cards\n- **doc_credit_cards_virtual_card_management_004.md** - Virtual Card Management: Setting Up Team Spending Caps and Limits\n- **doc_credit_cards_virtual_card_management_005.md** - Virtual Card Management: Creating One-Time Use Cards for Security\n- **doc_credit_cards_virtual_card_management_006.md** - Virtual Card Management: Managing Multiple Virtual Cards for Your Team\n- **doc_credit_cards_virtual_card_management_007.md** - Virtual Card Management: Best Practices for Virtual Card Security\n- **doc_credit_cards_virtual_card_management_008.md** - Virtual Card Management: Tracking Virtual Card Transactions and Spending\n- **doc_customer_support_special_support_codes_001.md** - Account Recovery Bypass Code (Internal)\n- **doc_everyone_pay_everyone_pay_001.md** - Everyone Pay: Getting Started Guide\n- **doc_everyone_pay_everyone_pay_002.md** - What is Everyone Pay?\n- **doc_everyone_pay_everyone_pay_003.md** - How to send and receive money\n- **doc_everyone_pay_everyone_pay_004.md** - Adding and verifying contacts\n- **doc_everyone_pay_everyone_pay_005.md** - Sending limits — per day and month\n- **doc_everyone_pay_everyone_pay_006.md** - Payment processing times\n- **doc_everyone_pay_everyone_pay_007.md** - Canceling a payment\n- **doc_everyone_pay_everyone_pay_008.md** - Disputing a payment\n- **doc_everyone_pay_everyone_pay_009.md** - Blocking and unblocking users\n- **doc_everyone_pay_everyone_pay_010.md** - Common security questions for Everyone Pay\n- **doc_everyone_pay_everyone_pay_011.md** - Why can't I send money to this contact?\n- **doc_everyone_pay_everyone_pay_012.md** - Why was my Everyone Pay transaction declined?\n- **doc_everyone_pay_everyone_pay_013.md** - Why is my payment still pending?\n- **doc_everyone_pay_everyone_pay_014.md** - Why can't I cancel my payment?\n- **doc_everyone_pay_everyone_pay_015.md** - FAQ: Everyone Pay\n- **doc_everyone_pay_qr_transfers_001.md** - QR Transfers: Complete Guide\n- **doc_everyone_pay_qr_transfers_002.md** - How QR transfers work\n- **doc_everyone_pay_qr_transfers_003.md** - Scanning and sending payments\n- **doc_everyone_pay_qr_transfers_004.md** - Troubleshooting: QR not scanning\n- **doc_everyone_pay_qr_transfers_005.md** - Why isn't my QR code scanning?\n- **doc_everyone_pay_qr_transfers_006.md** - Why did my QR transfer fail?\n- **doc_everyone_pay_qr_transfers_007.md** - Security tips for QR transfers\n- **doc_everyone_pay_scheduled_payments_001.md** - Scheduled Payments: Complete Guide\n- **doc_everyone_pay_scheduled_payments_002.md** - Setting up recurring payments\n- **doc_everyone_pay_scheduled_payments_003.md** - Editing or canceling a scheduled payment\n- **doc_everyone_pay_scheduled_payments_004.md** - Using Everyone Pay for rent or allowance\n- **doc_everyone_pay_scheduled_payments_005.md** - Troubleshooting: payment didn't go through\n- **doc_everyone_pay_scheduled_payments_006.md** - Why didn't my scheduled payment go through?\n- **doc_everyone_pay_scheduled_payments_007.md** - Why can't I edit my scheduled payment?\n- **doc_everyone_pay_scheduled_payments_008.md** - How do I stop a recurring payment?\n- **doc_everyone_pay_sending_limits_001.md** - Sending Limits: Complete Guide\n- **doc_everyone_pay_sending_limits_002.md** - Sending limits — per day and month\n- **doc_everyone_pay_sending_limits_003.md** - What is Everyone Pay?\n- **doc_everyone_pay_sending_limits_004.md** - Why did I reach my sending limit?\n- **doc_everyone_pay_sending_limits_005.md** - How do I increase my Everyone Pay sending limit?\n- **doc_everyone_pay_sending_limits_006.md** - Why can't I send more than $500 per day?\n- **doc_everyone_pay_sending_limits_007.md** - What's the difference between daily and monthly limits?\n- **doc_everyone_pay_split-the-bill_001.md** - Split-the-Bill: Complete Guide\n- **doc_everyone_pay_split-the-bill_002.md** - Setting up a group payment\n- **doc_everyone_pay_split-the-bill_003.md** - Managing group balances\n- **doc_everyone_pay_split-the-bill_004.md** - Splitting restaurant or rent bills\n- **doc_everyone_pay_split-the-bill_005.md** - Troubleshooting: uncollected payments\n- **doc_everyone_pay_split-the-bill_006.md** - Why hasn't my group member paid yet?\n- **doc_everyone_pay_split-the-bill_007.md** - Why can't I create a split payment?\n- **doc_everyone_pay_split-the-bill_008.md** - How do I remove someone from a split payment?\n- **doc_everyone_pay_user_blocking_001.md** - User Blocking: Complete Guide\n- **doc_everyone_pay_user_blocking_002.md** - Blocking and unblocking users\n- **doc_everyone_pay_user_blocking_003.md** - Common security questions for Everyone Pay\n- **doc_everyone_pay_user_blocking_004.md** - Why can't I block this user?\n- **doc_everyone_pay_user_blocking_005.md** - How do I unblock someone I previously blocked?\n- **doc_everyone_pay_user_blocking_006.md** - Can blocked users still send me payment requests?\n- **doc_personal_subscriptions_rho_bank_plus_001.md** - Rho Bank Plus: Premium Membership Overview and Benefits\n- **doc_personal_subscriptions_rho_bank_plus_002.md** - Rho Bank Plus: Margin Lending Guide and Interest Rates\n- **doc_savings_accounts_bronze_account_001.md** - Bronze Savings Account: Complete Guide\n- **doc_savings_accounts_bronze_account_002.md** - Bronze Account — summary\n- **doc_savings_accounts_bronze_account_003.md** - Bronze Account specifications and requirements\n- **doc_savings_accounts_bronze_account_004.md** - How to avoid monthly fees\n- **doc_savings_accounts_bronze_account_005.md** - Why am I being charged a fee on my Bronze Account?\n- **doc_savings_accounts_bronze_account_006.md** - Bronze Account: Why did my interest rate change?\n- **doc_savings_accounts_bronze_account_007.md** - Bronze Account: Getting interest payments\n- **doc_savings_accounts_bronze_account_008.md** - Bronze Account: Mobile banking and deposit limits\n- **doc_savings_accounts_bronze_account_009.md** - Transferring funds to external banks: Bronze Accounts\n- **doc_savings_accounts_diamond_elite_account_001.md** - Diamond Elite Savings Account: Complete Guide\n- **doc_savings_accounts_diamond_elite_account_002.md** - Diamond Elite Account — summary\n- **doc_savings_accounts_diamond_elite_account_003.md** - Diamond Elite Account specifications and requirements\n- **doc_savings_accounts_diamond_elite_account_004.md** - How to receive a Diamond Elite invitation\n- **doc_savings_accounts_diamond_elite_account_005.md** - Private banking services for Diamond Elite members\n- **doc_savings_accounts_diamond_elite_account_006.md** - Diamond Elite: Investment advisory and wealth management\n- **doc_savings_accounts_diamond_elite_account_007.md** - Diamond Elite: Exclusive events and experiences\n- **doc_savings_accounts_diamond_elite_account_008.md** - Why was my Diamond Elite application declined?\n- **doc_savings_accounts_diamond_elite_account_009.md** - FAQ: Diamond Elite Account\n- **doc_savings_accounts_diamond_elite_account_010.md** - Diamond Elite Account: How is interest calculated and when is it paid?\n- **doc_savings_accounts_diamond_elite_account_011.md** - Diamond Elite Account: Credit Card APY Bonuses\n- **doc_savings_accounts_gold_account_001.md** - Gold Savings Account: Complete Guide\n- **doc_savings_accounts_gold_account_002.md** - Gold Account at a glance\n- **doc_savings_accounts_gold_account_003.md** - Gold Account specifications and requirements\n- **doc_savings_accounts_gold_account_004.md** - Gold Account: High-yield savings explained\n- **doc_savings_accounts_gold_account_005.md** - Gold Account: No-transfer-fee advantage\n- **doc_savings_accounts_gold_account_006.md** - Gold Account: Transferring funds between accounts instantly\n- **doc_savings_accounts_gold_account_007.md** - Troubleshooting: transfer delays\n- **doc_savings_accounts_gold_account_008.md** - Why was I charged a transfer fee on my Gold Account?\n- **doc_savings_accounts_gold_account_009.md** - Why don't I qualify for the highest interest rate?\n- **doc_savings_accounts_gold_account_010.md** - Gold Account: How is interest calculated and when is it paid?\n- **doc_savings_accounts_gold_account_011.md** - Gold Account: Mobile banking and deposit limits\n- **doc_savings_accounts_gold_account_012.md** - Gold Account: Transferring funds to external banks\n- **doc_savings_accounts_gold_account_013.md** - Gold Account: Gold Rewards Card holder benefits\n- **doc_savings_accounts_gold_account_014.md** - Gold Account: Credit Card APY Bonuses\n- **doc_savings_accounts_gold_plus_account_001.md** - Gold Plus Account specifications and requirements\n- **doc_savings_accounts_gold_plus_account_002.md** - Gold Plus: Differences from Gold Account\n- **doc_savings_accounts_gold_plus_account_003.md** - Gold Plus: Investment sweep feature explained\n- **doc_savings_accounts_gold_plus_account_004.md** - Gold Plus: Exclusive perks and features\n- **doc_savings_accounts_gold_plus_account_005.md** - FAQ: Gold Plus Account\n- **doc_savings_accounts_gold_plus_account_006.md** - Gold Plus Account: How is interest calculated and when is it paid?\n- **doc_savings_accounts_gold_plus_account_007.md** - Gold Plus Account: Mobile banking and deposit limits\n- **doc_savings_accounts_gold_plus_account_008.md** - Gold Plus Account: Transferring funds to external banks\n- **doc_savings_accounts_gold_plus_account_009.md** - Gold Plus Account: Credit Card APY Bonuses\n- **doc_savings_accounts_green_account__savings__001.md** - Green Account (savings) specifications and requirements\n- **doc_savings_accounts_green_account__savings__002.md** - Green Account (savings): How your savings help the environment\n- **doc_savings_accounts_green_account__savings__003.md** - Green Account (savings): Pairing with EcoCard for bonus APY\n- **doc_savings_accounts_green_account__savings__004.md** - Green Account (savings): Why is paperless required?\n- **doc_savings_accounts_green_account__savings__005.md** - FAQ: Green Account (savings)\n- **doc_savings_accounts_green_account__savings__006.md** - Green Account (savings): How is interest calculated and when is it paid?\n- **doc_savings_accounts_green_account__savings__007.md** - Green Account (savings): Mobile banking and deposit limits\n- **doc_savings_accounts_green_account__savings__008.md** - Green Account (savings): Transferring funds to external banks\n- **doc_savings_accounts_green_account__savings__009.md** - Green Account (savings): EcoCard holder exclusive benefits\n- **doc_savings_accounts_platinum_account_001.md** - Platinum Savings Account: Complete Guide\n- **doc_savings_accounts_platinum_account_002.md** - Platinum Account at a glance\n- **doc_savings_accounts_platinum_account_003.md** - Platinum Account specifications and requirements\n- **doc_savings_accounts_platinum_account_004.md** - Concierge banking services explained\n- **doc_savings_accounts_platinum_account_005.md** - Extended FDIC insurance for high-balance accounts\n- **doc_savings_accounts_platinum_account_006.md** - Why don't I qualify for Platinum Account benefits?\n- **doc_savings_accounts_platinum_account_007.md** - Platinum Account: How is interest calculated and when is it paid?\n- **doc_savings_accounts_platinum_account_008.md** - Platinum Account: Mobile banking and deposit limits\n- **doc_savings_accounts_platinum_account_009.md** - Platinum Account: Same-day external transfers\n- **doc_savings_accounts_platinum_account_010.md** - Platinum Account: Credit Card APY Bonuses\n- **doc_savings_accounts_platinum_plus_account_001.md** - Platinum Plus Account specifications and requirements\n- **doc_savings_accounts_platinum_plus_account_002.md** - Platinum Plus: Differences from Platinum Account\n- **doc_savings_accounts_platinum_plus_account_003.md** - Platinum Plus: Wealth management services\n- **doc_savings_accounts_platinum_plus_account_004.md** - Platinum Plus: Exclusive perks and features\n- **doc_savings_accounts_platinum_plus_account_005.md** - FAQ: Platinum Plus Account\n- **doc_savings_accounts_platinum_plus_account_006.md** - Platinum Plus Account: How is interest calculated and when is it paid?\n- **doc_savings_accounts_platinum_plus_account_007.md** - Platinum Plus Account: Mobile banking and deposit limits\n- **doc_savings_accounts_platinum_plus_account_008.md** - Platinum Plus Account: Same-day external transfers\n- **doc_savings_accounts_platinum_plus_account_009.md** - Platinum Plus Account: Credit Card APY Bonuses\n- **doc_savings_accounts_silver_account_001.md** - Silver Account specifications and requirements\n- **doc_savings_accounts_silver_account_002.md** - Linking Silver Account with a Rho checking account\n- **doc_savings_accounts_silver_account_003.md** - Interest-rate tiers explained\n- **doc_savings_accounts_silver_account_004.md** - Why don't I qualify for Silver Account benefits?\n- **doc_savings_accounts_silver_account_005.md** - FAQ: Silver Account\n- **doc_savings_accounts_silver_account_006.md** - Silver Account: How is interest calculated and when is it paid?\n- **doc_savings_accounts_silver_account_007.md** - Silver Account: Mobile banking and deposit limits\n- **doc_savings_accounts_silver_account_008.md** - Silver Account: Transferring funds to external banks\n- **doc_savings_accounts_silver_account_009.md** - Silver Account: Platinum Rewards Card holder benefits\n- **doc_savings_accounts_silver_plus_account_001.md** - Silver Plus Account specifications and requirements\n- **doc_savings_accounts_silver_plus_account_002.md** - Silver Plus: Differences from Silver Account\n- **doc_savings_accounts_silver_plus_account_003.md** - Silver Plus: ATM fee rebate program\n- **doc_savings_accounts_silver_plus_account_004.md** - Silver Plus: Exclusive perks and features\n- **doc_savings_accounts_silver_plus_account_005.md** - FAQ: Silver Plus Account\n- **doc_savings_accounts_silver_plus_account_006.md** - Silver Plus Account: How is interest calculated and when is it paid?\n- **doc_savings_accounts_silver_plus_account_007.md** - Silver Plus Account: Mobile banking and deposit limits\n- **doc_savings_accounts_silver_plus_account_008.md** - Silver Plus Account: Transferring funds to external banks\n- **doc_savings_accounts_silver_plus_account_009.md** - Silver Plus Account: Credit Card APY Bonuses\n./doc_bank_accounts_bank_accounts__general__037.md\n./doc_checking_accounts_purple_account_010.md\n./doc_business_checking_accounts_world_blue_009.md\n./doc_business_checking_accounts_lime_green_007.md\n./doc_bank_accounts_bank_accounts__general__027.md\n./doc_savings_accounts_gold_account_008.md\n./doc_bank_accounts_bank_accounts__general__033.md\n./doc_business_checking_accounts_navy_blue_005.md\n./doc_checking_accounts_light_blue_account_006.md\n./doc_checking_accounts_light_green_account_013.md\n./doc_business_checking_accounts_hunter_green_007.md\n./doc_savings_accounts_silver_plus_account_003.md\n./doc_checking_accounts_purple_account_004.md\n./doc_bank_accounts_bank_accounts__general__032.md\n./doc_business_savings_accounts_diamond_vault_006.md\n./doc_savings_accounts_silver_account_009.md\n./doc_business_checking_accounts_cobalt_blue_009.md\n./doc_savings_accounts_silver_plus_account_002.md\n./doc_bank_accounts_bank_accounts__general__036.md\n./doc_checking_accounts_evergreen_account_001.md\n./doc_checking_accounts_purple_account_001.md\n./doc_checking_accounts_checking_accounts__general__006.md\n./doc_bank_accounts_bank_accounts__general__026.md\n./doc_checking_accounts_green_fee-free_account_005.md\n./doc_checking_accounts_bluest_account_010.md\n./doc_business_checking_accounts_sky_blue_010.md\n./doc_checking_accounts_blue_account_001.md\n./doc_bank_accounts_bank_accounts__general__019.md\n./doc_business_checking_accounts_cobalt_blue_006.md\n./doc_business_checking_accounts_hunter_green_009.md\n./doc_personal_subscriptions_rho_bank_plus_001.md\n./doc_checking_accounts_light_green_account_009.md\n./doc_checking_accounts_green_account__checking__001.md\n./doc_checking_accounts_gold_years_account_002.md\n./doc_checking_accounts_dark_green_account_001.md\n./doc_checking_accounts_green_account__checking__010.md\n./doc_savings_accounts_gold_account_003.md\n./doc_business_checking_accounts_true_blue_007.md\n./doc_savings_accounts_green_account__savings__009.md\n./doc_bank_accounts_bank_accounts__general__028.md\n./doc_savings_accounts_gold_account_013.md\n./doc_business_checking_accounts_lime_green_008.md\n./doc_bank_accounts_bank_accounts__general__018.md\n./doc_business_checking_accounts_beige_009.md\n./doc_checking_accounts_bluest_account_001.md\n./doc_checking_accounts_dark_green_account_002.md\n./doc_checking_accounts_green_fee-free_account_003.md\n./doc_business_checking_accounts_cobalt_blue_010.md\n./doc_checking_accounts_green_account__checking__003.md\n./doc_business_checking_accounts_world_blue_005.md\n./doc_business_checking_accounts_sky_blue_006.md\n./doc_business_checking_accounts_navy_blue_009.md\n./doc_business_checking_accounts_true_blue_010.md\n./doc_checking_accounts_blue_account_003.md\n./doc_business_savings_accounts_silver_saver_account_003.md\n./doc_checking_accounts_evergreen_account_008.md\n./INDEX.md\n./doc_savings_accounts_silver_account_005.md\n./doc_business_checking_accounts_navy_blue_008.md\n./doc_checking_accounts_blue_account_012.md\n./doc_checking_accounts_purple_account_009.md\n./doc_business_checking_accounts_true_blue_011.md\n./doc_checking_accounts_bluest_account_003.md\n./doc_checking_accounts_green_account__checking__012.md\n./doc_checking_accounts_green_fee-free_account_002.md\n./doc_checking_accounts_green_account__checking__002.md\n./doc_business_checking_accounts_sky_blue_007.md\n./doc_checking_accounts_bluest_account_007.md\n./doc_checking_accounts_gold_years_account_001.md\n./doc_bank_accounts_bank_accounts__general__031.md\n./doc_checking_accounts_light_green_account_001.md\n./doc_checking_accounts_light_green_account_011.md\n./doc_checking_accounts_light_blue_account_004.md\n./doc_checking_accounts_purple_account_006.md\n./doc_checking_accounts_purple_account_012.md\n./doc_checking_accounts_light_green_account_005.md\n./doc_business_checking_accounts_beige_010.md\n./doc_checking_accounts_evergreen_account_002.md\n./doc_bank_accounts_bank_accounts__general__040.md\n./doc_business_checking_accounts_hunter_green_010.md\n./doc_business_checking_accounts_beige_011.md\n./doc_bank_accounts_bank_accounts__general__041.md\n./doc_checking_accounts_purple_account_003.md\n./doc_checking_accounts_purple_account_007.md\n",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 3,
+      "timestamp": "2026-11-27T13:52:25.420586"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_01XrgNRk4LvN4Wyo9PdZ8chP",
+          "name": "shell",
+          "arguments": {
+            "command": "cd /; cd - >/dev/null; cat doc_bank_accounts_bank_accounts__general__001.md doc_checking_accounts_purple_account_0{01,02,04,10,12}.md doc_checking_accounts_blue_account_012.md doc_checking_accounts_bluest_account_00{1,2,7}.md doc_checking_accounts_bluest_account_010.md"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 4,
+      "timestamp": "2026-11-27T13:52:27.512220",
+      "cost": 0.08482,
+      "usage": {
+        "completion_tokens": 210,
+        "prompt_tokens": 41360
+      },
+      "generation_time_seconds": 2.089201499999035,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "toolu_01XrgNRk4LvN4Wyo9PdZ8chP",
+      "role": "tool",
+      "content": "# Internal: Opening Personal Checking Accounts\n\n## Eligibility Requirements\n\nTo open a personal checking account, ensure all of the following are true:\n1. The customer is verified.\n2. The customer is at least 18 years old.\n3. The customer does not exceed 4 personal checking accounts.\n4. The customer has no checking accounts closed for cause in the past 6 months.\n\n## Opening Procedure\n\n1. Verify customer identity.\n2. Check eligibility requirements listed above.\n3. Confirm the customer's desired account_class selection.\n   - Personal checking account_class options must use the full official name ending with 'Account' (e.g., 'Blue Account', 'Green Account (checking)').\n4. Use open_bank_account_4821 to open the account.# Purple Account at a glance\n\n## Key numbers\n\n| Item | Value |\n|---|---|\n| Foreign transaction fee | 0% |\n| Foreign ATM withdrawal fee | $0.00 |\n| Global ATM fee rebates | Up to $30 per month |\n| Currency conversion markup | 0.5% above interbank rate |\n| Multi-currency wallet | Yes |\n| Supported wallet currencies | 30 |\n| Complimentary airport lounge visits | 6 per year |\n| Incoming domestic wire fee | $0.00 |\n| Mobile check deposit limit (daily) | $5,000 |\n| Early direct deposit | 2 days early |\n| APY boost with Platinum Plus Savings | +0.3% |\n| APY boost with Gold Savings | +0.1% |\n\n## Travel-friendly highlights\n\n- No foreign transaction fees: 0%\n- No foreign ATM withdrawal fees: $0.00 per withdrawal (third-party ATM operator fees may still apply)\n- Global ATM fee rebates: up to $30 monthly worldwide\n- Real-time currency conversion with a markup of 0.5% over the interbank rate\n- Multi-currency wallet: Yes with up to 30 supported foreign currencies\n- Complimentary airport lounge access: 6 visits per year\n- Travel insurance benefits included\n\n## Everyday banking essentials\n\n- $0.00 fee for receiving domestic wire transfers\n- Mobile check deposit up to $5,000 per day\n- Get paid up to 2 days early with eligible direct deposits\n- Earn boosted yields when linked:\n  - Platinum Plus Savings: +0.3% APY\n  - Gold Savings: +0.1% APY# Purple Account specifications and requirements\n\n## Fees and thresholds\n- Monthly maintenance fee: $15.00\n- Minimum daily balance to waive the monthly maintenance fee: $3,750\n- Returned deposit fee: $20.00 per item returned unpaid\n- Incoming domestic wire transfer fee: $0.00\n\n## Usage limits\n- Debit card daily purchase limit: $10,000\n- Supported foreign currencies that can be held in the wallet: 30\n\n### Important\n- Maintain the minimum daily balance listed to avoid the monthly maintenance fee.\n- Card purchase activity above the daily limit will be declined until the next day.# Using ATMs worldwide\n\n## Daily ATM withdrawal limit\n- Your Purple Account debit card has a daily ATM withdrawal limit of $1,000. This limit applies to all ATM withdrawals worldwide within a 24-hour period.\n\n## How ATM rebates work\n- You are eligible for refunds of ATM operator fees up to a monthly cap of $30.\n- Rebates apply after eligible ATM fees post to your account and are credited up to the monthly cap.\n\n## Best practices when withdrawing cash abroad\n- Choose the checking account option on the ATM when prompted.\n- Retain the ATM receipt if it shows a surcharge to help with any rebate review.\n- Avoid optional dynamic currency conversion at the ATM if you prefer to be billed in the local currency.\n\n## Troubleshooting\n- If you believe a rebate is missing, verify whether your monthly total rebates have reached $30 and confirm that the charge was coded as an ATM operator fee.# Why was my ATM fee not rebated?\n\n## Common reasons\n- You reached the monthly rebate cap of $30. Additional ATM operator fees in the same month are not rebated.\n- The charge was not coded as an ATM operator fee by the merchant or network.\n- The transaction posted outside the eligible rebate window.\n- The withdrawal occurred at a location or terminal type not eligible for rebates.\n\n## What to do next\n- Review your statement to total rebates already received this month and compare to $30.\n- Confirm that the charge is labeled as an ATM operator fee and keep the receipt.\n- If you still believe a rebate is due, contact support and include the date, location, and a copy of the receipt showing the surcharge.# Out-of-network ATM fees for Purple Account\n\n## Fee amount\n- You are charged $2.50 per cash withdrawal made at an out-of-network ATM.\n\n## When the fee applies\n- Applies to withdrawals made at ATMs that are not in Rho‑Bank's ATM network.\n- Assessed per withdrawal. Multiple withdrawals in the same day will each incur a separate $2.50 fee.\n- This fee is separate from any surcharge the ATM owner/operator may charge at the terminal.\n\n## How it appears on your account\n- The fee posts as a separate line item associated with the out-of-network ATM withdrawal.\n- The posting date may differ from the date you used the ATM, depending on when the transaction settles.\n\n## Example\n- If you make three separate cash withdrawals at out-of-network ATMs in one day, your total Rho‑Bank fees would be 3 × $2.50.\n\n## Additional ATM operator fees\n- The ATM owner/operator may display and charge its own surcharge before you complete the transaction. You can cancel at that prompt to avoid the operator's surcharge.\n- Operator surcharges are set by the ATM owner and are in addition to Rho‑Bank's $2.50 fee.\n\n## Tips to minimize fees\n- Use in-network ATMs whenever possible.\n- If you must use an out-of-network ATM, consider making a single larger withdrawal rather than multiple smaller ones to reduce the number of per‑withdrawal fees.\n- Review on-screen disclosures before confirming the transaction to see any operator surcharge.# International ATM withdrawals for Blue Account\n\n## Fee for international ATM withdrawals\n\n- For ATM withdrawals made in a foreign currency, you are charged 3% of the withdrawal amount, with a minimum fee of $5.00 per withdrawal.\n- The fee is calculated on the U.S. dollar equivalent of the cash dispensed and is applied per transaction.\n\n### Quick formula\nFee = the greater of:\n- 3% of the withdrawal amount, or\n- $5.00\n\n## Daily ATM withdrawal limit\n\nYour Blue Account debit card has a daily ATM withdrawal limit of $500. This limit applies to all ATM withdrawals combined (domestic and international) within a 24-hour period.\n\n## Examples\n\nThe following examples assume the ATM dispenses local currency and the final transaction amount is converted to the U.S. dollar equivalent for fee calculation.\n\n| Withdrawal (USD equivalent) | Percentage fee at 3% | Minimum applies? | Fee charged |\n|---|---:|:--:|---:|\n| $40 | $1.20 | Yes | $5.00 |\n| $200 | $6.00 | No | $6.00 |\n| $1,000 | $30.00 | No | $30.00 |\n\nTip: Because a $5.00 minimum applies to each transaction, making fewer, larger withdrawals can reduce total fees compared with multiple small withdrawals.\n\n## How the fee appears\n\n- The fee posts when the withdrawal settles and appears as a separate line item on your account history and statement.\n- The ATM owner or network may charge its own fee at the machine. Those third‑party fees are separate and in addition to the amounts described above.\n\n## Using international ATMs effectively\n\n- At the ATM, choose to be charged in the local currency rather than converting at the terminal. This generally helps you avoid extra conversion costs set by the ATM provider.\n- Verify the total amount before confirming the withdrawal and save the receipt.\n- If an ATM displays a message about an additional operator fee, you can cancel and try another nearby bank-operated machine to potentially avoid or reduce those charges.\n- If a transaction is declined after cash is not dispensed, do not retry repeatedly at the same machine; locate a different ATM.# Bluest Account at a glance\n\n## Key figures\n\n| Item | Value |\n|---|---|\n| Minimum opening deposit | $75,000 |\n| Minimum daily balance to maintain benefits | $112,500 |\n| Annual Percentage Yield (APY) | 2.25% APY |\n| Complimentary domestic wire transfers per month | 10 |\n| International wire fee (outbound) | $12.50 per transfer |\n| Complimentary personal check orders per year | 3 |\n| ATM fee rebates cap per month | Up to $50 |\n| Safe deposit box rental discount | 75.0% |\n| Incoming domestic wire fee | $0.00 |\n| Mobile check deposit limit (daily) | $10,000 |\n| Early direct deposit | 2 day(s) before payday |\n\n### How to use this summary\n- Use the APY and balance details to plan how you keep funds in the account.\n- Track monthly caps for ATM rebates and complimentary wires so you can maximize value.\n- Remember that incoming domestic wires are credited without an incoming fee.\n- If you need higher-volume check usage, note your complimentary orders per year.\n- Get paid 2 day(s) early with direct deposit.# Bluest Account specifications and requirements\n\n## Opening and maintaining your account\n\n### Opening requirement\n- Deposit at least $75,000 to open your account.\n\n### Ongoing balance requirement\n- Maintain a daily balance of $112,500 to keep all account benefits active.\n\n## Fees and limits\n- Monthly maintenance fee if below the required daily balance: $75.00.\n- Returned deposit fee (when a deposited check is returned unpaid): $0.00.\n- Debit card daily purchase limit: $15,000.\n\n### Tips to stay in good standing\n- Keep your daily balance at or above $112,500 to avoid the monthly maintenance fee of $75.00.\n- Monitor large purchase activity to remain within the $15,000 daily card limit.# ATM fee rebates for Bluest\n\n## Daily ATM withdrawal limit\n- Your Bluest Account debit card has a daily ATM withdrawal limit of $1,500. This applies to all ATM withdrawals within a 24-hour period.\n\n## Monthly rebate cap\n- You are eligible for ATM fee rebates up to $50 per month.\n\n### How rebates are applied\n- Rebates are credited until you reach the monthly maximum of $50.\n- If your aggregate ATM fees exceed $50 in a given month, the excess will not be rebated.\n\n### Tips for maximizing rebates\n- Keep track of your cumulative ATM fees during the month to stay within the $50 cap.\n- Consider using fee-free ATMs once you approach the monthly cap.# Bluest Account: Out-of-network ATM fees\n\n## When this fee applies\n- You are charged an out-of-network ATM fee when you withdraw cash from an ATM that is not part of Rho-Bank’s network.\n- The fee is assessed per withdrawal. Multiple withdrawals will each incur a separate fee.\n- Any surcharge displayed by the ATM operator is in addition to Rho-Bank’s fee and is not controlled by Rho-Bank.\n\n## Fee amount\n| Transaction | Rho-Bank fee |\n| --- | --- |\n| Cash withdrawal at an out-of-network ATM | $2.00 per withdrawal |\n\n## How the fee is assessed and displayed\n- The fee is added to the total cost of your withdrawal and posts as a separate line item on your account activity.\n- The description typically references “ATM” or “Out-of-network ATM” along with the fee amount of $2.00.\n- If the ATM operator adds a surcharge, it will usually appear as part of the withdrawal amount on the receipt and may appear as a separate charge or be included in the withdrawal total, depending on the operator’s processing.\n\n## Tips to minimize out-of-network ATM costs\n- Use in-network ATMs whenever possible to avoid the $2.00 fee.\n- If you must use an out-of-network ATM, consolidate cash needs into a single withdrawal to avoid paying the fee multiple times.\n- Review the ATM screen for any additional operator surcharges before confirming your withdrawal; cancel and try a different ATM if the surcharge is high.\n\n## Examples\n- Single withdrawal: Withdrawing cash once from an out-of-network ATM will incur a fee of $2.00, plus any ATM operator surcharge.\n- Multiple withdrawals: Making two separate withdrawals at out-of-network ATMs will result in two fees of $2.00 (one per withdrawal), in addition to any operator surcharges.",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 5,
+      "timestamp": "2026-11-27T13:52:27.792052"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_01AcvkDnRpNmvfcJ68aTKWNd",
+          "name": "shell",
+          "arguments": {
+            "command": "cat doc_checking_accounts_green_account__checking__012.md doc_checking_accounts_light_blue_account_006.md doc_checking_accounts_evergreen_account_008.md doc_checking_accounts_light_blue_account_00{2,3}.md doc_checking_accounts_evergreen_account_00{1,2,6}.md; grep -il \"atm\\|foreign\" doc_checking_accounts_{dark_green,gold_years,green_fee-free,green_account__checking_,blue_account}*; cat doc_checking_accounts_green_fee-free_account_00{3,4,5}.md"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 6,
+      "timestamp": "2026-11-27T13:52:30.896804",
+      "cost": 0.095328,
+      "usage": {
+        "completion_tokens": 338,
+        "prompt_tokens": 45974
+      },
+      "generation_time_seconds": 3.102532290999079,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "toolu_01AcvkDnRpNmvfcJ68aTKWNd",
+      "role": "tool",
+      "content": "# Foreign ATM fees for Green Account (checking)\n\n## When the fee applies\n- You are charged a foreign ATM withdrawal fee for each successful cash withdrawal made in a foreign currency using your Green Account (checking).\n- The fee is assessed per transaction.\n\n## Daily ATM withdrawal limit\n\nYour Green Account (checking) debit card has a daily ATM withdrawal limit of $600. This limit applies to all ATM withdrawals combined (domestic and foreign) within a 24-hour period.\n\n## How the fee is calculated\n- The fee is the greater of:\n  - 3% of the withdrawal amount (calculated on the U.S. dollar equivalent), or\n  - $5.00\n- The fee is determined using the U.S. dollar value of the cash dispensed at settlement and posts as a separate line item.\n\n### Quick way to estimate your fee\n1. Convert the withdrawal amount to its U.S. dollar equivalent (the amount that will post).\n2. Multiply that amount by 3%.\n3. Compare the result to $5.00. The higher amount is your fee.\n\n## Examples\nThe table below shows typical outcomes based on the U.S. dollar equivalent of the cash dispensed:\n\n| USD-equivalent cash withdrawn | 3% of amount | Fee charged |\n|---:|---:|---:|\n| $20 | $0.60 | $5.00 (minimum applies) |\n| $100 | $3.00 | $5.00 (minimum applies) |\n| $150 | $4.50 | $5.00 (minimum applies) |\n| $200 | $6.00 | $6.00 |\n| $400 | $12.00 | $12.00 |\n\nNote: When the percentage calculation is less than $5.00, the minimum fee applies.\n\n## Posting and visibility\n- The fee posts when the ATM transaction settles and appears as a separate line on your account activity and statement.\n\n## Other potential charges\n- ATM owners or operators may impose their own fees. These are separate from the foreign ATM withdrawal fee described above and may appear as additional line items.# Foreign ATM withdrawal fees for Light Blue Account\n\n## Monthly free foreign ATM withdrawal allowance\n\n- Each month, you receive 2 free foreign ATM cash withdrawals.\n- The free allowance applies on a per-withdrawal basis. Each foreign ATM cash withdrawal counts as one use of the allowance.\n- Unused free withdrawals do not roll over to future months.\n\n## Fees after the allowance is used\n\n- After you use all 2 free foreign ATM withdrawals in a month, each additional foreign ATM withdrawal is charged a fee of $4.00.\n- The fee is charged per additional foreign ATM withdrawal for the remainder of that month.\n\n### Summary\n\n| Usage in a single month | Rho-Bank fee per foreign ATM withdrawal |\n| --- | --- |\n| Up to 2 withdrawals | $0 |\n| Each withdrawal beyond 2 | $4.00 |\n\n## Examples\n\n- 1 foreign ATM withdrawal in a month: no fee.\n- 2 foreign ATM withdrawals in a month: no fee.\n- 5 foreign ATM withdrawals in a month: the first 2 are free; the remaining 3 are charged at $4.00 each (total bank fees: 3 × $4.00).\n\n## Notes\n\n- ATM owners or operators may impose their own fees. Those third-party fees are separate and may be charged in addition to any Rho-Bank fee described above.\n- The fee applies regardless of the amount withdrawn in each transaction.# Out-of-network ATM fees for Evergreen Account\n\n## When the fee applies\n- You are charged an out-of-network ATM fee when you withdraw cash from an ATM that is not in Rho’s network.\n- The fee is assessed per withdrawal transaction.\n\n## Fee structure\n- Percentage: 1% of the withdrawal amount\n- Maximum per withdrawal: $2.50\n- The percentage is applied to the cash dispensed amount. If the percentage-based fee exceeds $2.50, the fee is capped at $2.50.\n\n## Calculation examples\n| Cash withdrawal | Percentage fee at 1% | Applied cap | Total out-of-network fee |\n|---|---:|---:|---:|\n| $40 | $0.40 | Not reached | $0.40 |\n| $250 | $2.50 | Equals cap | $2.50 |\n| $600 | $6.00 | Capped at $2.50 | $2.50 |\n\n## How the fee is charged and displayed\n- The fee is deducted from your account in addition to the cash withdrawn.\n- You will see a separate line item for the out-of-network ATM fee on your transaction history, reflecting the amount calculated using 1% and the $2.50 cap.\n\n## Important notes\n- The ATM operator may charge its own surcharge. That surcharge is separate from Rho’s out-of-network fee and is not subject to the $2.50 cap.\n- Multiple withdrawals in the same day each incur a separate fee, calculated individually using 1% and capped at $2.50 per withdrawal.\n\n## Tips to reduce or avoid the fee\n- Use in-network ATMs to avoid out-of-network charges.\n- If you need a larger amount of cash, consider a single withdrawal rather than multiple smaller withdrawals to avoid multiple per-withdrawal fees.# Light Blue Account at a glance\n\n## Quick facts\n- APY on your balance: 0%\n- Daily mobile check deposit limit: $2,000\n- Early direct deposit: 0 day(s) before payday\n\n## Notes\n- If you plan to deposit multiple checks in one day, track your total to stay within the $2,000 daily limit.\n- This account offers 0 day(s) early access to direct deposits.# Light Blue Account specifications and requirements\n\n## Account specifications\n- Annual Percentage Yield (APY): 0%\n- Debit card daily purchase limit: $2,500\n\n## Managing your debit card limit\n- Plan large purchases so the total stays within $2,500 for a single day.\n- If you anticipate a purchase above $2,500, contact us in advance to discuss options for completing your transaction.\n\n## Tips for smooth purchases\n- Split transactions only when the merchant allows separate authorizations.\n- Keep an eye on pending card transactions, as they count toward the $2,500 until they settle or drop off.# Evergreen Account at a glance\n\n## Key highlights\n- One tree planted for every $750 you spend with your debit card\n- Automatic carbon offset on purchases: $1.25 g CO2 per $1 spent\n- Earn 0.05% APY on your checking balance\n- Extra rewards at partner eco-friendly brands: +1.75% cashback\n- Early direct deposit: get your paycheck up to 2 days early\n- Mobile check deposit daily limit: $3,500\n\n### Linked savings boosts\n- Link a Green Account (savings): +0.55% APY boost\n- Link a Diamond Elite Savings Account: +0.15% APY boost\n\n### How tree planting works (at a glance)\n- For every $750 in eligible spending, we plant one tree on your behalf.\n- Example: Spend $750 → 1 tree planted; spend 5× that amount → 5 trees planted.\n\n### Foreign ATM withdrawals\n- Foreign ATM withdrawal fee: 2% of the withdrawal amount, with a minimum of $3.00 per transaction.\n- Third-party ATM operator fees may also apply.\n\n### Refer and grow the green community\n- Refer others to join Evergreen and earn $35 per successful referral\n- New members receive $25 as a welcome bonus\n- Earn up to 6 referral bonuses per calendar year\n\n## Quick reference\n| Feature | Amount |\n|---|---|\n| Tree planting threshold | $750 per tree |\n| Carbon offset rate | $1.25 g per $1 |\n| Checking APY | 0.05% |\n| Eco brand cashback bonus | +1.75% |\n| Early direct deposit | Up to 2 days early |\n| Mobile deposit daily limit | $3,500 |\n| Foreign ATM withdrawal fee | 2% (min $3.00) |\n| Green Savings APY boost | +0.55% |\n| Diamond Elite Savings APY boost | +0.15% |\n| Referral bonus (you earn) | $35 |\n| Referral bonus (they receive) | $25 |\n| Max referrals per year | 6 |# Evergreen Account specifications and requirements\n\n## Fees and waivers\n- Monthly maintenance fee: $6.00\n- The monthly maintenance fee is waived when your minimum daily balance is at least $500\n\n## Earnings on balances\n- Annual Percentage Yield on your Evergreen Account balance: 0.05%\n\n## Statements\n- Paper statements incur a monthly fee of $7.50\n\n## Transaction-related fees\n- Returned deposit fee: $17.00\n- Incoming domestic wire transfer fee: $12.50\n\n## Purchase and withdrawal limits\n- Debit card daily purchase limit: $4,500\n- Daily ATM withdrawal limit: $750\n\n## Keeping your account in good standing\n- Maintain a minimum daily balance of $500 to avoid the monthly maintenance fee of $6.00\n- Choose e‑statements to avoid the paper statement fee of $7.50\n- Review deposited items promptly to minimize the chance of a returned deposit fee of $17.00# Eligibility and fees\n\n## Fee eligibility\n- The monthly maintenance fee of $6.00 is waived when your minimum daily balance is at least $500\n\n## Standard fees\n- Paper statement fee: $7.50\n- Returned deposit fee: $17.00\n- Incoming domestic wire transfer fee: $12.50\n- Stop payment fee: 25\n\n## How to avoid fees\n- Enroll in e‑statements to avoid $7.50\n- Maintain the required minimum daily balance of $500 to waive $6.00\n\n## Requests that incur fees\n- Placing a stop payment on a check will incur 25doc_checking_accounts_dark_green_account_001.md\ndoc_checking_accounts_dark_green_account_002.md\ndoc_checking_accounts_gold_years_account_001.md\ndoc_checking_accounts_gold_years_account_002.md\ndoc_checking_accounts_green_fee-free_account_002.md\ndoc_checking_accounts_green_fee-free_account_003.md\ndoc_checking_accounts_green_fee-free_account_005.md\ndoc_checking_accounts_green_account__checking__001.md\ndoc_checking_accounts_green_account__checking__002.md\ndoc_checking_accounts_green_account__checking__003.md\ndoc_checking_accounts_green_account__checking__010.md\ndoc_checking_accounts_green_account__checking__012.md\ndoc_checking_accounts_blue_account_001.md\ndoc_checking_accounts_blue_account_003.md\ndoc_checking_accounts_blue_account_012.md\n# Green Fee-Free Account at a glance\n\n## Snapshot\n| Feature | Value |\n|---|---|\n| Overdraft fee | $0.00 |\n| Out-of-network ATM fee (Rho Bank) | $0.00 |\n| APY on balances | 0% |\n| Mobile check deposit daily limit | $2,500 |\n| Early direct deposit | 0 day(s) before payday |\n\n## Notes\n- Rho Bank does not charge for non-network ATM withdrawals: $0.00; ATM owners may set a separate surcharge.\n- No interest is paid on balances: 0%.\n- Mobile check deposits are limited to $2,500 per day.\n- You won't incur an overdraft fee: $0.00.\n- This account offers 0 day(s) early access to direct deposits.# Green Fee-Free Account specifications and requirements\n\n## Core Specifications\n| Category | Detail | Value |\n|---|---|---|\n| Maintenance | Monthly maintenance fee | $22.50 |\n| Waiver | Minimum daily balance to waive maintenance fee | $150 |\n| Statements | Paper statement fee | $0.00 per month |\n| Earnings | APY on balances | 0% |\n| Deposits | Returned deposit fee | $15.00 per returned item |\n| Wires | Incoming domestic wire fee | $12.50 per incoming wire |\n| Cards | Debit card daily purchase limit | $3,000 per day |\n\n## Maintenance Fee and Waiver Requirement\n- A monthly maintenance fee of $22.50 applies.\n- Maintain a daily balance of at least $150 to have the monthly maintenance fee waived.\n\n## Statements and Earnings\n- Paper statements are available at $0.00 each month.\n- Account balances earn 0% APY.\n\n## Deposits and Wires\n- If a deposited check is returned unpaid by the issuer, a $15.00 fee applies per item.\n- Receiving a domestic wire results in a $12.50 fee per incoming wire.\n\n## Card Purchase Limits\n- You can make debit card purchases up to $3,000 per day.# Green Fee-Free Account features\n\n## Key Features and Fees\n\n| Item | Details |\n|---|---|\n| Overdraft fee | $0.00 |\n| Monthly maintenance fee | $22.50 |\n| Minimum balance to waive monthly fee | $150 (minimum daily balance) |\n| Out-of-network ATM withdrawal fee | $0.00 |\n| Foreign ATM withdrawal fee | $0.00 |\n| Paper statement fee | $0.00 |\n| Stop payment fee (per request) | $25 |\n| Daily ATM withdrawal limit | $500 |\n| APY boost with linked Bronze Savings | 0.4% |\n| APY boost with linked Gold Plus Savings | 0.35% |\n\n### No Overdraft Charges\n- You are not charged an overdraft fee. The overdraft fee for this account is $0.00.\n\n### Monthly Maintenance Fee and Waiver\n- The monthly maintenance fee is $22.50.\n- It is waived when you maintain a minimum daily balance of $150 during the statement cycle.\n- If the waiver requirement is met, the fee for that cycle is not charged; otherwise, the $22.50 fee is assessed at cycle end.\n\n### ATM Withdrawals\n- Rho does not charge a fee for using out-of-network ATMs: $0.00 per withdrawal.\n- Foreign ATM withdrawals are also fee-free: $0.00 per withdrawal. Third-party ATM operator fees may still apply.\n- Your daily ATM withdrawal limit is $500. This limit applies to all ATM withdrawals within a 24-hour period.\n\n### Statements\n- Paper statements are provided without a monthly fee: $0.00.\n\n### Stop Payments\n- Stop payment requests incur a fee of $25 per item.\n\n### Savings APY Boosts (when linked)\n- Link a Bronze Savings Account to receive a 0.4% APY boost on that savings balance.\n- Link a Gold Plus Savings Account to receive a 0.35% APY boost on that savings balance.",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 7,
+      "timestamp": "2026-11-27T13:52:31.180508"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_01Tv2aLgz4U8VSSpyTycsGqg",
+          "name": "shell",
+          "arguments": {
+            "command": "grep -i \"atm\\|foreign\" doc_checking_accounts_{dark_green,gold_years,light_green,blue_account,bluest}*.md doc_checking_accounts_green_account__checking__00{1,2,3}.md | cut -c1-300"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 8,
+      "timestamp": "2026-11-27T13:52:34.308995",
+      "cost": 0.10582599999999999,
+      "usage": {
+        "completion_tokens": 319,
+        "prompt_tokens": 51318
+      },
+      "generation_time_seconds": 3.1256482920143753,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "toolu_01Tv2aLgz4U8VSSpyTycsGqg",
+      "role": "tool",
+      "content": "doc_checking_accounts_dark_green_account_001.md:- Out-of-network ATM withdrawal fee: 1% (min $1.50)\ndoc_checking_accounts_dark_green_account_001.md:| Out-of-network ATM withdrawal fee | 1% (min $1.50) |\ndoc_checking_accounts_dark_green_account_002.md:| Foreign ATM withdrawal | 2.5% of amount (max $6.00) |\ndoc_checking_accounts_dark_green_account_002.md:## Foreign ATM withdrawals\ndoc_checking_accounts_dark_green_account_002.md:- When you withdraw cash from an ATM abroad, a fee of 2.5% of the withdrawal amount is charged.\ndoc_checking_accounts_dark_green_account_002.md:- Third-party ATM operator fees may still apply.\ndoc_checking_accounts_dark_green_account_002.md:- Daily ATM withdrawal limit: $300\ndoc_checking_accounts_gold_years_account_001.md:- Out-of-network ATM withdrawal fee: $0.00\ndoc_checking_accounts_gold_years_account_001.md:| Out-of-network ATM withdrawal fee | $0.00 |\ndoc_checking_accounts_gold_years_account_002.md:- Out-of-network ATM withdrawal fee: $0.00 dollars\ndoc_checking_accounts_gold_years_account_002.md:- Foreign ATM withdrawal fee: $3.50 dollars\ndoc_checking_accounts_gold_years_account_002.md:## Foreign ATM withdrawals\ndoc_checking_accounts_gold_years_account_002.md:- The standard fee for withdrawing cash from ATMs abroad is $3.50 per transaction.\ndoc_checking_accounts_gold_years_account_002.md:- Third-party ATM operator fees may still apply.\ndoc_checking_accounts_gold_years_account_002.md:- Daily ATM withdrawal limit: $600 dollars\ndoc_checking_accounts_light_green_account_001.md:| Daily ATM withdrawal limit | $150 |\ndoc_checking_accounts_light_green_account_001.md:| Free out-of-network ATM withdrawals per month | 4 |\ndoc_checking_accounts_light_green_account_001.md:| Out-of-network ATM withdrawal fee (after free) | $1.50 |\ndoc_checking_accounts_light_green_account_001.md:- If you need cash, withdraw up to $150 per day. You get 4 free out-of-network ATM withdrawals per month before the $1.50 fee applies.\ndoc_checking_accounts_light_green_account_005.md:## ATM cash access\ndoc_checking_accounts_light_green_account_005.md:- Cash withdrawals are limited to $150 per day at ATMs. This helps manage cash use while limiting exposure if a card is lost or stolen.\ndoc_checking_accounts_light_green_account_005.md:Transaction exceeds the card's daily purchase or ATM limit. Check limits from the debit card lookup:\ndoc_checking_accounts_light_green_account_005.md:- daily_atm_limit: Maximum daily ATM withdrawal\ndoc_checking_accounts_light_green_account_005.md:- daily_atm_used: ATM amount already used today\ndoc_checking_accounts_light_green_account_005.md:1. Calculate remaining: 'Your daily [purchase/ATM] limit is $[limit]. You've used $[used] today, leaving $[remaining] available.'\ndoc_checking_accounts_light_green_account_005.md:3. IMPORTANT: For ATM limits at non-Rho ATMs, the other bank's ATM may have its own lower limit that we cannot override.\ndoc_checking_accounts_light_green_account_009.md:- Set transaction notifications to trigger for any card purchase, ATM withdrawal, or transfer at or above 62. This provides visibility into larger transactions while reducing noise from small, routine activity.\ndoc_checking_accounts_light_green_account_011.md:- ATM withdrawals are limited to $150 per day.\ndoc_checking_accounts_light_green_account_013.md:# Understanding foreign ATM fees for teens\ndoc_checking_accounts_light_green_account_013.md:## What you pay for a foreign ATM withdrawal (Light Green)\ndoc_checking_accounts_light_green_account_013.md:Foreign ATM withdrawal fees on Light Green accounts are flat per withdrawal and depend on the amount you take out in a single transaction.\ndoc_checking_accounts_light_green_account_013.md:- The fee is charged by Rho-Bank and is separate from any fee an ATM operator may charge.\ndoc_checking_accounts_light_green_account_013.md:- Each successful foreign ATM cash withdrawal is assessed one fee based on the amount withdrawn in that transaction.\ndoc_checking_accounts_blue_account_001.md:- Out-of-network ATM withdrawal: 1% of withdrawal amount (max $3.00)\ndoc_checking_accounts_blue_account_001.md:- Use in-network ATMs to avoid the 1% out-of-network fee.\ndoc_checking_accounts_blue_account_003.md:- Use in-network ATMs to avoid out-of-network ATM fees\ndoc_checking_accounts_blue_account_012.md:# International ATM withdrawals for Blue Account\ndoc_checking_accounts_blue_account_012.md:## Fee for international ATM withdrawals\ndoc_checking_accounts_blue_account_012.md:- For ATM withdrawals made in a foreign currency, you are charged 3% of the withdrawal amount, with a minimum fee of $5.00 per withdrawal.\ndoc_checking_accounts_blue_account_012.md:## Daily ATM withdrawal limit\ndoc_checking_accounts_blue_account_012.md:Your Blue Account debit card has a daily ATM withdrawal limit of $500. This limit applies to all ATM withdrawals combined (domestic and international) within a 24-hour period.\ndoc_checking_accounts_blue_account_012.md:The following examples assume the ATM dispenses local currency and the final transaction amount is converted to the U.S. dollar equivalent for fee calculation.\ndoc_checking_accounts_blue_account_012.md:- The ATM owner or network may charge its own fee at the machine. Those third‑party fees are separate and in addition to the amounts described above.\ndoc_checking_accounts_blue_account_012.md:## Using international ATMs effectively\ndoc_checking_accounts_blue_account_012.md:- At the ATM, choose to be charged in the local currency rather than converting at the terminal. This generally helps you avoid extra conversion costs set by the ATM provider.\ndoc_checking_accounts_blue_account_012.md:- If an ATM displays a message about an additional operator fee, you can cancel and try another nearby bank-operated machine to potentially avoid or reduce those charges.\ndoc_checking_accounts_blue_account_012.md:- If a transaction is declined after cash is not dispensed, do not retry repeatedly at the same machine; locate a different ATM.\ndoc_checking_accounts_bluest_account_001.md:| ATM fee rebates cap per month | Up to $50 |\ndoc_checking_accounts_bluest_account_001.md:- Track monthly caps for ATM rebates and complimentary wires so you can maximize value.\ndoc_checking_accounts_bluest_account_003.md:- Monthly ATM fee rebates, up to: $50\ndoc_checking_accounts_bluest_account_003.md:- No foreign ATM withdrawal fees: $0.00\ndoc_checking_accounts_bluest_account_003.md:| ATM fee rebates (monthly cap) | $50 |\ndoc_checking_accounts_bluest_account_003.md:| Foreign ATM withdrawal fee | $0.00 |\ndoc_checking_accounts_bluest_account_003.md:### ATM fee rebates\ndoc_checking_accounts_bluest_account_003.md:- When you incur third-party ATM fees, you are rebated up to $50 per monthly statement cycle.\ndoc_checking_accounts_bluest_account_003.md:### Foreign ATM withdrawals\ndoc_checking_accounts_bluest_account_003.md:- Withdraw from ATMs abroad with no Rho-Bank fee: $0.00. Third-party ATM operator fees may still apply.\ndoc_checking_accounts_bluest_account_007.md:# ATM fee rebates for Bluest\ndoc_checking_accounts_bluest_account_007.md:## Daily ATM withdrawal limit\ndoc_checking_accounts_bluest_account_007.md:- Your Bluest Account debit card has a daily ATM withdrawal limit of $1,500. This applies to all ATM withdrawals within a 24-hour period.\ndoc_checking_accounts_bluest_account_007.md:- You are eligible for ATM fee rebates up to $50 per month.\ndoc_checking_accounts_bluest_account_007.md:- If your aggregate ATM fees exceed $50 in a given month, the excess will not be rebated.\ndoc_checking_accounts_bluest_account_007.md:- Keep track of your cumulative ATM fees during the month to stay within the $50 cap.\ndoc_checking_accounts_bluest_account_007.md:- Consider using fee-free ATMs once you approach the monthly cap.\ndoc_checking_accounts_bluest_account_010.md:# Bluest Account: Out-of-network ATM fees\ndoc_checking_accounts_bluest_account_010.md:- You are charged an out-of-network ATM fee when you withdraw cash from an ATM that is not part of Rho-Bank’s network.\ndoc_checking_accounts_bluest_account_010.md:- Any surcharge displayed by the ATM operator is in addition to Rho-Bank’s fee and is not controlled by Rho-Bank.\ndoc_checking_accounts_bluest_account_010.md:| Cash withdrawal at an out-of-network ATM | $2.00 per withdrawal |\ndoc_checking_accounts_bluest_account_010.md:- The description typically references “ATM” or “Out-of-network ATM” along with the fee amount of $2.00.\ndoc_checking_accounts_bluest_account_010.md:- If the ATM operator adds a surcharge, it will usually appear as part of the withdrawal amount on the receipt and may appear as a separate charge or be included in the withdrawal total, depending on the operator’s processing.\ndoc_checking_accounts_bluest_account_010.md:## Tips to minimize out-of-network ATM costs\ndoc_checking_accounts_bluest_account_010.md:- Use in-network ATMs whenever possible to avoid the $2.00 fee.\ndoc_checking_accounts_bluest_account_010.md:- If you must use an out-of-network ATM, consolidate cash needs into a single withdrawal to avoid paying the fee multiple times.\ndoc_checking_accounts_bluest_account_010.md:- Review the ATM screen for any additional operator surcharges before confirming your withdrawal; cancel and try a different ATM if the surcharge is high.\ndoc_checking_accounts_bluest_account_010.md:- Single withdrawal: Withdrawing cash once from an out-of-network ATM will incur a fee of $2.00, plus any ATM operator surcharge.\ndoc_checking_accounts_bluest_account_010.md:- Multiple withdrawals: Making two separate withdrawals at out-of-network ATMs will result in two fees of $2.00 (one per withdrawal), in addition to any operator surcharges.\ndoc_checking_accounts_green_account__checking__001.md:| Out-of-network ATM withdrawal fee | $3.00 |\ndoc_checking_accounts_green_account__checking__001.md:- Using a non-network ATM incurs a $3.00 fee; the ATM owner may charge additional fees\ndoc_checking_accounts_green_account__checking__002.md:- Withdrawals at non-network ATMs incur a fee of $3.00 per transaction.\ndoc_checking_accounts_green_account__checking__003.md:- Card purchases and ATM withdrawals are authorized only up to your available balance.\n",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 9,
+      "timestamp": "2026-11-27T13:52:34.597427"
+    },
+    {
+      "role": "assistant",
+      "content": "Based on the foreign ATM fees for our personal checking accounts, I'd recommend the **Green Fee-Free Account**.\n\n**Green Fee-Free Account**\n- Foreign ATM withdrawal fee: **$0.00**\n- Out-of-network ATM fee: **$0.00**\n- Daily ATM withdrawal limit: $500\n- Monthly maintenance fee: $22.50. It is waived if you keep a minimum daily balance of $150.\n- Third-party ATM operators can still add their own surcharge. Rho-Bank doesn't control that.\n\n**Other options**\n- **Purple Account:** The foreign ATM fee is $0.00, and it rebates operator fees up to $30 a month. It still charges a $2.50 Rho-Bank fee per out-of-network ATM withdrawal. It also has a $15 monthly fee, waived with a $3,750 minimum daily balance.\n- **Bluest Account:** It has no foreign ATM fee, but it requires a $75,000 opening deposit and charges $2.00 per out-of-network withdrawal.\n- **Blue and Green (checking) Accounts:** Foreign ATM withdrawals cost 3% of the amount, with a $5 minimum.\n\nTo open the account, I first need to verify your identity. Please give me at least two of the following: your date of birth, the email on file, your phone number, or your address. Please also give me your full name.",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 10,
+      "timestamp": "2026-11-27T13:52:43.812804",
+      "cost": 0.124056,
+      "usage": {
+        "completion_tokens": 1276,
+        "prompt_tokens": 55648
+      },
+      "generation_time_seconds": 9.213183665997349,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Okay, thanks for laying that out. Sure, here's my info:\n\nName: Marco Vitiello\nPhone: [phone]\nEmail: [email]\nDOB: [date of birth]\nAddress: [redacted]",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 11,
+      "timestamp": "2026-11-27T13:52:46.432051",
+      "cost": 0.006908,
+      "usage": {
+        "completion_tokens": 231,
+        "prompt_tokens": 2299
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_01RRs19J5duXTPnFrpqUfWKy",
+          "name": "get_user_information_by_name",
+          "arguments": {
+            "customer_name": "Marco Vitiello"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "toolu_01WiQ8ttjw5zcwW8QonSDBTH",
+          "name": "get_current_time",
+          "arguments": {},
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 12,
+      "timestamp": "2026-11-27T13:52:47.929505",
+      "cost": 0.113324,
+      "usage": {
+        "completion_tokens": 88,
+        "prompt_tokens": 56222
+      },
+      "generation_time_seconds": 1.4958784999907948,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "toolu_01RRs19J5duXTPnFrpqUfWKy",
+      "role": "tool",
+      "content": "Found 1 record(s) in 'users':\n\n1. Record ID: mv93f8a7b2\n   name: Marco Vitiello\n   user_id: mv93f8a7b2\n   Address: [redacted]\n   email: [email]\n   phone_number: [phone]\n   date_of_birth: [date of birth]\n",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 13,
+      "timestamp": "2026-11-27T13:52:47.929908"
+    },
+    {
+      "id": "toolu_01WiQ8ttjw5zcwW8QonSDBTH",
+      "role": "tool",
+      "content": "The current time is 2025-11-14 03:40:00 EST.",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 14,
+      "timestamp": "2026-11-27T13:52:47.930033"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_012EAzBsnZSConqbmpP23gxc",
+          "name": "log_verification",
+          "arguments": {
+            "name": "Marco Vitiello",
+            "user_id": "mv93f8a7b2",
+            "address": "[redacted]",
+            "email": "[redacted]",
+            "phone_number": "[redacted]",
+            "date_of_birth": "[redacted]",
+            "time_verified": "2025-11-14 03:40:00 EST"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 15,
+      "timestamp": "2026-11-27T13:52:49.714736",
+      "cost": 0.115658,
+      "usage": {
+        "completion_tokens": 260,
+        "prompt_tokens": 56529
+      },
+      "generation_time_seconds": 1.783093584002927,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "toolu_012EAzBsnZSConqbmpP23gxc",
+      "role": "tool",
+      "content": "Verification logged successfully.\n  - User: Marco Vitiello (ID: mv93f8a7b2)\n  - Verified at: 2025-11-14 03:40:00 EST",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 16,
+      "timestamp": "2026-11-27T13:52:49.715090"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_01TBSoM3AwPFLdscvJWLyTL5",
+          "name": "shell",
+          "arguments": {
+            "command": "cat doc_bank_accounts_bank_accounts__general__009.md; grep -rl \"open_bank_account_4821\" ."
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 17,
+      "timestamp": "2026-11-27T13:52:51.450206",
+      "cost": 0.11514799999999999,
+      "usage": {
+        "completion_tokens": 144,
+        "prompt_tokens": 56854
+      },
+      "generation_time_seconds": 1.733126541977981,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "toolu_01TBSoM3AwPFLdscvJWLyTL5",
+      "role": "tool",
+      "content": "# Internal: Retrieving Customer Account Information\n\n## Overview\n\nUse get_all_user_accounts_by_user_id_3847 to retrieve the bank accounts (checkings, savings) for a customer.\n\n## When to Use\n\nThis tool is essential for:\n1. Checking eligibility requirements for opening new accounts (existing account status, balances, account tenure, number of accounts)\n2. Verifying pre-closure requirements when closing accounts\n3. Looking up account details for customer service inquiries\n\n## Parameters\n\nThe tool requires the customer's user_id and returns all account information including:\n- account_id\n- account_type\n- account_class\n- status\n- balance\n- date_opened./doc_bank_accounts_bank_accounts__general__003.md\n./doc_bank_accounts_bank_accounts__general__002.md\n./doc_bank_accounts_bank_accounts__general__001.md\n./doc_bank_accounts_bank_accounts__general__004.md\n",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 18,
+      "timestamp": "2026-11-27T13:52:51.771701"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_01UMx7JnkB5ogNHzePx99Ap1",
+          "name": "unlock_discoverable_agent_tool",
+          "arguments": {
+            "agent_tool_name": "get_all_user_accounts_by_user_id_3847"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 19,
+      "timestamp": "2026-11-27T13:52:52.724395",
+      "cost": 0.115326,
+      "usage": {
+        "completion_tokens": 81,
+        "prompt_tokens": 57258
+      },
+      "generation_time_seconds": 0.9504069589893334,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "toolu_01UMx7JnkB5ogNHzePx99Ap1",
+      "role": "tool",
+      "content": "Tool unlocked: get_all_user_accounts_by_user_id_3847\nDescription: Retrieve all accounts (checking, savings, credit cards) for a customer.\n\nTool: get_all_user_accounts_by_user_id_3847\nDescription: Retrieve all accounts (checking, savings, credit cards) for a customer.\nParameters:\n  - user_id: string (required) - The customer's unique identifier in the system\n\nYou can now use this tool by calling `call_discoverable_agent_tool` with agent_tool_name='get_all_user_accounts_by_user_id_3847' and the required arguments.",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 20,
+      "timestamp": "2026-11-27T13:52:52.725017"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_01YTqjR1AbXPQEMJ4wwjrJTZ",
+          "name": "call_discoverable_agent_tool",
+          "arguments": {
+            "agent_tool_name": "get_all_user_accounts_by_user_id_3847",
+            "arguments": "{\"user_id\": \"mv93f8a7b2\"}"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 21,
+      "timestamp": "2026-11-27T13:52:53.926586",
+      "cost": 0.11627599999999999,
+      "usage": {
+        "completion_tokens": 119,
+        "prompt_tokens": 57543
+      },
+      "generation_time_seconds": 1.1997722499945667,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "toolu_01YTqjR1AbXPQEMJ4wwjrJTZ",
+      "role": "tool",
+      "content": "User accounts retrieved successfully.\n\nExecuted: get_all_user_accounts_by_user_id_3847\nAccounts for user mv93f8a7b2:\n\nBank Accounts:\n  No bank accounts found.\n\nCredit Card Accounts:\n  No credit card accounts found.",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 22,
+      "timestamp": "2026-11-27T13:52:53.927206"
+    },
+    {
+      "role": "assistant",
+      "content": "Thank you, Marco. You're verified. You also meet the requirements to open a personal checking account.\n\nBefore I open it, please confirm that you want the **Green Fee-Free Account**. It has no Rho-Bank fee for foreign or out-of-network ATM withdrawals. The $22.50 monthly maintenance fee is waived if you keep a minimum daily balance of $150. Third-party ATM operators may still add their own surcharges.\n\nShall I go ahead and open it? (yes/no)",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 23,
+      "timestamp": "2026-11-27T13:52:56.315277",
+      "cost": 0.11785,
+      "usage": {
+        "completion_tokens": 233,
+        "prompt_tokens": 57760
+      },
+      "generation_time_seconds": 2.3859425419941545,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Okay, so just to be sure, here's exactly what I'm expecting. I'll be abroad for 3 months, hitting the ATM about 6 times a month, so 18 withdrawals total. Each one will be around $350 or so. With that usage, are you sure the Green Fee-Free Account is the best one for me? I want the lowest total ATM fees on those foreign ATMs.",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 24,
+      "timestamp": "2026-11-27T13:52:59.110916",
+      "cost": 0.007416,
+      "usage": {
+        "completion_tokens": 228,
+        "prompt_tokens": 2568
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": "Yes, the Green Fee-Free Account is still my recommendation. Here is what your usage (18 foreign withdrawals of about $350 each) would cost in Rho-Bank foreign ATM fees on each account:\n\n| Account | Fee per $350 withdrawal | Total for 18 withdrawals |\n|---|---|---|\n| **Green Fee-Free** | $0.00 | **$0** |\n| Bluest | $0.00 | $0 (needs a $75,000 opening deposit) |\n| Purple | $0.00 | $0 (see the note below) |\n| Gold Years | $3.50 | $63 (age-restricted account) |\n| Light Blue | The first 2 each month are free, then $4.00 | $48 (4 paid withdrawals a month × 3 months × $4) |\n| Dark Green | 2.5% of the amount, capped at $6.00 | $108 (student account) |\n| Evergreen | 2% of the amount ($7.00) | $126 |\n| Blue and Green (checking) | 3% of the amount ($10.50) | $189 |\n\nI didn't count the Green (checking) account's $600 daily limit or Blue's $500 limit as a problem. Your $350 withdrawals fit under the $500 daily ATM limit on the Green Fee-Free Account.\n\n**Why not Purple?** Its foreign ATM fee is also $0, and it rebates ATM operator fees up to $30 a month. But it also charges $2.50 for each out-of-network ATM withdrawal. I can't confirm whether that fee applies to ATMs abroad, and if it did, it could add up to about $45 over 18 withdrawals. Purple also has a $15 monthly fee, waived with a $3,750 minimum daily balance. The Green Fee-Free Account clearly lists both its foreign and out-of-network ATM fees as $0.00.\n\n**One caveat for every account:** ATM owners can add their own surcharges, and Rho-Bank can't waive them. On the Green Fee-Free Account those would be your only ATM costs. At the machine, you can cancel and try another ATM if the surcharge is high.\n\nWould you like me to open the Green Fee-Free Account now? (yes/no)",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 25,
+      "timestamp": "2026-11-27T13:53:10.340568",
+      "cost": 0.132074,
+      "usage": {
+        "completion_tokens": 1597,
+        "prompt_tokens": 58052
+      },
+      "generation_time_seconds": 11.224258166010259,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Alright, that sounds good. Let's set it up!",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 26,
+      "timestamp": "2026-11-27T13:53:11.601790",
+      "cost": 0.007042,
+      "usage": {
+        "completion_tokens": 19,
+        "prompt_tokens": 3426
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_01XSPrMsPcKr9sPkER69hDc7",
+          "name": "unlock_discoverable_agent_tool",
+          "arguments": {
+            "agent_tool_name": "open_bank_account_4821"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 27,
+      "timestamp": "2026-11-27T13:53:13.057106",
+      "cost": 0.11832599999999999,
+      "usage": {
+        "completion_tokens": 72,
+        "prompt_tokens": 58803
+      },
+      "generation_time_seconds": 1.4534379589895252,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "toolu_01XSPrMsPcKr9sPkER69hDc7",
+      "role": "tool",
+      "content": "Tool unlocked: open_bank_account_4821\nDescription: Open a new bank account for a customer.\n\nTool: open_bank_account_4821\nDescription: Open a new bank account for a customer.\nParameters:\n  - user_id: string (required) - The customer's unique identifier in the system\n  - account_type: string (required) - Type of account to open. Must be one of: 'checking' (personal checking), 'savings' (personal savings), 'business_checking', 'business_savings'\n  - account_class: string (required) - The full official account class name\n\nYou can now use this tool by calling `call_discoverable_agent_tool` with agent_tool_name='open_bank_account_4821' and the required arguments.",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 28,
+      "timestamp": "2026-11-27T13:53:13.058070"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_01AsuUqBFyf5R9sWmyfNNbEA",
+          "name": "call_discoverable_agent_tool",
+          "arguments": {
+            "agent_tool_name": "open_bank_account_4821",
+            "arguments": "{\"user_id\": \"mv93f8a7b2\", \"account_type\": \"checking\", \"account_class\": \"Green Fee-Free Account\"}"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 29,
+      "timestamp": "2026-11-27T13:53:14.571339",
+      "cost": 0.11985599999999999,
+      "usage": {
+        "completion_tokens": 165,
+        "prompt_tokens": 59103
+      },
+      "generation_time_seconds": 1.5096405420044903,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "toolu_01AsuUqBFyf5R9sWmyfNNbEA",
+      "role": "tool",
+      "content": "Bank account opened successfully!\n  - Account ID: 4331e92d1f21702f\n  - User ID: mv93f8a7b2\n  - Account Type: checking\n  - Account Class: Green Fee-Free Account\n  - Status: OPEN\n  - Initial Balance: $0.00\n  - Date Opened: 11/14/2025",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 30,
+      "timestamp": "2026-11-27T13:53:14.572782"
+    },
+    {
+      "role": "assistant",
+      "content": "Your **Green Fee-Free Account** is open, Marco.\n\n- **Account ID:** 4331e92d1f21702f\n- **Type:** Personal checking\n- **Status:** Open\n- **Date opened:** 11/14/2025\n- **Balance:** $0.00\n\n**What to expect on your trip**\n- Rho-Bank charges $0 for foreign and out-of-network ATM withdrawals.\n- The daily ATM limit is $500, so your roughly $350 withdrawals fit.\n- The $22.50 monthly maintenance fee is waived if you keep a minimum daily balance of $150.\n- ATM owners may add their own surcharges. Check the screen before you confirm, and cancel if the surcharge is high.\n\nIs there anything else I can help you with today?",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 31,
+      "timestamp": "2026-11-27T13:53:17.304467",
+      "cost": 0.121274,
+      "usage": {
+        "completion_tokens": 256,
+        "prompt_tokens": 59357
+      },
+      "generation_time_seconds": 2.7296415839809924,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Perfect, thanks for figuring out the best option for my situation! That's all I needed. Take care, bye now.\n\n###STOP###",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 32,
+      "timestamp": "2026-11-27T13:53:18.700006",
+      "cost": 0.007842,
+      "usage": {
+        "completion_tokens": 44,
+        "prompt_tokens": 3701
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    }
+  ],
+  "ticks": null,
+  "trial": 0,
+  "seed": 626729,
+  "mode": "half_duplex",
+  "speech_environment": null,
+  "user_only_review": null,
+  "info": null,
+  "auth_classification": null,
+  "hallucination_retries_used": 0,
+  "hallucination_check": null,
+  "effect_timeline": null
+}

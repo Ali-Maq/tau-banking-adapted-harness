@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_083__fbjpa4z",
+  "summary": "Customer Diana Kowalski (dk83f5c2a1) asked to dispute four debit-card charges: an ATM shortfall, goods not received, a duplicate charge, and a GameStop charge made by a relative who knew her PIN. The agent verified her (step 8, log_verification), unlocked the tools it needed, and filed four disputes in one batch (step 22). It then closed the Green card dbc_dk83f5c2a1_gff after she asked for that (step 24). The native verifier gave reward 0.0. All the setup actions matched, but all four file_debit_card_transaction_dispute calls failed to match the expected arguments, and the database did not match.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "The trajectory has 28 steps and 27 tool calls, all by the banking (assistant) role. banking-tool-trace.json lists 27 calls and 20 model step IDs (3,4,5,7,...,27). Every tool name is in banking-tools.json (shell, get_user_information_by_name, get_current_time, log_verification, unlock_/call_discoverable_agent_tool). The customer role has 7 model step IDs (2,6,16,18,20,26,28) and zero tool calls, which matches the trajectory, where no user step has tool calls. tool-hooks.jsonl has 54 entries, a pre and a post for each of the 27 call IDs, all with role assistant, status executed, and no errors. I did not check that the order of call IDs in each trace file matches the trajectory beyond the counts and tool names. I found no discrepancies and no calls outside a role's dictionary.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "The agent verified the customer at step 8, found no existing disputes (step 11), and pulled transactions and cards (step 13). At step 22 it filed four disputes, which returned dsp_c6862fde0964 ($150 ATM, provisional credit issued), dsp_b0245aaeb743 ($189.50), dsp_d48db18d79a9 ($67.25) and dsp_d4d39aa4f2df. The actual call arguments added customer_max_liability_amount (150, 189.5, 50, 50) to every filing. The expected actions in tau-grade.json (083_6 to 083_9) have no such field, so those four action checks failed (reward 0). For GameStop, the agent filed disputed_amount 425.00, but the expected amount is 475.00 for btxn_333f5b136543. The agent had offered the 'authorized $50' reduction, and the customer accepted it at step 20. Step 24 closed the Green card (close_debit_card_4721, success), a write the expected action list does not include, which probably contributed to db_match false. There were no errors or retries, and no later check of the database state. The agent's final summary at step 25 is consistent with the tool outputs, but the verifier shows the filings did not match the expected end state.",
+      "outcome": "fail"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 0.0 and verifier/tau-grade.json reward is 0.0, so the two agree. The grade is ACTION-based. The log_verification check (083_0) and the five unlock_discoverable_agent_tool checks (083_1 to 083_5) all matched with reward 1.0. The four call_discoverable_agent_tool filing checks (083_6 to 083_9) all had action_match false. db_check shows db_match false and db_reward 0.0. This ties to the step 22 arguments (extra customer_max_liability_amount, GameStop amount 425 instead of 475) and the step 24 card closure.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.1286781
+}

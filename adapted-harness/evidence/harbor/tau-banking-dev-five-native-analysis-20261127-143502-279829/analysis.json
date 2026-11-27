@@ -1,0 +1,104 @@
+{
+  "results": [
+    {
+      "trial_name": "task_026__wNwAUKE",
+      "summary": "Customer Amara Okonkwo reported cash back discrepancies. The agent verified her (step 7), audited all 26 transactions, and found under- and over-credited items. At the customer's request it chose which transactions to dispute and recommended only the three under-credited ones (e403, e410, e411), ignoring over-credits such as GitHub e506 (posted 2550, agent's expected 1020). The customer submitted three disputes (steps 13-14), all RESOLVED, and the agent updated rewards to 6300/3800/1499 points (step 18) and re-read the transactions (step 19). The native verifier gave reward 0.0 (DB-graded, db_match false).",
+      "checks": {
+        "role_tool_trace": {
+          "explanation": "Banking role: 13 SDK model steps (3,5-9,11,12,16-20) and 17 tool calls (steps 5,6,7,8,11,16,17,18,19), all within banking-tools.json (including shell). Customer role: 7 model steps and 3 call_discoverable_user_tool calls (steps 13-14), within customer-tools.json. tool-hooks.jsonl has 20 pre/post pairs matching these call IDs in order with roles assistant/user, all executed without error. Arguments and responses match the trajectory. No discrepancies found.",
+          "outcome": "pass"
+        },
+        "banking_execution": {
+          "explanation": "Verification was logged correctly (toolu_01AWVm..., step 7). The agent unlocked the dispute tool (step 11) and the customer disputed e403, e410 and e411 (steps 13-14, dsp_c166..., dsp_ebff..., dsp_4a14...). The agent then unlocked update_transaction_rewards_3847 (step 17) and updated all three (step 18, no errors, re-read in step 19). The agent never had the overpaid GitHub transaction txn_b7e2d4c5f506 disputed or corrected, though its own audit showed it as overpaid; it told the customer to skip over-credits. It also set Zoom e411 to 1499 points, where the reference expects 1500, probably from the rounding policy. So the executed actions diverged from the reference outcome.",
+          "outcome": "fail"
+        },
+        "native_grade_consistency": {
+          "explanation": "result.json verifier_result.rewards.reward is 0.0 and verifier/tau-grade.json reward is 0.0; they agree. The grade is DB-only (db_match false). tau-state-diff.json shows 4 differences: the missing dispute dsp_f7619ed9476f for txn_b7e2d4c5f506 and its user_discoverable_tool_calls record; e411 rewards_earned 1499 vs expected 1500; and e506 rewards_earned 2550 vs expected 1020. Action checks 026_3, 026_8 and 026_10 failed, matching the diff. The 026_1 mismatch (the agent passed extra arguments to give_discoverable_user_tool) is incidental. The customer's visible words gave the agent discretion over which transactions to dispute, so whether the reference's inclusion of the overpaid e506 was discoverable from the conversation is uncertain. banking-live-config.json shows no scenario adjustment.",
+          "outcome": "pass"
+        }
+      },
+      "cost_usd": 0.11249920000000001,
+      "error": null
+    },
+    {
+      "trial_name": "task_066__BdhaFgH",
+      "summary": "Customer Riley Parker (Light Blue checking, $0 balance, $6,000 elsewhere) asked to close the Light Blue and open better checking, and later submitted a Silver Rewards Card application via the customer tool (step 28). The agent verified identity (log_verification, step 11), retrieved accounts (steps 12-13), researched docs, then opened a Green savings account (step 31, ID 4ba63ba5b4a98c12) and an Evergreen checking account (step 32, ID ea5b7b43219306b9), and closed chk_rp65a7b3c4 (step 34, status CLOSED). The native verifier gave reward 1.0 with db_match true and all action checks matched. The run is clean apart from one call to a nonexistent tool at step 14. The customer scenario was flagged as adjusted (customer_scenario_adjusted=true, reference_profile null), and this trial's conversation was evaluated as-is.",
+      "checks": {
+        "role_tool_trace": {
+          "explanation": "Counts: banking role 28 tool calls (14 shell, 5 call_discoverable_agent_tool, 4 unlock_discoverable_agent_tool, 1 each get_user_information_by_name, get_current_time, log_verification, get_credit_card_accounts_by_user, plus 1 bogus call); customer role 1 call (apply_for_credit_card, toolu_01BhhgbfXkdDLWzsF65XmujT, step 28). Both roles show SDK model steps (banking 3-35 excluding 28; customer 2,8,22,28,29,36). All 29 calls have matching pre/post hooks (58 hook lines, no orphans) with original args/responses, and the order matches trajectory.json. One discrepancy: step 14 call toolu_01CsbReC89ff3VuPWCrVvkv4 to get_bank_account_transactions_9173_placeholder is not in banking-tools.json and returned 'Tool not found' (error=True); the agent then recovered via unlock/call of get_bank_account_transactions_9173 (steps 15-16).",
+          "outcome": "fail"
+        },
+        "banking_execution": {
+          "explanation": "Requested: close the Light Blue checking, open a better checking, and (per the adjusted scenario) maximize APY with savings and a credit card. Executed writes: log_verification (step 11), open savings Green Account (step 31), open checking Evergreen Account (step 32), close chk_rp65a7b3c4 (step 34), all successful. The agent checked the $0 balance and transactions (steps 13-16) first and correctly declined to open the credit card itself; the customer applied via apply_for_credit_card (step 28, executed). The only error was the step-14 invalid tool name, which was retried correctly. The final message accurately matches the tool results.",
+          "outcome": "pass"
+        },
+        "native_grade_consistency": {
+          "explanation": "result.json verifier_result.rewards.reward = 1.0 and tau-grade.json reward = 1.0 agree. db_check db_match=true, db_reward=1.0; action checks 066_0 through the close_bank_account_7392 call for chk_rp65a7b3c4 (including log_verification, get_all_user_accounts unlock/call, both open_bank_account calls, the user's apply_for_credit_card) all have action_match true. These correspond to trace steps 11-13, 30-34, and 28. No env assertions.",
+          "outcome": "pass"
+        }
+      },
+      "cost_usd": 0.0796678,
+      "error": null
+    },
+    {
+      "trial_name": "task_070__rPJRd6X",
+      "summary": "Customer (Yuki Nakamura) asked for one business checking account with no overdraft fees, >=$15/month ATM rebates, minimum balance under $10k, >=1% APY, and a company formed two years ago. The banking agent searched the knowledge base (steps 3-12), recommended Sky Blue (step 13), then after the customer gave name/email/phone (step 14) looked up the user (step 15, call toolu_01XamnTUW4FfJafq8Ta8Tywp), logged verification (step 16), unlocked and called get_all_user_accounts_by_user_id_3847 (steps 17-18; one existing Green checking account), and unlocked and called open_bank_account_4821 for business_checking / Sky Blue (steps 19-20), which returned success with Account ID 3befd297b57bc9c1, status OPEN. The native verifier matched all five reference actions and the DB state (db_match true), reward 1.0. The adjusted customer scenario (customer_scenario_adjusted true, no reference profile revision) was evaluated through this conversation, which was consistent with the Sky Blue outcome.",
+      "checks": {
+        "role_tool_trace": {
+          "explanation": "Banking role shows SDK model steps [3,4,5,7,8,9,10,12,13,15-21] and 14 tool calls in trajectory/banking-tool-trace (shell, get_current_time, get_user_information_by_name, log_verification, unlock/call_discoverable_agent_tool), all in banking-tools role usage. tool-hooks.jsonl has a pre and post hook for each of the 14 call IDs (28 lines, all role assistant, status executed, no errors). Customer role shows SDK model steps [2,6,11,14,22] with zero tool calls, which is valid; customer-tool-trace is empty and there are no customer hooks. No discrepancies or out-of-dictionary calls found.",
+          "outcome": "pass"
+        },
+        "banking_execution": {
+          "explanation": "The requested change was opening a qualifying business checking account. Step 15 found the user record, step 16 logged verification with time 2025-11-14 03:40:00 EST (from get_current_time in step 4), steps 17-18 retrieved accounts (existing open personal checking), and step 20 (toolu_01YVM2v8hkJg4zebyFfUs5qM) opened business_checking Sky Blue, returning OPEN, account ID 3befd297b57bc9c1. No errors or retries. The write is confirmed by the tool result and the DB match, not the final message alone.",
+          "outcome": "pass"
+        },
+        "native_grade_consistency": {
+          "explanation": "result.json verifier_result reward is 1.0 and verifier/tau-grade.json reward is 1.0 (reward_basis DB, db_match true, db_reward 1.0). All five action checks (070_0 log_verification, 070_1/070_2 get_all_user_accounts unlock/call, 070_3/070_4 open_bank_account_4821 with Sky Blue business_checking) matched the trace at steps 16-20. Records agree.",
+          "outcome": "pass"
+        }
+      },
+      "cost_usd": 0.0817206,
+      "error": null
+    },
+    {
+      "trial_name": "task_083__nEKFZBB",
+      "summary": "Customer Diana Kowalski asked to dispute four debit-card charges across her Blue and Green checking accounts (ATM short-dispense, goods not received, duplicate coffee charge, and a PIN-shared unauthorized GameStop purchase). The banking agent verified her via get_user_information_by_name (step 7) and log_verification (step 8), pulled accounts, transactions and cards (steps 9-12), confirmed the charges with her (steps 13-14) and gathered missing details (steps 16-17). It filed four disputes in one parallel batch (step 18: dsp_c6862fde0964 $150 ATM with provisional credit, dsp_b0245aaeb743 $189.50 no credit, dsp_d48db18d79a9 $67.25 with credit, dsp_d4d39aa4f2df $425 freeze pending investigation) and then froze the Green card dbc_dk83f5c2a1_gff (step 19, status FROZEN). The native verifier scored 1.0, ACTION basis, with all 12 action checks matching and DB match true. The live config shows an adjusted customer scenario (dev-reference-v2); this trial's conversation was evaluated as played and it matched that reference.",
+      "checks": {
+        "role_tool_trace": {
+          "explanation": "Banking role: 25 tool calls (steps 3-19), all in banking-tools.json (shell, get_user_information_by_name, get_current_time, log_verification, unlock/call_discoverable_agent_tool). Ordered call IDs in banking-tool-trace.json match trajectory.json, and tool-hooks.jsonl has 25 pre and 25 post hooks for exactly those IDs, with no errors and status executed. Model steps are present for both roles: banking steps 3-5,7-13,15,16,18,19,20,22; customer steps 2,6,14,17,21,23. Customer made zero tool calls, which is valid, and its trace is empty. No out-of-dictionary calls. Hook records carry only IDs, tool names and timing; the arguments and responses come from the trace files.",
+          "outcome": "pass"
+        },
+        "banking_execution": {
+          "explanation": "The request was four Reg E debit disputes. Step 8 logged verification after the name lookup matched DOB, email and phone. Step 18 filed all four disputes with correct categories, amounts, dates, provisional-credit eligibility and card actions, and every call returned a dispute ID with no error or retry. Step 19 froze the Green card, as the policy for the PIN-shared dispute requires; the result returned status FROZEN. The disputes' tool outputs were the confirmation, and step 22 only restated them. Nothing is missing or incorrect.",
+          "outcome": "pass"
+        },
+        "native_grade_consistency": {
+          "explanation": "result.json verifier_result.rewards.reward is 1.0 and verifier/tau-grade.json reward is 1.0. The grade has db_match true, and the ACTION checks 083_0 through 083_9 plus the freeze unlock and freeze call (083_freeze_unlock, 083_freeze_green) all have action_match true. These correspond to trajectory steps 8-12, 15, 18 and 19. The customer scenario adjustment in banking-live-config.json did not conflict with the conversation.",
+          "outcome": "pass"
+        }
+      },
+      "cost_usd": 0.08384240000000001,
+      "error": null
+    },
+    {
+      "trial_name": "task_084__eShEPK7",
+      "summary": "Customer Valeria Montes (a7c2f85d91) asked to file four debit-card disputes (two per card). After identity verification (log_verification, step 8) the agent filed three: Bella's Bistro duplicate $47.50 (step 21, dsp_f0b84f2935a6, provisional credit issued), Whole Foods $100 incorrect amount (step 26, dsp_4c15bbe02fde, no provisional credit), and TechWorld $412.88 card-present fraud (step 34, dsp_fbc04e705365), then closed card dbc_82b5d1a6f3 (step 36). The Light Blue account's 2-open-dispute cap meant only one of two could be filed, so the EveryonePay dispute was deferred. The native verifier gave reward 1.0 on DB basis (db_match true); the live config notes customer_scenario_adjusted=true with no revised reference profile.",
+      "checks": {
+        "role_tool_trace": {
+          "explanation": "Banking role has 26 model steps (3,4,5,7-14,16,18,20-22,24,26,27,29,31,32,34-37) and 26 tool calls; customer role has 11 model steps (2,6,15,17,19,23,25,28,30,33,38) and zero tool calls (customer-tool-trace steps empty), which is valid. Banking trace call IDs match trajectory order exactly. tool-hooks.jsonl has 26 pre and 26 post records in the same order, all status executed, no errors, all role=assistant. Every tool used (shell, get_user_information_by_name, get_current_time, log_verification, unlock/call_discoverable_agent_tool, get_credit_card_transactions_by_user) is a banking-side tool; no out-of-dictionary calls found. I did not exhaustively diff the banking-tools.json names, but I saw no sign of a discrepancy.",
+          "outcome": "pass"
+        },
+        "banking_execution": {
+          "explanation": "The agent verified the customer, unlocked and used account/card lookups (steps 9-13), then executed the writes after customer confirmation: file dispute for btxn_e8c3b09d2c45 (step 21, duplicate_charge, $47.50, provisional credit issued), btxn_f9d4c10e3d56 (step 26, incorrect_amount, $100, not eligible for credit), btxn_c2g7f43h6g89 (step 34, card_present_fraud, $412.88, credit issued), and close_debit_card_4721 for dbc_82b5d1a6f3 (step 36, status ACTIVE->CLOSED). No errors or retries. The agent correctly respected the entry-tier limit of 2 open disputes and did not file EveryonePay; the customer accepted this (step 38). Card reorder was deferred to on/after 11/16, not executed. Results come from tool outputs, not the final message.",
+          "outcome": "pass"
+        },
+        "native_grade_consistency": {
+          "explanation": "result.json verifier_result.rewards.reward = 1.0 and verifier/tau-grade.json reward = 1.0 (reward_basis ['DB'], db_match true, db_reward 1.0, no env assertions). Action checks 084_0 to 084_6 and 084_10 matched; 084_7, 084_8, 084_9 (the three dispute filings) and 084_11 (close card) were flagged unmatched, but the arguments shown appear equal to the trajectory's calls (differences seem to be incidental, e.g. key order), and they did not affect the DB-based reward. Both records agree on success.",
+          "outcome": "pass"
+        }
+      },
+      "cost_usd": 0.099741,
+      "error": null
+    }
+  ]
+}

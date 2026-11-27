@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_083__UecwHQT",
+  "summary": "Customer Diana Kowalski asked to dispute four debit-card charges: an ATM short-dispense, a goods-not-received order, a duplicate charge, and a $475 GameStop charge in which her nephew exceeded a $50 authorization. The agent verified her (step 8 log_verification), unlocked the tools, and filed four disputes in parallel at step 18 (dsp_c6862fde0964, dsp_b0245aaeb743, dsp_d48db18d79a9, dsp_d4d39aa4f2df). It then froze the Green card (step 21), hit a close error on the frozen card (step 25), unfroze it (step 27) and closed it (step 28). The native verifier gave reward 0.0 on ACTION basis. Verification and all six unlock actions matched, but the four dispute filings did not. No tau-state-diff.json exists. The GameStop mismatch is the clearest: the agent filed $425.00, the reference expects $475.00. The other three mismatches are not explained by the files. The agent's calls carry an extra customer_max_liability_amount=50 that the reference lacks, which may be the cause.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "Banking role: 24 model steps (3-5,7-13,15,17-22,24-29,31) in banking-tool-trace.json, using openai-agents-sdk/0.26.0. Customer role: 7 model steps (2,6,14,16,23,30,32) with zero tool calls, which is valid. Customer tool trace has empty steps. tool-hooks.jsonl has a pre and a post entry, status executed and error False, for every banking call ID, all with role assistant. The IDs run in the same order as the trajectory (e.g. toolu_01YGKzS9... through toolu_014CJ2Tr...). No call falls outside the dictionaries; shell, get_user_information_by_name, get_current_time, log_verification and the discoverable-tool wrappers are all agent tools. No discrepancies found.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "Requested: file four separate debit disputes (ATM short $150 on btxn_36fd10197841, photo frames $189.50 on btxn_5230e065a1e7, duplicate coffee $67.25 on btxn_d937eaa1d21d, GameStop on btxn_333f5b136543), then close the Green card (the nephew knows the PIN). Step 18 filed all four. Results: ATM got provisional credit of $150; the other three were not eligible. The GameStop result carried a PIN-shared warning. Step 18 filed GameStop at $425.00, the amount the customer confirmed at steps 14 and 16 as unauthorized. The reference expects $475.00 (action 083_9). The customer's own words conflict with the reference outcome, and the files do not show why the reference uses the full charge. The agent also added customer_max_liability_amount=50 to every filing; the reference lacks it. The agent froze the Green card at step 21. Closing failed at step 25 because the card was FROZEN. It unfroze the card at step 27 and closed it at step 28 (CLOSED, fraud_suspected). The briefly active card and the freeze/close actions are outside the reference action list. The agent never re-checked dispute records with get_debit_dispute_status after filing. As graded, the dispute filings were not accepted.",
+      "outcome": "fail"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 0.0 and verifier/tau-grade.json reward is 0.0, so the records agree. The basis is ACTION only; db_match is false but no state diff is present. Action checks passed for 083_0 (log_verification) and 083_1-083_5 (unlocks). They failed for 083_6, 083_7, 083_8 and 083_9, the four call_discoverable_agent_tool filings at step 18. 083_9 differs on disputed_amount (425 vs 475). The reasons for the other three failures are unconfirmed; the extra customer_max_liability_amount=50 in the agent's arguments is a likely cause. banking-live-config.json shows customer_scenario_adjusted false, so no simulator adjustment affects the grade.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.1278288
+}

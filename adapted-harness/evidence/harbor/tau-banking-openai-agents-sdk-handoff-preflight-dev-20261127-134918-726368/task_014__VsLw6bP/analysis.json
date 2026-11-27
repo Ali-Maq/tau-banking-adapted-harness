@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_014__VsLw6bP",
+  "summary": "The customer asked for a referral link for a Crypto-Cash Back card referral program ($100 per referral spending $500 in 2 months) described in a letter. The banking agent searched the knowledge base with five shell calls (steps 3-6, 9), found no such program for that card, declined to give a link, and offered a transfer. After the customer agreed (step 11), the agent called transfer_to_human_agents with reason unconfirmed_external_communication (step 12, call toolu_01TrmadU2oCsmc3GvjNKmcJv), and the customer ended with ###TRANSFER###. The native verifier expected exactly that transfer action (014_0, compared on reason), and the database check matched. The reward is 1.0.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "The banking role has 6 calls: 5 shell and 1 transfer_to_human_agents. Their call IDs and order match trajectory steps 3,4,5,6,9,12. The banking trace has model steps [3,4,5,6,7,9,10,12,13]. The customer role has model steps [2,8,11,14] and zero tool calls, which is valid. tool-hooks.jsonl has a pre and a post hook for each of the 6 call IDs, all status executed with error false. Hooks label the role 'assistant' rather than 'banking'. This is a naming difference only. All 6 calls are in banking-tools.json (shell and transfer_to_human_agents are both listed). No calls fall outside a role's dictionary. Arguments and observations are present in the trace.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "The requested operation was an informational referral-link request. The KB searches (steps 3-6, 9) found referral docs only for other cards (EcoCard needs $500 within 60 days, Platinum pays $100), and none matched the Crypto-Cash Back letter. The agent made no database-modifying calls and no retries or errors. It offered a transfer at step 10. The customer accepted at step 11, and the agent executed the transfer at step 12. The tool result was 'Transfer successful (reason: unconfirmed_external_communication)'. This matches the grader's expected action. The transfer is evidenced by the tool result, not just the final message.",
+      "outcome": "pass"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 1.0 and verifier/tau-grade.json reward is 1.0, so they agree. The basis is ACTION: action_checks 014_0 (transfer_to_human_agents, compare_args reason) has action_match true and reward 1.0. db_check has db_match true and db_reward 1.0. env_assertions is empty. The trace evidence is step 12 with reason unconfirmed_external_communication.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.0754694
+}

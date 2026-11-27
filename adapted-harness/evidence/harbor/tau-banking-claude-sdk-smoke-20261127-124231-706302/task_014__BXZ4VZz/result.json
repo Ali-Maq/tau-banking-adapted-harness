@@ -1,0 +1,19 @@
+{
+  "id": "c9e57b9a-aaaa-48cf-b46e-ac2e5dceed45",
+  "task_name": "task_014",
+  "trial_name": "task_014__BXZ4VZz",
+  "agent_info": {
+    "name": "tau-banking-claude-sdk",
+    "version": "1.0",
+    "model_info": null
+  },
+  "verifier_result": {
+    "rewards": {
+      "reward": 1.0
+    }
+  },
+  "reward_valid": true,
+  "started_at": "2026-11-27T17:42:32.734864Z",
+  "finished_at": "2026-11-27T17:43:20.171134Z",
+  "exception_info": null
+}

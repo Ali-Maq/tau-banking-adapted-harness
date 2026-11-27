@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_066__4yEZwEK",
+  "summary": "Riley Parker asked to close a Light Blue checking account, open a new higher-benefit checking account and a savings account for $6,000 at the highest APY, and was open to a credit card. The agent verified the user (step 9, log_verification), then opened the savings account first (step 30), opened Evergreen checking (step 31), and closed chk_rp65a7b3c4 (step 36). The customer submitted the Silver Rewards Card application (step 27). The native verifier gave reward 0.0 with db_match=false. Two write actions failed matching: the savings account_class was 'Green Account (savings)' where 'Green Account' was expected (066_4), and the close call added a 'reason' argument that the expected call lacked (066_8). The other 7 of 9 expected actions matched.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "Banking trace has 26 tool calls (model steps 3-37 per trace, SDK openai-agents-sdk/0.26.0); customer trace has 1 call (apply_for_credit_card, call toolu_015fDLzbpH2HQt9SdBbphrjZ, step 27) with model steps [2,6,20,24,27,28,38]. Every banking call name is in banking-tools.json (shell, get_user_information_by_name, get_current_time, log_verification, unlock/call_discoverable_agent_tool) and the customer call is in customer-tools.json. tool-hooks.jsonl has 54 lines: 27 call IDs, each with a pre and a post hook (27 = 26 + 1), role assistant/user matching the traces. Original arguments and responses are recorded; no out-of-dictionary calls found.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "Request: swap Light Blue checking for better checking, open max-APY savings. Executed: log_verification (step 9, ok); get_all_user_accounts (step 11) showed one account chk_rp65a7b3c4; open_bank_account savings with account_class 'Green Account (savings)' (step 30, succeeded, ID 248a704a4fbe44b2) - verifier expected 'Green Account' (066_4 mismatch); open Evergreen checking (step 31, ok, matches 066_5); transactions check (step 34, none); close_bank_account with extra 'reason' argument (step 36, succeeded) - expected only account_id (066_8 mismatch). No errors or retries. The agent's savings pick (Green) and the card choice (Silver Rewards) matched the expected actions, but the arguments differed, so the final DB did not match (db_match false).",
+      "outcome": "fail"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward = 0.0 and verifier/tau-grade.json reward = 0.0 agree. reward_basis is DB, db_check.db_match=false, db_reward=0.0; action checks 066_4 and 066_8 failed (account_class string and extra close reason), consistent with trace steps 30 and 36.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.0826617
+}

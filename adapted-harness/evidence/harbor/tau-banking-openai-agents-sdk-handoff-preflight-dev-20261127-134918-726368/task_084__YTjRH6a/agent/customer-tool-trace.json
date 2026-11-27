@@ -1,0 +1,71 @@
+{
+  "role": "customer",
+  "model_backend": "openai-agents-sdk/0.26.0",
+  "model_step_ids": [
+    2,
+    6,
+    13,
+    17,
+    21,
+    24,
+    27,
+    28,
+    33
+  ],
+  "steps": [
+    {
+      "step_id": 27,
+      "timestamp": "2026-11-27T13:55:00.078313",
+      "source": "agent",
+      "message": "Simulated customer tool call",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01SSmNXbPJcWyeB4EYuJM4XV",
+          "function_name": "call_discoverable_user_tool",
+          "arguments": {
+            "discoverable_tool_name": "noop",
+            "arguments": "{}"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01SSmNXbPJcWyeB4EYuJM4XV",
+            "content": "Error: Unknown discoverable tool 'noop'.",
+            "extra": {
+              "tau_message": 48,
+              "timestamp": "2026-11-27T13:55:00.078873",
+              "execution_status": "executed",
+              "error": false,
+              "tool_hooks": [
+                {
+                  "phase": "pre",
+                  "call_id": "toolu_01SSmNXbPJcWyeB4EYuJM4XV",
+                  "tool": "call_discoverable_user_tool",
+                  "role": "user",
+                  "timestamp": "2026-11-27T13:55:00.078443"
+                },
+                {
+                  "phase": "post",
+                  "call_id": "toolu_01SSmNXbPJcWyeB4EYuJM4XV",
+                  "tool": "call_discoverable_user_tool",
+                  "role": "user",
+                  "timestamp": "2026-11-27T13:55:00.078914",
+                  "status": "executed",
+                  "error": false,
+                  "elapsed_ms": 0.07
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "extra": {
+        "tau_message": 47,
+        "tau_role": "user",
+        "model_backend": "openai-agents-sdk/0.26.0"
+      }
+    }
+  ]
+}

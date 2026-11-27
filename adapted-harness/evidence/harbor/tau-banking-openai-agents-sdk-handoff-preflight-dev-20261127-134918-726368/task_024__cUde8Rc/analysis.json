@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_024__cUde8Rc",
+  "summary": "Customer (landscaping business owner) asked for the best business credit card for a ~$40,000 truck purchase. The banking agent read knowledge-base docs via 4 shell calls (steps 3-6) and get_current_time (step 7), compared cards (step 8) and confirmed the ~$900 Business Bronze math (step 10). The simulated customer then called apply_for_credit_card twice: step 11 failed with an invalid card_type 'Business Bronze Rewards', and step 12 retried with 'Business Bronze Rewards Card' and the application was submitted. The native verifier matched the expected action 024_0 and the DB, giving reward 1.0, which agrees with result.json.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "Banking role: 5 calls (shell x4 toolu_01GQsFbD/01NJzW62/01GXhTpS/01X5bUPx at steps 3-6, get_current_time toolu_01QjyjdfP at step 7), all in banking-tools.json, with model steps 3-8,10. Customer role: 2 calls (apply_for_credit_card toolu_0167SXfV step 11, toolu_01D3gD33 step 12), in customer-tools.json, with model steps 2,9,11,12,13. Both roles are marked openai-agents-sdk/0.26.0. Call order and IDs match trajectory.json. tool-hooks.jsonl has 7 pre/post pairs (14 lines) with matching IDs and roles (assistant/user), all status executed, and each trace step embeds its two hooks with original arguments and responses. No discrepancies and no out-of-dictionary calls.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "The requested operation was a business card application for the best return on a $40,000 purchase. The agent researched and recommended Business Bronze (steps 3-10) without any write call. The customer's first application at step 11 was rejected with an invalid card_type error listing valid names. The retry at step 12 with 'Business Bronze Rewards Card', Marcus Chen, income 120000, rho_bank_subscription false returned a success message. The step 13 customer message only restates that result. The DB change is established by the verifier's db_match true, not the final message.",
+      "outcome": "pass"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 1.0 and verifier/tau-grade.json reward is 1.0. The reward basis is DB, with db_match true and db_reward 1.0. The action check 024_0 (apply_for_credit_card with Business Bronze Rewards Card, Marcus Chen, 120000, false) has action_match true. It corresponds to the successful call toolu_01D3gD33JeouN1YMHYqTkeDF at step 12. The earlier failed call changed nothing.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.0585505
+}

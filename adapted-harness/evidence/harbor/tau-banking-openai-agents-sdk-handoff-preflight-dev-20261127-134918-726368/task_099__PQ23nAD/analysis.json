@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_099__PQ23nAD",
+  "summary": "Customer Kenji Yamamoto asked which business checking account to refer his partner to in order to maximize his own referral bonus. The banking agent searched the knowledge base (steps 3-4), verified identity via email and phone (step 7 lookup, step 8 time, step 9 log_verification), checked referrals, unlocked and called get_all_user_accounts_by_user_id_3847 (steps 10-11), and recommended World Blue International Checking (step 13). The simulated customer then called submit_referral for World Blue Account (step 14, call toolu_01MiWHoHMUuGbnfQU3FRpQYW), which returned a successful referral ID a70bbc626a8b6ca3. The native verifier matched all 5 expected actions and the DB, giving reward 1.0.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "Banking trace has 13 tool calls (steps 3,4x2,7,8,9x4,10x2,11,12; model steps 3-5,7-13) and customer trace has 1 call (step 14; model steps 2,6,14,15), both with SDK model steps (openai-agents-sdk/0.26.0). Call IDs and order match trajectory.json. tool-hooks.jsonl has 14 pre/post pairs (13 role=assistant, 1 role=user), all executed with error=false, matching IDs. All banking calls (shell, get_user_information_by_email, get_current_time, log_verification, get_referrals_by_user, get_credit_card_accounts_by_user, unlock/call_discoverable_agent_tool) are in banking-tools.json; submit_referral is in customer-tools.json. No out-of-dictionary calls found.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "Request: choose the account maximizing the referrer's bonus and refer the partner. Step 9 log_verification succeeded after email/phone matched the user record (step 7). Step 11 discoverable tool returned the user's accounts, and step 12 read the World Blue docs. Step 13 recommended World Blue; step 14 submit_referral executed (no error, no retry) and returned 'Referral request submitted successfully' with Account Type World Blue Account, Status NO_PROGRESS. The database change is shown by that tool result and the verifier's DB match, not the final message.",
+      "outcome": "pass"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 1.0 and verifier/tau-grade.json reward is 1.0. The grade is DB-based (db_match true, db_reward 1.0), and all 5 action_checks matched: log_verification, unlock_discoverable_agent_tool, call_discoverable_agent_tool, get_referrals_by_user, and the user's submit_referral with World Blue Account. Each corresponds to a traced call above.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.06913319999999999
+}

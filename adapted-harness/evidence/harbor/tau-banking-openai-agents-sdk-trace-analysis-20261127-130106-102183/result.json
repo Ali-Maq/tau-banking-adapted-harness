@@ -1,0 +1,38 @@
+{
+  "id": "c9c7786a-a8a9-4315-95a6-0ccf0ca908f1",
+  "started_at": "2026-11-27T13:06:05.521141",
+  "updated_at": "2026-11-27T13:09:07.818277",
+  "finished_at": "2026-11-27T13:09:07.818277",
+  "n_total_trials": 6,
+  "stats": {
+    "n_completed_trials": 6,
+    "n_errored_trials": 6,
+    "n_running_trials": 0,
+    "n_pending_trials": 0,
+    "n_cancelled_trials": 0,
+    "n_retries": 0,
+    "evals": {
+      "claude-code__claude-sonnet-5-5__adhoc": {
+        "n_trials": 0,
+        "n_errors": 6,
+        "metrics": [],
+        "pass_at_k": {},
+        "reward_stats": {},
+        "exception_stats": {
+          "DownloadVerifierDirError": [
+            "analyze-task_014__5YZn7S8__aHgvewz",
+            "analyze-task_024__AVWaipt__dqnDX3y",
+            "analyze-task_057__n997vCE__shqnFeL",
+            "analyze-task_072__EuzDUZy__5seHe5W",
+            "analyze-task_081__GJTpngZ__nyU8Krd",
+            "analyze-task_087__HRBP574__Z75XQVt"
+          ]
+        }
+      }
+    },
+    "n_input_tokens": 970540,
+    "n_cache_tokens": 889329,
+    "n_output_tokens": 13991,
+    "cost_usd": 0.4318344
+  }
+}

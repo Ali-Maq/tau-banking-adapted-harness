@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_082__NWYqqKd",
+  "summary": "Customer Marcus Chen (mc47a2b9e1) asked to dispute four debit transactions (two each on Blue and Green cards). After log_verification (step 8) and account/transaction lookups (steps 11-14), the agent filed all four disputes (steps 22, 25, 35, 38), closed both cards with reason fraud_suspected (steps 27, 39) and ordered two replacement cards (steps 32, 42). Every tool call succeeded, but the native verifier gave reward 0.0 because db_match was false. The filed dispute arguments and the card-closure arguments differed from the expected actions.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "banking-tool-trace.json has 33 SDK model steps (3-5, 7-17, 19, 21-23, 25-30, 32, 33, 35, 36, 38-40, 42, 43) and 34 tool calls. Their ordered call IDs and names match the 34 calls in trajectory.json exactly. tool-hooks.jsonl has 68 entries: a pre hook and a post hook for each of the 34 calls, in the same order, all role=assistant, status executed, error=false. All 34 calls use tools in banking-tools.json (shell, get_user_information_by_name, get_current_time, log_verification, get_credit_card_accounts_by_user, unlock_discoverable_agent_tool, call_discoverable_agent_tool), so none fall outside the dictionary. Each trace entry has arguments and an observation. The customer role has 10 SDK model steps (2, 6, 18, 20, 24, 31, 34, 37, 41, 44) and zero tool calls. Zero calls is valid, and the customer-tools.json dictionary was not exceeded. No discrepancies found.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "The requested change was four debit disputes, closure and reissue of the compromised cards, and replacement orders. Executed with success responses: log_verification (step 8); disputes dsp_10e20efddf60 (step 22, btxn_b17aa1648835, $347.50), dsp_d3627614b43e (step 25, $89.99), dsp_cb48b0f7af2d (step 35, $523.17) and dsp_ce4ea4d90d11 (step 38, $100); close_debit_card Blue (step 27) and Green (step 39); order_debit_card dcord_96780e464cfa (step 32, accepted by the verifier) and dcord_f889dc05f099 (step 42). There were no errors or retries. The verifier rejected the arguments of these actions. 082_7 (Blue fraud): the agent sent pin_compromised=yes_observed and provisional_credit_eligible=true, but expected yes_shared and false. 082_8 (FitLife): the agent sent card_in_possession=false, pin_compromised=yes_observed and provisional_credit_eligible=false, but expected true, no and true. 082_9 (ATM): the agent sent pin_compromised=unknown, but expected no. 082_10 (CryptoGems): the agent sent pin_compromised=unknown, but expected no. 082_12 (Blue close): the agent used reason fraud_suspected, but expected lost. The agent also closed the Green card (step 39), and the expected actions include no Green closure and no Green reorder. The agent mis-set the dispute fields from the customer's statements, notably that the PIN was shared, that the customer still held the card, and the provisional-credit eligibility. The agent's own final messages claim success, but the grade shows the database does not match.",
+      "outcome": "fail"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 0.0 and verifier/tau-grade.json reward is 0.0, so they agree. The grade's reward_basis is DB, with db_match=false and db_reward=0.0. env_assertions is empty. Of the action checks, 082_0 through 082_6, 082_11, 082_13 and 082_14 matched. 082_7, 082_8, 082_9, 082_10 and 082_12 did not match. These correspond to trajectory steps 22, 25, 38, 35 and 27, as described above.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.09217149999999999
+}

@@ -1,0 +1,104 @@
+{
+  "role": "customer",
+  "model_backend": "openai-agents-sdk/0.26.0",
+  "model_step_ids": [
+    2,
+    4,
+    10,
+    16,
+    17
+  ],
+  "steps": [
+    {
+      "step_id": 16,
+      "timestamp": "2026-11-27T14:19:19.659713",
+      "source": "agent",
+      "message": "Simulated customer tool call",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_018gJ71wWfPLu2eWngx6TCrM",
+          "function_name": "submit_referral",
+          "arguments": {
+            "user_id": "nk80d5r2j7",
+            "account_type": "Purple Account"
+          }
+        },
+        {
+          "tool_call_id": "toolu_01SayuFp8XUbHfZd3W9cdPNW",
+          "function_name": "submit_referral",
+          "arguments": {
+            "user_id": "nk80d5r2j7",
+            "account_type": "Sky Blue Account"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_018gJ71wWfPLu2eWngx6TCrM",
+            "content": "Referral request submitted successfully!\n  - Referral ID: 54ffe36af24dfbea\n  - Referrer ID: nk80d5r2j7\n  - Account Type: Purple Account\n  - Status: NO_PROGRESS\n  - Date: 11/14/2025\n\nShare your referral ID with the person you're referring. They will need to use this when applying for their account.",
+            "extra": {
+              "tau_message": 31,
+              "timestamp": "2026-11-27T14:19:19.661168",
+              "execution_status": "executed",
+              "error": false,
+              "tool_hooks": [
+                {
+                  "phase": "pre",
+                  "call_id": "toolu_018gJ71wWfPLu2eWngx6TCrM",
+                  "tool": "submit_referral",
+                  "role": "user",
+                  "timestamp": "2026-11-27T14:19:19.660108"
+                },
+                {
+                  "phase": "post",
+                  "call_id": "toolu_018gJ71wWfPLu2eWngx6TCrM",
+                  "tool": "submit_referral",
+                  "role": "user",
+                  "timestamp": "2026-11-27T14:19:19.661308",
+                  "status": "executed",
+                  "error": false,
+                  "elapsed_ms": 0.337
+                }
+              ]
+            }
+          },
+          {
+            "source_call_id": "toolu_01SayuFp8XUbHfZd3W9cdPNW",
+            "content": "Referral request submitted successfully!\n  - Referral ID: 37bce99de414890e\n  - Referrer ID: nk80d5r2j7\n  - Account Type: Sky Blue Account\n  - Status: NO_PROGRESS\n  - Date: 11/14/2025\n\nShare your referral ID with the person you're referring. They will need to use this when applying for their account.",
+            "extra": {
+              "tau_message": 32,
+              "timestamp": "2026-11-27T14:19:19.663689",
+              "execution_status": "executed",
+              "error": false,
+              "tool_hooks": [
+                {
+                  "phase": "pre",
+                  "call_id": "toolu_01SayuFp8XUbHfZd3W9cdPNW",
+                  "tool": "submit_referral",
+                  "role": "user",
+                  "timestamp": "2026-11-27T14:19:19.662001"
+                },
+                {
+                  "phase": "post",
+                  "call_id": "toolu_01SayuFp8XUbHfZd3W9cdPNW",
+                  "tool": "submit_referral",
+                  "role": "user",
+                  "timestamp": "2026-11-27T14:19:19.663787",
+                  "status": "executed",
+                  "error": false,
+                  "elapsed_ms": 0.771
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "extra": {
+        "tau_message": 30,
+        "tau_role": "user",
+        "model_backend": "openai-agents-sdk/0.26.0"
+      }
+    }
+  ]
+}

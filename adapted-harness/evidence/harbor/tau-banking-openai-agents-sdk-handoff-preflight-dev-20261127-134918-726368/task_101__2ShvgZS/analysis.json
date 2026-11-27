@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_101__2ShvgZS",
+  "summary": "Customer Nalini Krishnamurthy asked which accounts give the best combined referral bonus for four referrals before year end. After the 9-day limit came up, they narrowed it to one personal and one business referral. The agent verified identity (step 9 log_verification, call IDs ending eMtDZR) and read the referral history (XCNDAq). It recommended Bluest Account (personal) and Beige Account (business). The simulated customer then submitted both referrals at step 14 (calls BkbvHz and nuKhhU), and both executed. The native verifier expected Purple Account and Sky Blue Account, so the database did not match and the reward is 0.0.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "The banking trace lists SDK model steps 3,4,5,7,8,9,10,11,13 and 9 tool calls in trajectory order: shell x2 (steps 3 and 4), get_user_information_by_name (step 7), get_current_time and get_referrals_by_user (step 8), log_verification and shell (step 9), shell x2 (step 10). The customer trace lists model steps 2,6,12,14,15 and 2 calls, both submit_referral, at step 14. Every call ID matches trajectory.json with its original arguments and observation. tool-hooks.jsonl has 11 pre and post pairs, 9 with role assistant and 2 with role user. All have status executed and error false. Every tool is in its role's dictionary, with no out-of-dictionary calls and no discrepancies found.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "The agent verified the customer (step 7 lookup, step 9 log_verification) and fetched referrals (step 8). It then recommended Bluest and Beige at steps 11 and 13. The customer submitted those at step 14, and both returned success with referral IDs 2b19b042b2d8eda5 and 70513b4bc8860b73 and status NO_PROGRESS. There were no errors or retries, and the agent ran no re-check afterwards. The verifier expected submit_referral for Purple Account (101_2) and Sky Blue Account (101_3). The agent's recommendation therefore picked the wrong accounts, so the database holds the wrong referrals. The agent noted the 9-day limit and the annual caps on Sky Blue and Dark Green but still did not reach Purple and Sky Blue. The success outputs show the database changed, not that it changed correctly.",
+      "outcome": "fail"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 0.0 and verifier/tau-grade.json reward is 0.0, so they agree. In tau-grade.json, action_checks 101_0 (log_verification) and 101_1 (get_referrals_by_user) matched with reward 1.0. Checks 101_2 (submit_referral Purple Account) and 101_3 (submit_referral Sky Blue Account) did not match. db_match is false, and the reward basis is DB only. This is consistent with the traced submissions of Bluest and Beige in step 14.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.0712025
+}

@@ -1,0 +1,22 @@
+{
+  "id": "db288d64-9dc1-4011-a8da-70c11f41d72d",
+  "task_name": "analyze-task_024__AVWaipt",
+  "trial_name": "analyze-task_024__AVWaipt__35ZipGK",
+  "agent_info": {
+    "name": "claude-code",
+    "version": "2.1.332",
+    "model_info": {
+      "name": "claude-sonnet-5-5",
+      "provider": "anthropic"
+    }
+  },
+  "verifier_result": {
+    "rewards": {
+      "reward": 1.0
+    }
+  },
+  "reward_valid": true,
+  "started_at": "2026-11-27T18:11:06.903391Z",
+  "finished_at": "2026-11-27T18:12:31.342835Z",
+  "exception_info": null
+}

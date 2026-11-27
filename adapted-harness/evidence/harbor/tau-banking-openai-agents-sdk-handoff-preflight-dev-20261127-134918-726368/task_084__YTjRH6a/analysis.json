@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_084__YTjRH6a",
+  "summary": "Customer Valeria Montes (a7c2f85d91) asked to dispute four debit transactions on two cards. The banking agent verified her (log_verification, step 9), found one open dispute on the Light Blue account (chk_e5a31c7d82) from get_debit_dispute_status (step 10), and filed three disputes: Bella's Bistro duplicate $47.50 (step 19, dsp_f0b84f2935a6), Whole Foods incorrect amount $100 (step 22, dsp_4c15bbe02fde), and TechWorld card-present fraud $412.88 (step 30, dsp_fbc04e705365). It then closed card dbc_82b5d1a6f3 (step 31). The native verifier gave reward 0.0 with DB match false. All three file_debit_card_transaction_dispute calls were marked action_match=false, while the lookups, verification and card closure matched. The reward was driven by the DB check, with reward_basis DB.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "banking-tool-trace has 23 SDK model steps and 16 tool-call steps, and 21 tool calls, all in banking-tools.json (shell, get_user_information_by_name, get_current_time, log_verification, unlock/call_discoverable_agent_tool). The customer trace has 9 model steps (2,6,13,17,21,24,27,28,33) and 1 call, call_discoverable_user_tool 'noop' (step 27, toolu_01SSmNXbPJcWyeB4EYuJM4XV), which is in customer-tools.json and returned 'Error: Unknown discoverable tool noop' but was logged as executed. tool-hooks.jsonl has a pre and a post record with the right role for every call, and each observation carries 2 hooks. Call IDs and order match trajectory.json. No calls fall outside their role dictionary, and I found no discrepancies.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "The request was to file four disputes, but the customer's open-dispute limit meant only three were filed: two on the Evergreen card (chk_b8d92f4c17) and one on the Light Blue account, with the EveryonePay dispute deferred. Steps 19, 22 and 30 each returned a dispute ID, with no errors or retries. Step 31 closed card dbc_82b5d1a6f3. Both the dispute filings and the closure ran successfully. Comparing arguments with the gold actions, the filings used wrong parameters. In step 19, provisional_credit_eligible was false (gold true) and customer_max_liability_amount was 47.5 (gold 50). In step 22, customer_max_liability_amount was 100.0 (gold 50). The step 30 arguments equal the gold arguments, yet it was also marked unmatched, possibly because of the earlier DB divergence or the exact-match check. The agent didn't set the liability amount and provisional-credit fields as expected, so the DB state diverged (db_match false).",
+      "outcome": "fail"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 0.0 and verifier/tau-grade.json reward is 0.0, so the two agree. The grade shows reward_breakdown DB 0.0 and db_check db_match false. Actions 084_7, 084_8 and 084_9 (the three dispute filings, traced at steps 19, 22 and 30) had action_match false, while the other action checks matched, including log_verification, the lookups and close_debit_card (084_11, step 31).",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.11470870000000001
+}

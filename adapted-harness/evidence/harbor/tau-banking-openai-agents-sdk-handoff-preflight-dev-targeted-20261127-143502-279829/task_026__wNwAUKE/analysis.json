@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_026__wNwAUKE",
+  "summary": "Customer Amara Okonkwo reported cash back discrepancies. The agent verified her (step 7), audited all 26 transactions, and found under- and over-credited items. At the customer's request it chose which transactions to dispute and recommended only the three under-credited ones (e403, e410, e411), ignoring over-credits such as GitHub e506 (posted 2550, agent's expected 1020). The customer submitted three disputes (steps 13-14), all RESOLVED, and the agent updated rewards to 6300/3800/1499 points (step 18) and re-read the transactions (step 19). The native verifier gave reward 0.0 (DB-graded, db_match false).",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "Banking role: 13 SDK model steps (3,5-9,11,12,16-20) and 17 tool calls (steps 5,6,7,8,11,16,17,18,19), all within banking-tools.json (including shell). Customer role: 7 model steps and 3 call_discoverable_user_tool calls (steps 13-14), within customer-tools.json. tool-hooks.jsonl has 20 pre/post pairs matching these call IDs in order with roles assistant/user, all executed without error. Arguments and responses match the trajectory. No discrepancies found.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "Verification was logged correctly (toolu_01AWVm..., step 7). The agent unlocked the dispute tool (step 11) and the customer disputed e403, e410 and e411 (steps 13-14, dsp_c166..., dsp_ebff..., dsp_4a14...). The agent then unlocked update_transaction_rewards_3847 (step 17) and updated all three (step 18, no errors, re-read in step 19). The agent never had the overpaid GitHub transaction txn_b7e2d4c5f506 disputed or corrected, though its own audit showed it as overpaid; it told the customer to skip over-credits. It also set Zoom e411 to 1499 points, where the reference expects 1500, probably from the rounding policy. So the executed actions diverged from the reference outcome.",
+      "outcome": "fail"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 0.0 and verifier/tau-grade.json reward is 0.0; they agree. The grade is DB-only (db_match false). tau-state-diff.json shows 4 differences: the missing dispute dsp_f7619ed9476f for txn_b7e2d4c5f506 and its user_discoverable_tool_calls record; e411 rewards_earned 1499 vs expected 1500; and e506 rewards_earned 2550 vs expected 1020. Action checks 026_3, 026_8 and 026_10 failed, matching the diff. The 026_1 mismatch (the agent passed extra arguments to give_discoverable_user_tool) is incidental. The customer's visible words gave the agent discretion over which transactions to dispute, so whether the reference's inclusion of the overpaid e506 was discoverable from the conversation is uncertain. banking-live-config.json shows no scenario adjustment.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.11249920000000001
+}

@@ -1,0 +1,27 @@
+{
+  "id": "110f37a8-5839-41c9-a78f-27e1a9c94f7b",
+  "task_name": "analyze-task_072__EuzDUZy",
+  "trial_name": "analyze-task_072__EuzDUZy__5seHe5W",
+  "agent_info": {
+    "name": "claude-code",
+    "version": "2.1.332",
+    "model_info": {
+      "name": "claude-sonnet-5-5",
+      "provider": "anthropic"
+    }
+  },
+  "verifier_result": null,
+  "reward_valid": false,
+  "started_at": "2026-11-27T18:07:26.153983Z",
+  "finished_at": "2026-11-27T18:08:42.626682Z",
+  "exception_info": {
+    "exception_type": "DownloadVerifierDirError",
+    "exception_message": "Failed to download verifier directory from environment",
+    "occurred_at": "2026-11-27T18:08:40.764737Z",
+    "policy": {
+      "should_retry": true,
+      "should_grade": false,
+      "has_valid_reward": false
+    }
+  }
+}

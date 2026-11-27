@@ -1,0 +1,80 @@
+{
+  "apply_for_credit_card": {
+    "type": "function",
+    "function": {
+      "name": "apply_for_credit_card",
+      "description": "Apply for a credit card.",
+      "parameters": {
+        "properties": {
+          "card_type": {
+            "description": "Type of credit card",
+            "title": "Card Type",
+            "type": "string"
+          },
+          "customer_name": {
+            "description": "Full legal name",
+            "title": "Customer Name",
+            "type": "string"
+          },
+          "annual_income": {
+            "description": "Annual income in USD",
+            "title": "Annual Income",
+            "type": "number"
+          },
+          "rho_bank_subscription": {
+            "default": false,
+            "description": "Whether user has Rho-Bank+ subscription",
+            "title": "Rho Bank Subscription",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "card_type",
+          "customer_name",
+          "annual_income"
+        ],
+        "title": "parameters",
+        "type": "object"
+      }
+    }
+  },
+  "call_discoverable_user_tool": {
+    "type": "function",
+    "function": {
+      "name": "call_discoverable_user_tool",
+      "description": "Call a tool that was given to you by the agent.\n\nUse this when the agent has instructed you to perform an action using\na discoverable tool. The agent will have told you the tool name and arguments.\n\nThis simulates you performing the action in the real world (e.g., opening\na webpage, navigating to a section, clicking a button).",
+      "parameters": {
+        "properties": {
+          "discoverable_tool_name": {
+            "description": "The name of the discoverable tool to call (e.g., \"open_webpage\")",
+            "title": "Discoverable Tool Name",
+            "type": "string"
+          },
+          "arguments": {
+            "default": "{}",
+            "description": "JSON string of arguments for the tool (e.g., '{\"url\": \"https://example.com\"}')",
+            "title": "Arguments",
+            "type": "string"
+          }
+        },
+        "required": [
+          "discoverable_tool_name"
+        ],
+        "title": "parameters",
+        "type": "object"
+      }
+    }
+  },
+  "request_human_agent_transfer": {
+    "type": "function",
+    "function": {
+      "name": "request_human_agent_transfer",
+      "description": "Request to be transferred to a human agent for assistance.\n\nUse this when you want to speak with a real human agent instead of\nthe automated system. Each request will be logged and processed.",
+      "parameters": {
+        "properties": {},
+        "title": "parameters",
+        "type": "object"
+      }
+    }
+  }
+}

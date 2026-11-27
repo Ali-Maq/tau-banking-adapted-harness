@@ -1,0 +1,16 @@
+{
+  "role": "customer",
+  "model_backend": "openai-agents-sdk/0.26.0",
+  "model_step_ids": [
+    2,
+    9,
+    13,
+    16,
+    19,
+    22,
+    24,
+    26,
+    28
+  ],
+  "steps": []
+}

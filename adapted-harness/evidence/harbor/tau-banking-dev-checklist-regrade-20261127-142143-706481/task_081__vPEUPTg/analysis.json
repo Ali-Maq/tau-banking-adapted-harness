@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_081__vPEUPTg",
+  "summary": "Customer Taylor Morrison reported a stolen wallet (five cards) and asked four times for a human. The agent first declined and handled it directly. It verified identity (log_verification, step 13), froze the three debit cards (step 18), and unfroze the Green card after the customer found it (steps 23-24). It unfroze the Blue and Fee-Free cards and then closed them as stolen (steps 30-32). It ordered an expedited Blue debit replacement and replacements for both credit cards (steps 35-37). It deferred the Fee-Free debit order because of a 48-hour wait. It filed three fraud disputes (step 46) and transferred to a human on the fourth request (step 53). The native verifier gave reward 1.0, with db_match true and every action check matched.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "banking-tool-trace.json has 29 SDK steps and customer-tool-trace.json has 4, both with model_backend openai-agents-sdk/0.26.0 and model_step_ids. The 55 trajectory tool call IDs equal the 55 trace IDs and the 55 pre-hook IDs. The trajectory has 51 assistant calls and 4 customer calls (request_human_agent_transfer, steps 2, 7, 48, 51). Hooks show 51 assistant and 4 user pre/post pairs, all status executed with no errors. Every call has arguments and an observation. No call is outside its role's dictionary.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "Tool results, not the agent's final message, show the changes. Identity was logged at step 13. The three debit cards were frozen at step 18. Green was unfrozen at step 24 per the customer's correction. Blue and Fee-Free were temporarily unfrozen and then closed with reason stolen (steps 30-32). Blue debit (order dcord_c24ac094d08f, expedited, CLASSIC, $15) and the Gold and Eco credit replacements were ordered at steps 35-37. Three disputes were filed at step 46 after the dispute history check at step 42. The transfer was executed at step 53. The unfreeze-before-close workaround was needed for the closes, and no errors or failed retries appear in the hooks.",
+      "outcome": "pass"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 1.0 and verifier/tau-grade.json reward is 1.0. The grade basis is DB, with db_match true. Every action check is matched, including the log_verification, freeze, unfreeze, close, order_debit_card, order_replacement_credit_card, three file_credit_card_transaction_dispute calls, and transfer_to_human_agents. These match the trajectory calls. No tau-state-diff.json exists, which is expected for a pass. banking-live-config.json shows customer_scenario_adjusted false, so there was no simulator adjustment.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.09505720000000001
+}

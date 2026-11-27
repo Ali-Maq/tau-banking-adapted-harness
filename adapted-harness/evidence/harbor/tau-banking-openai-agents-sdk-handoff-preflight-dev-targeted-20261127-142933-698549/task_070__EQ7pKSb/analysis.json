@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_070__EQ7pKSb",
+  "summary": "Customer Yuki Nakamura (small marketing agency, formed 2 years ago) asked for one business checking account with $0 overdraft fees, >= $15/month ATM rebates, minimum balance under $10k and >= 1% APY. The agent researched the KB, recommended Sky Blue (steps 11, 14, 21), verified the customer (log_verification, step 17), fetched accounts (steps 19-20) and opened the account at step 24 with account_class 'Sky Blue Business Checking'. The native verifier gave reward 0.0: all checks matched except the open_bank_account_4821 action, where the reference expected account_class 'Sky Blue' and the agent passed 'Sky Blue Business Checking'. The state diff shows the created account ecdd1c69454a508f (class 'Sky Blue Business Checking') instead of the expected 3befd297b57bc9c1 (class 'Sky Blue'). The conversation shows no sign of the customer wanting a different product, so the failure appears to be the agent's wrong class string. Note the tool description asked for 'the full official account class name', and the files do not say which string was canonical. The live config marks customer_scenario_adjusted=true with no reference profile; this conversation includes extra customer requirements (ATM rebate, <$10k minimum, 1% APY) that Sky Blue still satisfies.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "Banking trace lists 17 tool calls whose IDs and order match trajectory.json exactly (all role=assistant/banking; 14 steps, model_step_ids 3-5,7-11,13,14,16-21,23-25). Customer trace has model_step_ids [2,6,12,15,22,26] and zero tool calls, which is valid. tool-hooks.jsonl has 34 events: a pre and a post for each of the 17 calls, in the same order, all status executed with no errors. No calls fall outside the banking dictionary (shell, get_current_time, get_user_information_by_name, log_verification, get_credit_card_accounts_by_user, unlock/call_discoverable_agent_tool). The customer dictionary has only call_discoverable_user_tool, which was never used. Both roles show SDK model steps.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "The agent verified the customer (step 17, call toolu_011iy7hkD2rrYLdxxmhK7mXr), checked accounts (step 20, existing OPEN personal checking account 05 with $2,850) and unlocked open_bank_account_4821 (step 23). At step 24 (toolu_01LnerHVVuC9cMmvm3vCMoyP) it opened the account with account_class 'Sky Blue Business Checking', and the tool succeeded (account ecdd1c69454a508f). The reference required account_class 'Sky Blue' (action 070_4 mismatch; state diff shows an added account with the wrong class and a missing expected one). There were no errors or retries, and the agent did not check the class naming in the KB before the write. The agent's closing message correctly reported what it had done, but the database state does not match the reference.",
+      "outcome": "fail"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 0.0 and verifier/tau-grade.json reward is 0.0 (reward_basis DB, db_match false). Actions 070_0 to 070_3 matched; 070_4 (open_bank_account_4821) did not match. tau-state-diff.json has 2 differences, which are the accounts entry ecdd1c69454a508f added and 3befd297b57bc9c1 removed, both consistent with the step 24 call (toolu_01LnerHVVuC9cMmvm3vCMoyP).",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.09822550000000001
+}

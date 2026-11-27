@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_066__8GQuUXw",
+  "summary": "Customer Riley Parker asked to close a Light Blue checking account, open a better checking account, and open a savings account for $6,000 at the highest APY. After several turns, the customer settled on Green savings, Evergreen checking, and a Silver Rewards Card. The agent verified the customer (step 9 log_verification), opened a savings account (step 33), opened a checking account (step 34), and closed chk_rp65a7b3c4 (step 36). The customer submitted the card application themselves (step 38). The native grade is 0.0 (DB-only) because the savings account was created with account_class 'Green Account (savings)' instead of the reference 'Green Account'. The state diff shows exactly that: the expected record 4ba63ba5b4a98c12 is missing and an actual record 248a704a4fbe44b2 with the different class is present.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "Banking trace has 26 steps and 31 model step IDs; the customer trace has 7 model step IDs and one tool call (apply_for_credit_card, step 38, call toolu_01LhWe4VtCz1Ugz3YRhNb1g1). The banking role made 28 calls (shell, get_user_information_by_name, get_current_time, log_verification, the unlock/call discoverable tools, get_credit_card_accounts_by_user). All of them are in banking-tools.json. tool-hooks.jsonl has 28 pre and 28 post hooks for the assistant and 1 pre and 1 post for the user, with matching call IDs, statuses 'executed' and no errors. The customer call is in customer-tools.json. No out-of-dictionary calls or missing hooks were found.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "The requested operations were carried out but one was wrong. Step 9 logged verification. Steps 10-11 unlocked and ran get_all_user_accounts (the account list showed only chk_rp65a7b3c4). Step 32 unlocked open_bank_account_4821, whose schema asks for 'the full official account class name'. Step 33 opened savings with account_class 'Green Account (savings)' (ID 248a704a4fbe44b2). That is the class name the agent saw in the docs, and the reference expects 'Green Account'. Step 34 opened checking 'Evergreen Account' (ea5b7b43219306b9), which matched in the DB. Step 36 closed chk_rp65a7b3c4, and no later account check was made. The wrong class string on the savings account caused the DB failure. The customer message at step 31 had a tentative $5,500/$500 split, and the customer said they would fund the accounts themselves, so there was no funding action. The task did not make clear whether the correct class string was 'Green Account' or 'Green Account (savings)'.",
+      "outcome": "fail"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 0.0 and verifier/tau-grade.json reward is 0.0 (reward_basis DB, db_match false). tau-state-diff.json has two differences: the added account 248a704a4fbe44b2 with class 'Green Account (savings)' and the removed expected account 4ba63ba5b4a98c12 with class 'Green Account'. The action checks for the discoverable call_discoverable_agent_tool steps (066_2, 066_4, 066_5, 066_8) show action_match false, but they are not the cause of the DB failure: the DB diff shows only the savings class string differing, and the others are likely incidental argument-format mismatches. The checks for log_verification, the unlocks and the user's apply_for_credit_card matched. The banking-live-config shows customer_scenario_adjusted true with no reference_profile, so the conversation was evaluated as given.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.0928772
+}

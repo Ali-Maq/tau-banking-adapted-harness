@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_071__jeCtKYX",
+  "summary": "Customer Yumi Tanaka asked for a business checking account (mobile deposit >= $10k/day, $0 overdraft, min balance < $10k, APY >= 1%, company age ~2 years) and a business savings account (same-day ACH, < $50k minimum, wire <= $15). The agent searched the knowledge base, recommended Sky Blue checking (step 15) and Gold Saver savings (step 20), then verified the customer by email lookup and log_verification (steps 22-23). It unlocked and called get_all_user_accounts_by_user_id_3847 (steps 25-26) and opened both accounts with open_bank_account_4821 (steps 29-30; IDs b9aee765c335cdbc and 00babd93acc4dd4e). The native verifier gave reward 1.0 with db_match true and all six action checks matched. The config marks customer_scenario_adjusted=true with no revised reference profile; this grade reflects the conversation as run.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "Banking role has 25 SDK model steps (3-5,7-12,14-15,17-20,22-31) and 21 tool calls. Their ordered IDs match trajectory.json exactly, and every one has an observation. tool-hooks.jsonl has 21 pre and 21 post entries with status executed and error false. All tools used (shell, get_current_time, get_user_information_by_email, log_verification, unlock/call_discoverable_agent_tool) belong to the banking role; no out-of-dictionary calls were found. Customer role has 6 model steps (2,6,13,16,21,32) and zero tool calls, which is valid. Minor point: the shell call at step 7 (toolu ...xZrMAg) ran get_current_time inside the shell and failed with exit 127. The agent retried at step 8 and called the real get_current_time tool. The hook records it as executed and the trace has no discrepancy.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "The request was to open Sky Blue business checking and Gold Saver business savings. Step 23 logged verification only after the email lookup at step 22 matched the DOB. Steps 25-26 retrieved the existing accounts: personal checking and Cobalt Blue business checking with $12,500. Step 29 opened business_checking Sky Blue (Account ID b9aee765c335cdbc, OPEN). Step 30 opened business_savings Gold Saver Account (Account ID 00babd93acc4dd4e, OPEN). Neither call returned an error or needed a retry. The account state comes from these tool results, not from the final message at step 31. The recommendations were consistent with the customer's stated requirements.",
+      "outcome": "pass"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 1.0 and verifier/tau-grade.json reward is 1.0, so they agree. db_check shows db_match true with db_reward 1.0. The action checks 071_0 to 071_5 all matched: log_verification, the unlock and call for get_all_user_accounts_by_user_id_3847, the unlock of open_bank_account_4821, and the two open_bank_account_4821 calls for Sky Blue and Gold Saver Account. These correspond to trajectory steps 23, 25, 26, 28, 29 and 30. The grader.log shows both new accounts created with the same IDs.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.0875571
+}

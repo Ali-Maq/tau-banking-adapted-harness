@@ -1,0 +1,131 @@
+{
+  "role": "customer",
+  "model_backend": "openai-agents-sdk/0.26.0",
+  "model_step_ids": [
+    2,
+    6,
+    13,
+    20,
+    23,
+    25,
+    28,
+    30,
+    34,
+    38,
+    41,
+    45,
+    46,
+    47,
+    50
+  ],
+  "steps": [
+    {
+      "step_id": 45,
+      "timestamp": "2026-11-27T13:52:11.587368",
+      "source": "agent",
+      "message": "Simulated customer tool call",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_012nWbpTzsyXwBEzBdv4zZE1",
+          "function_name": "call_discoverable_user_tool",
+          "arguments": {
+            "discoverable_tool_name": "deposit_check_3847",
+            "arguments": "{\"account_id\": \"ac554054181e71ad\", \"amount\": 2000}"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_012nWbpTzsyXwBEzBdv4zZE1",
+            "content": "Error: Missing required parameter: check_amount",
+            "extra": {
+              "tau_message": 69,
+              "timestamp": "2026-11-27T13:52:11.587676",
+              "execution_status": "executed",
+              "error": false,
+              "tool_hooks": [
+                {
+                  "phase": "pre",
+                  "call_id": "toolu_012nWbpTzsyXwBEzBdv4zZE1",
+                  "tool": "call_discoverable_user_tool",
+                  "role": "user",
+                  "timestamp": "2026-11-27T13:52:11.587442"
+                },
+                {
+                  "phase": "post",
+                  "call_id": "toolu_012nWbpTzsyXwBEzBdv4zZE1",
+                  "tool": "call_discoverable_user_tool",
+                  "role": "user",
+                  "timestamp": "2026-11-27T13:52:11.587695",
+                  "status": "executed",
+                  "error": false,
+                  "elapsed_ms": 0.092
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "extra": {
+        "tau_message": 68,
+        "tau_role": "user",
+        "model_backend": "openai-agents-sdk/0.26.0"
+      }
+    },
+    {
+      "step_id": 46,
+      "timestamp": "2026-11-27T13:52:12.554682",
+      "source": "agent",
+      "message": "Simulated customer tool call",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_011Kirsun1DpWbUStS4FiP8P",
+          "function_name": "call_discoverable_user_tool",
+          "arguments": {
+            "discoverable_tool_name": "deposit_check_3847",
+            "arguments": "{\"account_id\": \"ac554054181e71ad\", \"check_amount\": 2000}"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_011Kirsun1DpWbUStS4FiP8P",
+            "content": "Check deposited successfully. Funds will be available according to your account's deposit policy.\n\nExecuted: deposit_check_3847\nArguments: {\n  \"account_id\": \"ac554054181e71ad\",\n  \"check_amount\": 2000.0\n}\nCheck deposit processed!\n  - Account: ac554054181e71ad\n  - Check Amount: $2000.00\n  - Previous Balance: $0.00\n  - New Balance: $2000.00",
+            "extra": {
+              "tau_message": 71,
+              "timestamp": "2026-11-27T13:52:12.555114",
+              "execution_status": "executed",
+              "error": false,
+              "tool_hooks": [
+                {
+                  "phase": "pre",
+                  "call_id": "toolu_011Kirsun1DpWbUStS4FiP8P",
+                  "tool": "call_discoverable_user_tool",
+                  "role": "user",
+                  "timestamp": "2026-11-27T13:52:12.554755"
+                },
+                {
+                  "phase": "post",
+                  "call_id": "toolu_011Kirsun1DpWbUStS4FiP8P",
+                  "tool": "call_discoverable_user_tool",
+                  "role": "user",
+                  "timestamp": "2026-11-27T13:52:12.555134",
+                  "status": "executed",
+                  "error": false,
+                  "elapsed_ms": 0.18
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "extra": {
+        "tau_message": 70,
+        "tau_role": "user",
+        "model_backend": "openai-agents-sdk/0.26.0"
+      }
+    }
+  ]
+}

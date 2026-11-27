@@ -1,0 +1,62 @@
+{
+  "id": "324f9457-9560-48c0-9649-3e46ab585c70",
+  "started_at": "2026-11-27T14:02:33.068388",
+  "updated_at": "2026-11-27T14:10:32.089881",
+  "finished_at": "2026-11-27T14:10:32.089881",
+  "n_total_trials": 24,
+  "stats": {
+    "n_completed_trials": 24,
+    "n_errored_trials": 0,
+    "n_running_trials": 0,
+    "n_pending_trials": 0,
+    "n_cancelled_trials": 0,
+    "n_retries": 0,
+    "evals": {
+      "claude-code__claude-sonnet-5-5__adhoc": {
+        "n_trials": 24,
+        "n_errors": 0,
+        "metrics": [
+          {
+            "mean": 1.0
+          }
+        ],
+        "pass_at_k": {},
+        "reward_stats": {
+          "reward": {
+            "1.0": [
+              "analyze-task_014__VsLw6bP__gzqNQLR",
+              "analyze-task_015__MNYrLJK__ExnMntX",
+              "analyze-task_016__vDgXSHf__WfC8N4T",
+              "analyze-task_018__vrNyGor__StVG8GR",
+              "analyze-task_024__cUde8Rc__YUMjvvF",
+              "analyze-task_026__LNbEMgU__r6s3zLD",
+              "analyze-task_028__NgkUxnE__ZyFzxX8",
+              "analyze-task_048__T5pCpwb__kqJXqNQ",
+              "analyze-task_057__SuyNfQG__kLSwbXv",
+              "analyze-task_066__4yEZwEK__ndBJRp9",
+              "analyze-task_070__zBTw4HP__GkcaYgk",
+              "analyze-task_071__zdex8MN__6eb5SH4",
+              "analyze-task_072__T7pbmXt__gugKfta",
+              "analyze-task_074__jaJHRPD__4ad8oZQ",
+              "analyze-task_075__r3tac2a__NQQaGjJ",
+              "analyze-task_078__CtVfuut__vEf3s3U",
+              "analyze-task_081__PFVVrgc__9bjcRrV",
+              "analyze-task_082__NWYqqKd__9GQAHm5",
+              "analyze-task_083__fbjpa4z__K6hUkXM",
+              "analyze-task_084__YTjRH6a__o8CNL7U",
+              "analyze-task_087__xaL2UQ7__M4pphnY",
+              "analyze-task_098__UibZHxN__3cZ64nX",
+              "analyze-task_099__PQ23nAD__8XihCba",
+              "analyze-task_101__2ShvgZS__66Dbmjq"
+            ]
+          }
+        },
+        "exception_stats": {}
+      }
+    },
+    "n_input_tokens": 4062939,
+    "n_cache_tokens": 3626348,
+    "n_output_tokens": 75477,
+    "cost_usd": 2.2087423000000004
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_070__rPJRd6X",
+  "summary": "Customer (Yuki Nakamura) asked for one business checking account with no overdraft fees, >=$15/month ATM rebates, minimum balance under $10k, >=1% APY, and a company formed two years ago. The banking agent searched the knowledge base (steps 3-12), recommended Sky Blue (step 13), then after the customer gave name/email/phone (step 14) looked up the user (step 15, call toolu_01XamnTUW4FfJafq8Ta8Tywp), logged verification (step 16), unlocked and called get_all_user_accounts_by_user_id_3847 (steps 17-18; one existing Green checking account), and unlocked and called open_bank_account_4821 for business_checking / Sky Blue (steps 19-20), which returned success with Account ID 3befd297b57bc9c1, status OPEN. The native verifier matched all five reference actions and the DB state (db_match true), reward 1.0. The adjusted customer scenario (customer_scenario_adjusted true, no reference profile revision) was evaluated through this conversation, which was consistent with the Sky Blue outcome.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "Banking role shows SDK model steps [3,4,5,7,8,9,10,12,13,15-21] and 14 tool calls in trajectory/banking-tool-trace (shell, get_current_time, get_user_information_by_name, log_verification, unlock/call_discoverable_agent_tool), all in banking-tools role usage. tool-hooks.jsonl has a pre and post hook for each of the 14 call IDs (28 lines, all role assistant, status executed, no errors). Customer role shows SDK model steps [2,6,11,14,22] with zero tool calls, which is valid; customer-tool-trace is empty and there are no customer hooks. No discrepancies or out-of-dictionary calls found.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "The requested change was opening a qualifying business checking account. Step 15 found the user record, step 16 logged verification with time 2025-11-14 03:40:00 EST (from get_current_time in step 4), steps 17-18 retrieved accounts (existing open personal checking), and step 20 (toolu_01YVM2v8hkJg4zebyFfUs5qM) opened business_checking Sky Blue, returning OPEN, account ID 3befd297b57bc9c1. No errors or retries. The write is confirmed by the tool result and the DB match, not the final message alone.",
+      "outcome": "pass"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result reward is 1.0 and verifier/tau-grade.json reward is 1.0 (reward_basis DB, db_match true, db_reward 1.0). All five action checks (070_0 log_verification, 070_1/070_2 get_all_user_accounts unlock/call, 070_3/070_4 open_bank_account_4821 with Sky Blue business_checking) matched the trace at steps 16-20. Records agree.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.0817206
+}

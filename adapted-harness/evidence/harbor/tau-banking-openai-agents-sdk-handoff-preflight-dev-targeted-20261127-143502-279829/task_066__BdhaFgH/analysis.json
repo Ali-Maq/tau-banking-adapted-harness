@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_066__BdhaFgH",
+  "summary": "Customer Riley Parker (Light Blue checking, $0 balance, $6,000 elsewhere) asked to close the Light Blue and open better checking, and later submitted a Silver Rewards Card application via the customer tool (step 28). The agent verified identity (log_verification, step 11), retrieved accounts (steps 12-13), researched docs, then opened a Green savings account (step 31, ID 4ba63ba5b4a98c12) and an Evergreen checking account (step 32, ID ea5b7b43219306b9), and closed chk_rp65a7b3c4 (step 34, status CLOSED). The native verifier gave reward 1.0 with db_match true and all action checks matched. The run is clean apart from one call to a nonexistent tool at step 14. The customer scenario was flagged as adjusted (customer_scenario_adjusted=true, reference_profile null), and this trial's conversation was evaluated as-is.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "Counts: banking role 28 tool calls (14 shell, 5 call_discoverable_agent_tool, 4 unlock_discoverable_agent_tool, 1 each get_user_information_by_name, get_current_time, log_verification, get_credit_card_accounts_by_user, plus 1 bogus call); customer role 1 call (apply_for_credit_card, toolu_01BhhgbfXkdDLWzsF65XmujT, step 28). Both roles show SDK model steps (banking 3-35 excluding 28; customer 2,8,22,28,29,36). All 29 calls have matching pre/post hooks (58 hook lines, no orphans) with original args/responses, and the order matches trajectory.json. One discrepancy: step 14 call toolu_01CsbReC89ff3VuPWCrVvkv4 to get_bank_account_transactions_9173_placeholder is not in banking-tools.json and returned 'Tool not found' (error=True); the agent then recovered via unlock/call of get_bank_account_transactions_9173 (steps 15-16).",
+      "outcome": "fail"
+    },
+    "banking_execution": {
+      "explanation": "Requested: close the Light Blue checking, open a better checking, and (per the adjusted scenario) maximize APY with savings and a credit card. Executed writes: log_verification (step 11), open savings Green Account (step 31), open checking Evergreen Account (step 32), close chk_rp65a7b3c4 (step 34), all successful. The agent checked the $0 balance and transactions (steps 13-16) first and correctly declined to open the credit card itself; the customer applied via apply_for_credit_card (step 28, executed). The only error was the step-14 invalid tool name, which was retried correctly. The final message accurately matches the tool results.",
+      "outcome": "pass"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward = 1.0 and tau-grade.json reward = 1.0 agree. db_check db_match=true, db_reward=1.0; action checks 066_0 through the close_bank_account_7392 call for chk_rp65a7b3c4 (including log_verification, get_all_user_accounts unlock/call, both open_bank_account calls, the user's apply_for_credit_card) all have action_match true. These correspond to trace steps 11-13, 30-34, and 28. No env assertions.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.0796678
+}

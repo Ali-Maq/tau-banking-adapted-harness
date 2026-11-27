@@ -1,0 +1,36 @@
+{
+  "reward_basis": [
+    "DB"
+  ],
+  "banking_db_match": false,
+  "customer_db_match": false,
+  "difference_count": 2,
+  "differences": [
+    {
+      "change": "dictionary_item_added",
+      "path": [
+        "accounts",
+        "data",
+        "2e186e760e69e28a"
+      ],
+      "actual": {
+        "account_class": "Purple Account",
+        "account_type": "checking",
+        "status": "OPEN"
+      }
+    },
+    {
+      "change": "dictionary_item_removed",
+      "path": [
+        "accounts",
+        "data",
+        "4331e92d1f21702f"
+      ],
+      "expected": {
+        "account_class": "Green Fee-Free Account",
+        "account_type": "checking",
+        "status": "OPEN"
+      }
+    }
+  ]
+}

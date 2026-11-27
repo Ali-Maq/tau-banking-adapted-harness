@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_082__ZQMfqaH",
+  "summary": "Customer Marcus Chen (mc47a2b9e1) asked to dispute four debit-card transactions across his Blue and Green Fee-Free accounts. The banking agent verified him (step 8), filed all four disputes (steps 23, 37, 40, 41), closed both cards and ordered a Blue replacement. The native verifier graded reward 0.0 on DB basis only: the agent froze the Blue card (step 23, toolu_01PxhHPm...) before it had closed it, hit 'Only ACTIVE or PENDING cards can be closed' (step 28), unfroze it (step 30) and then closed it (step 31). That freeze/unfreeze left extra state the reference does not contain. Per banking-live-config.json the customer scenario was adjusted (dev-reference-v2); this conversation's customer asked for the closures and replacement, so the adjustment does not excuse the unrequested freeze.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "Banking role: 34 SDK model steps, 36 tool calls. Call IDs and order in banking-tool-trace.json match trajectory.json exactly. tool-hooks.jsonl has 36 pre and 36 post hooks in the same order, all status executed with no errors. The tools used (shell, get_user_information_by_name, get_current_time, log_verification, the discoverable-tool wrappers) are all in banking-tools.json. Customer role: 11 SDK model steps (2, 6, 16, ..., 46) and zero tool calls, which is valid. No calls fall outside either dictionary.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "The requested disputes were executed. Step 8 logged verification. Step 23 filed dsp_10e20efddf60 ($347.50 card-present fraud). Step 37 filed dsp_d3627614b43e (FitLife, $89.99). Step 40 filed dsp_cb48b0f7af2d ($523.17). Step 41 filed dsp_ce4ea4d90d11 (ATM, $100). Step 44 closed the Green card dbc_mc47a2b9e1_gff, and step 34 ordered the Blue replacement. The error was in the same step 23 batch: the agent called freeze_debit_card_3892 on the Blue card although the customer never asked for a freeze (it said it would hold off on the freeze in step 18). Step 28 close then failed because the status was FROZEN. Step 30 unfroze the card and step 31 closed it. The final card states are correct, but the reference outcome has no freeze or unfreeze. tau-state-diff.json shows four differences: freeze_debit_card_3892 and unfreeze_debit_card_3893 discoverable-tool records marked CALLED, plus frozen_date and unfrozen_date on dbc_mc47a2b9e1_blue. The state diff lists no dispute, close, or order differences.",
+      "outcome": "fail"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 0.0 and verifier/tau-grade.json reward is 0.0, so they agree. reward_basis is DB, db_match is false, and the four state-diff entries come from the freeze/unfreeze of the Blue card. The action checks 082_7 to 082_10 and 082_green_close show action_match false, but the call IDs show the agent filed those disputes and closed the Green card with the same transaction and card IDs. Those mismatches look like incidental argument differences (for example JSON formatting) rather than missing actions. Whether any non-freeze argument differences are meaningful is not resolved by the files.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.12424879999999999
+}

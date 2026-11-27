@@ -1,0 +1,69 @@
+{
+  "role": "customer",
+  "model_backend": "openai-agents-sdk/0.26.0",
+  "model_step_ids": [
+    2,
+    6,
+    7,
+    17,
+    23,
+    29,
+    33
+  ],
+  "steps": [
+    {
+      "step_id": 6,
+      "timestamp": "2026-11-27T14:56:37.542676",
+      "source": "agent",
+      "message": "Simulated customer tool call",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_015eEx5jFLn7bjVFfcEAzRG7",
+          "function_name": "call_discoverable_user_tool",
+          "arguments": {
+            "discoverable_tool_name": "open_webpage",
+            "arguments": "{}"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_015eEx5jFLn7bjVFfcEAzRG7",
+            "content": "Error: Unknown discoverable tool 'open_webpage'.",
+            "extra": {
+              "tau_message": 9,
+              "timestamp": "2026-11-27T14:56:37.543397",
+              "execution_status": "executed",
+              "error": false,
+              "tool_hooks": [
+                {
+                  "phase": "pre",
+                  "call_id": "toolu_015eEx5jFLn7bjVFfcEAzRG7",
+                  "tool": "call_discoverable_user_tool",
+                  "role": "user",
+                  "timestamp": "2026-11-27T14:56:37.542852"
+                },
+                {
+                  "phase": "post",
+                  "call_id": "toolu_015eEx5jFLn7bjVFfcEAzRG7",
+                  "tool": "call_discoverable_user_tool",
+                  "role": "user",
+                  "timestamp": "2026-11-27T14:56:37.543433",
+                  "status": "executed",
+                  "error": false,
+                  "elapsed_ms": 0.092
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "extra": {
+        "tau_message": 8,
+        "tau_role": "user",
+        "model_backend": "openai-agents-sdk/0.26.0"
+      }
+    }
+  ]
+}

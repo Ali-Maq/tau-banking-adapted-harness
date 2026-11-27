@@ -1,0 +1,54 @@
+{
+  "reward_basis": [
+    "DB"
+  ],
+  "banking_db_match": false,
+  "customer_db_match": false,
+  "difference_count": 4,
+  "differences": [
+    {
+      "change": "dictionary_item_added",
+      "path": [
+        "agent_discoverable_tools",
+        "data",
+        "50121832d6a2fec6"
+      ],
+      "actual": {
+        "status": "CALLED",
+        "tool_name": "unfreeze_debit_card_3893"
+      }
+    },
+    {
+      "change": "dictionary_item_added",
+      "path": [
+        "agent_discoverable_tools",
+        "data",
+        "7d2d289458587c8d"
+      ],
+      "actual": {
+        "status": "CALLED",
+        "tool_name": "freeze_debit_card_3892"
+      }
+    },
+    {
+      "change": "dictionary_item_added",
+      "path": [
+        "debit_cards",
+        "data",
+        "dbc_mc47a2b9e1_blue",
+        "frozen_date"
+      ],
+      "actual": "[value omitted]"
+    },
+    {
+      "change": "dictionary_item_added",
+      "path": [
+        "debit_cards",
+        "data",
+        "dbc_mc47a2b9e1_blue",
+        "unfrozen_date"
+      ],
+      "actual": "[value omitted]"
+    }
+  ]
+}

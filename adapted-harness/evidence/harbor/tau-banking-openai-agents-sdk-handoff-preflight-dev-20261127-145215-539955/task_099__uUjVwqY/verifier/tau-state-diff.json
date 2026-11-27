@@ -1,0 +1,22 @@
+{
+  "reward_basis": [
+    "DB"
+  ],
+  "banking_db_match": false,
+  "customer_db_match": false,
+  "difference_count": 1,
+  "differences": [
+    {
+      "change": "dictionary_item_removed",
+      "path": [
+        "agent_discoverable_tools",
+        "data",
+        "70b98bfc273f9524"
+      ],
+      "expected": {
+        "status": "CALLED",
+        "tool_name": "get_all_user_accounts_by_user_id_3847"
+      }
+    }
+  ]
+}

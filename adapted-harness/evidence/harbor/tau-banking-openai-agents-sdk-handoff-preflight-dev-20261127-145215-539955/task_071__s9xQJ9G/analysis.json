@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_071__s9xQJ9G",
+  "summary": "Customer Yumi Tanaka asked for a new business checking account (mobile deposit >= $10k/day, zero overdraft fee, minimum balance under $10k, APY >= 1%) and a business savings account (same-day ACH, minimum balance under $50k, wires <= $15). The agent verified the customer (log_verification, step 8) and recommended Sky Blue checking and Gold Saver savings. These recommendations match the reference actions. At step 29 it opened business_checking/Sky Blue correctly (account b9aee765c335cdbc). At step 30 (call toolu_019uruvN3iowWMN1azbbacQT) it opened the Gold Saver with account_type 'savings' rather than 'business_savings', although the unlocked tool schema at step 28 listed 'business_savings' for business accounts. The native DB check failed, reward 0.0, because the created account is typed 'savings' instead of 'business_savings'. The scenario was marked as adjusted in the live config, with no reference profile change.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "Banking trace has 18 tool steps (shell, get_user_information_by_name, get_current_time, log_verification, unlock/call_discoverable_agent_tool), with call IDs in the same order as trajectory steps 3-30. Model step IDs for the banking role are 3-5, 7-11, 13-15, 17-19, 21-23 and 25-31. The customer role has model steps 2, 6, 12, 16, 20, 24 and 32 and zero tool calls, which is valid. tool-hooks.jsonl has a pre and a post hook (status executed, error false) for each of the 18 calls, all with role assistant. All tools used are in banking-tools.json. No discrepancies found.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "Verification was logged correctly. Accounts were retrieved at step 27 (two existing accounts). Step 29 opened business_checking Sky Blue successfully. Step 30 opened Gold Saver with account_type 'savings' and succeeded, returning b8329f69ab675fe5 with Type: savings. The correct value was 'business_savings', which the customer requested and the tool schema offered. There was no error or retry and no later check, and the agent told the customer the account was a business savings account. The state diff shows the account added as savings and the expected business_savings account missing.",
+      "outcome": "fail"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 0.0 and tau-grade.json reward is 0.0, so they agree. The grade is DB-only (db_match false). Action checks 071_0 to 071_4 matched. 071_5 (open_bank_account_4821 with business_savings / Gold Saver Account) did not match, and tau-state-diff.json shows 2 differences caused by the wrong account_type.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.0877927
+}

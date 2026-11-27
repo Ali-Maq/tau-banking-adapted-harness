@@ -1,0 +1,70 @@
+{
+  "role": "customer",
+  "model_backend": "openai-agents-sdk/0.26.0",
+  "model_step_ids": [
+    2,
+    6,
+    19,
+    23,
+    24,
+    30
+  ],
+  "steps": [
+    {
+      "step_id": 23,
+      "timestamp": "2026-11-27T14:56:34.498703",
+      "source": "agent",
+      "message": "Simulated customer tool call",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_016zKzWL2aiaLWDdRrp4Dixx",
+          "function_name": "apply_for_credit_card",
+          "arguments": {
+            "card_type": "Silver Rewards Card",
+            "customer_name": "Riley Parker",
+            "annual_income": 75000,
+            "rho_bank_subscription": false
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_016zKzWL2aiaLWDdRrp4Dixx",
+            "content": "Credit card application submitted:\nYour application has been successfully submitted. You will receive a decision within 5-7 business days via email.",
+            "extra": {
+              "tau_message": 43,
+              "timestamp": "2026-11-27T14:56:34.499048",
+              "execution_status": "executed",
+              "error": false,
+              "tool_hooks": [
+                {
+                  "phase": "pre",
+                  "call_id": "toolu_016zKzWL2aiaLWDdRrp4Dixx",
+                  "tool": "apply_for_credit_card",
+                  "role": "user",
+                  "timestamp": "2026-11-27T14:56:34.498786"
+                },
+                {
+                  "phase": "post",
+                  "call_id": "toolu_016zKzWL2aiaLWDdRrp4Dixx",
+                  "tool": "apply_for_credit_card",
+                  "role": "user",
+                  "timestamp": "2026-11-27T14:56:34.499071",
+                  "status": "executed",
+                  "error": false,
+                  "elapsed_ms": 0.109
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "extra": {
+        "tau_message": 42,
+        "tau_role": "user",
+        "model_backend": "openai-agents-sdk/0.26.0"
+      }
+    }
+  ]
+}

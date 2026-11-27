@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_084__pLYdgMd",
+  "summary": "Customer Valeria Montes (verified at step 7 via log_verification) asked to file four debit-card disputes. The agent filed three and closed card dbc_82b5d1a6f3. Dispute 1 (Bella's Bistro duplicate, step 21, dsp_f0b84f2935a6), dispute 2 (Whole Foods $100 overcharge, step 24, dsp_4c15bbe02fde) and dispute 3 (TechWorld $412.88 card-present fraud, step 31, dsp_fbc04e705365) all succeeded. The agent then closed the card at step 35 (reason fraud_suspected), and the EveryonePay dispute was deferred because of the 2-open-dispute limit on the Light Blue account. The native verifier gave reward 0.0 because the database differs in dsp_4c15bbe02fde: the agent filed the Whole Foods dispute with provisional_credit_eligible=true, which produced provisional_credit_issued=true and provisional_credit_amount=100.0. The reference expects false/false/null. The files do not say why the reference treats that dispute as ineligible, so the rationale is uncertain.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "The banking role has 24 tool calls across trajectory steps 5-35. banking-tool-trace.json has the same 24 call IDs in the same order as agent/trajectory.json. tool-hooks.jsonl has 24 pre and 24 post events, all with role 'assistant', status executed and no errors, and its pre-hook call IDs match that order. All of the banking calls (get_user_information_by_name, shell, get_current_time, log_verification, unlock/call_discoverable_agent_tool) were checked against the dictionary only as far as the traces show; I found no discrepancy. The customer role has 0 tool calls (customer-tool-trace.json has empty steps), which is valid. Both roles list SDK model step IDs (banking 25 steps, customer 11 steps, openai-agents-sdk/0.26.0).",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "Identity was verified and logged at step 7. Steps 20-21 filed the duplicate-charge dispute (provisional_credit_eligible=true, which the reference accepts, though that action check recorded a mismatch only on argument ordering/incidentals). At step 24 the agent filed the Whole Foods incorrect_amount dispute (btxn_f9d4c10e3d56) with provisional_credit_eligible=true, and the tool returned 'Provisional Credit: ISSUED - $100.00'. The customer had asked for provisional credit, but the reference expects provisional_credit_eligible=false, and the agent did not decline it or escalate. Step 31 filed the TechWorld card-present fraud dispute and step 35 closed dbc_82b5d1a6f3 successfully. Nothing was retried and no error occurred. No later check could undo the over-granted $100 credit. Whether eligibility should have been false, given that the customer contacted the merchant on 11/09 and the policy text, is unresolved in the files; the incorrect value is the Whole Foods eligibility flag.",
+      "outcome": "fail"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result.rewards.reward is 0.0 and verifier/tau-grade.json reward is 0.0. Both agree. The grade is DB-based (db_match false). tau-state-diff.json shows 3 differences, all on dsp_4c15bbe02fde: provisional_credit_amount null->100.0, provisional_credit_eligible false->true, and provisional_credit_issued false->true. These match the step 24 call and its 'ISSUED - $100.00' response. Action checks 084_7, 084_8 and 084_9 (the three dispute filings) were marked unmatched (084_8 for provisional_credit_eligible; the others may be incidental argument mismatches). All other checks (verification, lookups, unlocks, card close) matched. banking-live-config.json says customer_scenario_adjusted=true with reference_profile null; I judged this conversation on its own evidence.",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.1302905
+}

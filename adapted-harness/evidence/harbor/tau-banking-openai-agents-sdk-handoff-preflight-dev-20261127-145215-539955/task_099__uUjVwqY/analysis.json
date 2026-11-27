@@ -1,0 +1,19 @@
+{
+  "trial_name": "task_099__uUjVwqY",
+  "summary": "The customer (Kenji Yamamoto) asked which business account to refer his partner to, to maximize his own referral bonus given a ~$30,000 deposit. The banking agent read internal docs (steps 3-4, 10), verified the customer by name/email/phone (step 7), fetched the time and 14 referrals (step 8), logged verification (step 9, call toolu_01NjUBXFMFuzyYTayDQmCzRR), and recommended World Blue ($300). The customer then submitted the referral (step 12, toolu_01GJuAruzshjGcER9vrkjw6q), which succeeded. The native verifier gave reward 0.0 (DB-graded): the agent never ran unlock_discoverable_agent_tool / call_discoverable_agent_tool for get_all_user_accounts_by_user_id_3847, so the expected CALLED discoverable-tool record is missing from the DB.",
+  "checks": {
+    "role_tool_trace": {
+      "explanation": "Banking trace has 8 tool calls (steps 3,4,7,8(x2),9(x2),10: shell x4, get_user_information_by_name, get_current_time, get_referrals_by_user, log_verification), all in banking-tools.json. Customer trace has 1 call (step 12, submit_referral), in customer-tools.json. Both roles show SDK model steps (banking 3,4,5,7-11; customer 2,6,12,13). Every call ID in tool-hooks.jsonl has a pre and post hook with the correct role and status executed/no error. Call IDs and order match trajectory.json; no out-of-dictionary calls or discrepancies.",
+      "outcome": "pass"
+    },
+    "banking_execution": {
+      "explanation": "The log_verification (step 9) and get_referrals_by_user (step 8) calls executed and match the reference, and the customer's submit_referral (step 12) succeeded for World Blue (referral a70bbc626a8b6ca3, matching the reference). However the agent never unlocked or called the discoverable agent tool get_all_user_accounts_by_user_id_3847 (reference actions 099_1 and 099_2; both action_match false), so it never checked the customer's accounts as part of the eligibility/recommendation flow. Only the agent's own tool results show this; no retries or errors occurred. Whether the World Blue recommendation was otherwise correct is not resolved by the files.",
+      "outcome": "fail"
+    },
+    "native_grade_consistency": {
+      "explanation": "result.json verifier_result reward is 0.0 and verifier/tau-grade.json reward is 0.0; they agree. Reward basis is DB with db_match false. tau-state-diff.json shows a single difference: agent_discoverable_tools entry 70b98bfc273f9524 (get_all_user_accounts_by_user_id_3847, status CALLED) expected but missing, which is consistent with the trace showing no unlock/call. No live-config adjustment (customer_scenario_adjusted false, reference_profile null).",
+      "outcome": "pass"
+    }
+  },
+  "estimated_cost_usd": 0.08517960000000001
+}

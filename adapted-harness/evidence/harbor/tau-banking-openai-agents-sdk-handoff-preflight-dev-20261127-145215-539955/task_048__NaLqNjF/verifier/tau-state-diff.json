@@ -1,0 +1,22 @@
+{
+  "reward_basis": [
+    "DB"
+  ],
+  "banking_db_match": false,
+  "customer_db_match": false,
+  "difference_count": 1,
+  "differences": [
+    {
+      "change": "dictionary_item_added",
+      "path": [
+        "credit_card_closure_reasons",
+        "data",
+        "clsr_bed90a2e14cb"
+      ],
+      "actual": {
+        "closure_reason": "annual_fee",
+        "status": "LOGGED"
+      }
+    }
+  ]
+}

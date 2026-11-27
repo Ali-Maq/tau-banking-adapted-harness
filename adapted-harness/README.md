@@ -11,8 +11,9 @@ The exercise in [PACK.md](PACK.md) asks whether an agent can find the right bank
 | First targeted Harbor rerun | 4/12 | Rerun of the 12 failures, with a separate verifier replay to recover one grading error |
 | Remaining eight Dev cases | 8/8 | Latest passing attempts across three targeted jobs after scenario, prompt, and reference corrections |
 | Tool dispatch follow-up for `066` | 1/1 | 36 calls with no tool errors. The native role and tool trace audit passed. |
+| [Full Harbor Dev rerun](evidence/final-dev-2026-11-27.md) | 18/24 | Final configuration with one attempt per task |
 
-The 8/8 is a repair check on cases selected from observed failures. It combines attempts from three revisions. A clean 24-task run on the final branch is pending. The saved baseline uses the original fixtures. The historical frozen TEST run scored 20/37 on an earlier configuration.
+The 8/8 is a repair check on cases selected from observed failures. It combines attempts from three revisions. The later 24-task run used the final harness configuration. The saved baseline uses the original fixtures. The historical frozen TEST run scored 20/37 on an earlier configuration.
 
 The [evidence index](evidence/README.md) links the run results, full banking and customer tool traces, verifier checks, and Harbor native analysis. Use it to see the calls and returned values behind a grade.
 

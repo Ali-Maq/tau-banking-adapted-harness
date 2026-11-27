@@ -1,0 +1,43 @@
+{
+  "reward_basis": [
+    "DB"
+  ],
+  "banking_db_match": false,
+  "customer_db_match": false,
+  "difference_count": 3,
+  "differences": [
+    {
+      "change": "type_changes",
+      "path": [
+        "debit_card_disputes",
+        "data",
+        "dsp_4c15bbe02fde",
+        "provisional_credit_amount"
+      ],
+      "expected": null,
+      "actual": 100.0
+    },
+    {
+      "change": "values_changed",
+      "path": [
+        "debit_card_disputes",
+        "data",
+        "dsp_4c15bbe02fde",
+        "provisional_credit_eligible"
+      ],
+      "expected": false,
+      "actual": true
+    },
+    {
+      "change": "values_changed",
+      "path": [
+        "debit_card_disputes",
+        "data",
+        "dsp_4c15bbe02fde",
+        "provisional_credit_issued"
+      ],
+      "expected": false,
+      "actual": true
+    }
+  ]
+}
